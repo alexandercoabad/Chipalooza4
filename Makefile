@@ -5,10 +5,10 @@ PDK_DIR       ?= $(CURDIR)/pdk/skywater-pdk-libs-sky130_fd_pr
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: reproduce verify pdk smoke schem ctl verify-corners verify-transient verify-mc xschem-sim clean
+.PHONY: reproduce verify pdk smoke schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
-verify: reproduce verify-corners verify-transient verify-mc   ## full pre-layout verification, about 20 minutes on 2 cores
+verify: reproduce verify-corners verify-transient verify-mc verify-cload   ## full pre-layout verification, about 1 hour on 2 cores
 
 pdk:                                    ## fetch the pinned Sky130 device models
 	@test -d $(PDK_DIR)/.git || (mkdir -p $(dir $(PDK_DIR)) && git clone -q https://github.com/google/skywater-pdk-libs-sky130_fd_pr $(PDK_DIR))
@@ -29,6 +29,9 @@ verify-corners: pdk                     ## spec table vs the full amplifier with
 
 verify-transient: pdk                   ## code staircase with the real decoder, 3 corners, about 2 minutes -> results/verify_transient.txt
 	cd v2/sim && python3 verify_transient.py
+
+verify-cload: pdk                       ## capacitive load 1 fF to 2.2 nF: peaking, step overshoot, THD, enable settling, 3 corners, about 30 minutes -> results/verify_cload.txt
+	cd v2/sim && python3 verify_cload.py
 
 verify-mc: pdk                          ## Monte Carlo of local mismatch (50 samples), about 6 minutes -> results/verify_mc.txt
 	cd v2/sim && python3 verify_mc.py 50

@@ -43,6 +43,7 @@ All checks below are schematic-level (ngspice, Sky130 models); there is no layou
 | Spec table vs the full amplifier (real controls), 9 PVT corners, 216 runs | 13 of 13 rows pass; notes below | `results/verify_corners.txt`, `.json` |
 | Code staircase 0 -> 7 -> 0 with the real decoder, 800 kHz sine, 3 corners | pass: amplitude within 0.10 dB of the AC gain in every segment; settles within 1 cycle (1.2 us) of a code change; V(g) disturbance < 40 mV | `results/verify_transient.txt` |
 | Monte Carlo of local mismatch of all thick-oxide devices, 50 samples, tt | pass: gain sigma 0.002 / 0.005 / 0.005 dB (codes 0 / 3 / 7), bias sigma 0.6 mV | `results/verify_mc.txt` |
+| Capacitive load 1 fF to 2.2 nF on the output (100 kohm resistive load kept), codes 0 and 7, 3 corners | stable at every load: no peaking above 0.19 dB, step overshoot at most 9.5 %, THD at 1 Vpp at most -48.6 dB, enable settling at most 7.1 us. Bandwidth falls with CL (output resistance about 8 kohm): code 7 loses 0.2 dB at 100 kHz with 47 pF and 1.0 dB (tt) to 1.8 dB (ss, 110 C) with 100 pF | `results/verify_cload.txt` |
 | PVT with ideal controls (480 runs): gain, step, input impedance, bias, upper corner | `results/pvt_summary.txt` |
 | Noise, THD (worst -45.8 dB at 1 Vpp, limit -40 dB), settling after enable (worst 9.8 µs, limit 50 µs), load, R/C corners, upper corner | pass; re-run with the 16/48 um switches on codes 6 and 7 | `results/gaps_*.json`, `results/fh_results.txt`, `results/plots/` |
 
@@ -80,7 +81,7 @@ cd v2/sim && python3 smoke_test.py      # expects about 25.5 dB
 | `gaps.py`, `fh.py` | Settling after enable, load and THD gap-closing runs, upper corner |
 | `bias_sweep.py` | Bias voltage and supply current over PVT |
 | `make_plots.py` | Summary plots written to `results/plots/` (gain vs frequency and vs code, high-pass and upper corners, noise, enable settling); simulates what it needs, about 3 minutes on 2 cores, then reuses `plot_cache.pkl` (`--fresh` to re-simulate) |
-| `verify_corners.py`, `verify_transient.py`, `verify_mc.py`, `verify_common.py`, `mismatch.py` | Spec-table check of the full amplifier with real controls over 9 corners; code-staircase transient; mismatch Monte Carlo (`mismatch.py` is the per-instance mismatch injector of the dsm_adc repository); outputs `results/verify_*.txt` |
+| `verify_corners.py`, `verify_transient.py`, `verify_mc.py`, `verify_cload.py`, `verify_common.py`, `mismatch.py` | Spec-table check of the full amplifier with real controls over 9 corners; code-staircase transient; mismatch Monte Carlo (`mismatch.py` is the per-instance mismatch injector of the dsm_adc repository); outputs `results/verify_*.txt` |
 | `run_rest.py`, `rerun30.py`, `rerun50.py`, `rerun100.py` | Re-runs for coupling-capacitor bank changes (the bank is `HPC` in `v2.py`; the current bank is 10/30/50 pF) |
 | `psrr.py` | Supply rejection: supply-to-output gain and PSRR vs frequency for codes 0, 3, 7 at 6 corners; output in `results/psrr.txt` |
 | `ctl.py` | Control decoder (1.8 V logic: GAIN[2:0] to 8 one-hot branch selects, HP[1:0] and LP[1:0] to 3 one-hot capacitor selects) and 15 thick-oxide 1.8 V to 3.3 V level shifters with true and complement outputs, transistor level |
