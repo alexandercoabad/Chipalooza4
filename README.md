@@ -13,6 +13,7 @@ The proposal is in `docs/`. Status: proposal stage; all v2 results are pre-layou
 | `v1/sim/` | v1 simulation scripts: schematic with the real transmission-gate mux (`v1val2.py`), post-layout extracted netlist (`v1rcx.py`, `v1_overlay.py`) |
 | `v1/bench/` | `digitize_video_frames.py`: reads the Bode curves from frames of a bench screen recording (the video itself is not in the repo) |
 | `v2/sim/` | v2 simulation scripts and design data (`rin_design.json`, input-resistor values) |
+| `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` (xschem itself not run) |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | Proposal document |
 
