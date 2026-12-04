@@ -1,5 +1,5 @@
 verify_corners.py: v2 amplifier with real decoder, level shifters and switched banks; 216 runs, 9 corners (process, T C, VDD_A, VDD_D): [('tt', 27, 3.3, 1.8), ('ss', 110, 2.97, 1.62), ('ff', -40, 3.63, 1.98), ('ss', -40, 2.97, 1.62), ('ff', 110, 3.63, 1.98), ('sf', 110, 2.97, 1.62), ('fs', -40, 3.63, 1.98), ('sf', -40, 3.63, 1.98), ('fs', 110, 2.97, 1.62)]
-time 345 s; external-capacitor mode = 1 uF on CEXT, gain at 100 kHz
+time 440 s; external-capacitor mode = 1 uF on CEXT, gain at 100 kHz
 PASS  midband gain range 10.5 to 27 dB: 11.02 to 26.61 dB
 PASS  gain error vs nominal -3 to +2 dB: -2.06 dB (code 7, hp 0, lp 0, ss 110 C 2.97 V) to +1.11 dB (code 7, hp 0, lp 0, ff -40 C 3.63 V)
 FAIL  gain step 1.6 to 2.2 dB, monotonic: 1.62 dB (codes 6->7, ss 110 C) to 2.24 dB (codes 6->7, ff -40 C)
@@ -11,6 +11,6 @@ PASS  peak gain with the on-chip bank inside 10.5 to 27 dB: 10.61 to 26.30 dB
 PASS  upper corner, widest setting, code 7 >= 500 kHz: 0.73 to 1.40 MHz
 PASS  upper corner decreases with every low-pass setting (codes 0 and 7): all corners
 PASS  power-down current VDD_A <= 1 uA: 78.73 nA max
-FAIL  power-down current VDD_D <= 1 uA: 3928.3 nA max (code 0, hp 0, lp 0, fs 110 C 2.97 V); 27 C and below: 10.2 nA
+PASS  power-down current VDD_D <= 1 uA: 7.8 nA max (code 0, hp 0, lp 0, fs 110 C 2.97 V); 27 C and below: 0.1 nA
 PASS  power-down output < 10 mV: 9.73 mV max
-TOTAL: 11/13 checks pass
+TOTAL: 12/13 checks pass

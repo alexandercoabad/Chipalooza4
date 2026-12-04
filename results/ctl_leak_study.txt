@@ -1,0 +1,13 @@
+ctl_leak_study.py: power-down current of the 1.8 V decoder + level shifters (EN = 0, gain 0, HP 0, LP 0) vs channel length L of the
+1.8 V logic devices (nfet_01v8 / pfet_01v8 in ctl.inv18 and ctl.nand18). Pre-layout, ngspice 42, Sky130 models.
+Leakage: 5 process corners x 27 and 110 C at VDD_D 1.98 V, VDD_A 3.3 V. Logic: 16-pattern static check at (ss, -40 C, 1.62/3.63 V) and
+(ff, 110 C, 1.98/3.63 V). Delay: gain 0->7, EN and HP edges at (ss, -40 C, 1.62/3.63 V).
+
+L = 0.15 um: VDD_D power-down worst 7576.0 nA (fs, 110 C) | 27 C worst 381.0 nA (fs) | logic failures 0 | delay 2.49 ns
+L = 0.25 um: VDD_D power-down worst    9.0 nA (fs, 110 C) | 27 C worst   0.2 nA (fs) | logic failures 0 | delay 2.56 ns
+L = 0.35 um: VDD_D power-down worst    1.4 nA (sf, 110 C) | 27 C worst   0.2 nA (ff) | logic failures 0 | delay 2.76 ns
+L = 0.50 um: VDD_D power-down worst    1.0 nA (sf, 110 C) | 27 C worst   0.2 nA (ff) | logic failures 0 | delay 2.87 ns
+
+The L = 0.15 um row reproduces results/ctl_corners.txt (7.6 uA at fs, 110 C, VDD_D 1.98 V; 9.88 uA over all patterns in the full 53-condition run).
+Chosen: L = 0.25 um (ctl.py default). Full verification with it: results/verify_corners.txt (12/13 checks pass; the VDD_D power-down row
+passes at 7.8 nA, the gain-step maximum is unchanged at 2.24 dB).

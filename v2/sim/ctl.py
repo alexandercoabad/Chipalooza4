@@ -4,20 +4,21 @@ Decoder: GAIN[2:0] -> 8 one-hot branch selects, HP[1:0] -> 3 one-hot Cc selects 
 EN passes straight through.  Every decoded signal goes through one up-shifter that gives true and complement outputs in the 3.3 V domain.
 1.8 V logic uses nfet_01v8/pfet_01v8 (VDD_D only); the shifters use thick-oxide g5v0d10v5 devices, VDD_D for the input inverter and VDD_A for the latch.
 """
-import numpy as np
+import numpy as np, os
+LDEC = float(os.environ.get('CTL_L', '0.25'))   # channel length of the 1.8 V logic devices (um): 0.25 limits power-down leakage (0.15 = minimum length: 7.6 uA at 110 C); see results/ctl_leak_study.txt
 LS_WN, LS_WP = 4.0, 1.0           # latch pull-down nfet / pull-up pfet (um, L = 0.5)
 def inv18(name,a,y,wn=1.0,wp=2.0):
-    return (f"Xn{name} {y} {a} 0 0 sky130_fd_pr__nfet_01v8 w={wn} l=0.15 nf=1\n"
-            f"Xp{name} {y} {a} vddd vddd sky130_fd_pr__pfet_01v8 w={wp} l=0.15 nf=1\n")
+    return (f"Xn{name} {y} {a} 0 0 sky130_fd_pr__nfet_01v8 w={wn} l={LDEC} nf=1\n"
+            f"Xp{name} {y} {a} vddd vddd sky130_fd_pr__pfet_01v8 w={wp} l={LDEC} nf=1\n")
 def nand18(name,ins,y):
     n=len(ins); s=''
     prev=y
     for i,a in enumerate(ins):
         nxt='0' if i==n-1 else f"{name}_m{i}"
-        s+=f"Xn{name}_{i} {prev} {a} {nxt} 0 sky130_fd_pr__nfet_01v8 w={1.0*n} l=0.15 nf=1\n"
+        s+=f"Xn{name}_{i} {prev} {a} {nxt} 0 sky130_fd_pr__nfet_01v8 w={1.0*n} l={LDEC} nf=1\n"
         prev=nxt
     for i,a in enumerate(ins):
-        s+=f"Xp{name}_{i} {y} {a} vddd vddd sky130_fd_pr__pfet_01v8 w=1.0 l=0.15 nf=1\n"
+        s+=f"Xp{name}_{i} {y} {a} vddd vddd sky130_fd_pr__pfet_01v8 w=1.0 l={LDEC} nf=1\n"
     return s
 def mos5(name,kind,d,g,s_,b,W,l=0.5,wmax=16.0):
     n=int(np.ceil(W/wmax-1e-9)); w=W/n
