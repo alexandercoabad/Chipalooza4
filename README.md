@@ -14,7 +14,7 @@ The proposal is in `docs/`. Status: proposal stage; all v2 results are pre-layou
 | `v1/bench/` | `digitize_video_frames.py`: reads the Bode curves from frames of a bench screen recording (the video itself is not in the repo) |
 | `v2/sim/` | v2 simulation scripts and design data (`rin_design.json`, input-resistor values) |
 | `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` (xschem itself not run) |
-| `Makefile`, `.github/workflows/ci.yml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` on every push and `verify` on demand |
+| `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | Proposal document |
 
@@ -36,16 +36,16 @@ All checks below are schematic-level (ngspice, Sky130 models); there is no layou
 |---|---|---|
 | xschem schematics vs the simulated netlist (flat graph comparison, 362 devices) with 8 injected faults | match; all 8 faults rejected | `v2/schem/check_v2_xschem.py` |
 | xschem netlist of the testbench simulated in ngspice (code 7, 50 pF bank, tt) | 25.04 dB, fL 0.447 MHz = `ctl_integration.txt`; xschem itself run headless (3.4.4) | `v2/schem/run_xschem_sim.py` |
-| Decoder + level shifters: all 16 control patterns, levels, static current, delay | correct over the simulated conditions | `results/ctl_corners.txt` |
-| Full amplifier with real controls and switched banks vs the ideal-control netlist | gain at most 0.16 dB lower; corners unchanged | `results/ctl_integration.txt` |
-| Spec table vs the full amplifier (real controls), 9 PVT corners, 216 runs | 11 of 13 rows pass; 2 findings below | `results/verify_corners.txt`, `.json` |
-| Code staircase 0 -> 7 -> 0 with the real decoder, 800 kHz sine, 3 corners | pass: amplitude within 0.09 dB of the AC gain in every segment; settles within 1 cycle (1.2 us) of a code change; V(g) disturbance < 40 mV | `results/verify_transient.txt` |
-| Monte Carlo of local mismatch of all thick-oxide devices, 50 samples, tt | pass: gain sigma 0.002 / 0.005 / 0.014 dB (codes 0 / 3 / 7), bias sigma 0.6 mV | `results/verify_mc.txt` |
+| Decoder + level shifters: all 16 control patterns, levels, static current, delay | correct over the simulated conditions (0.15 µm decoder; not re-run at 0.25 µm, see `ctl_leak_study.txt` for two corners) | `results/ctl_corners.txt` |
+| Full amplifier with real controls and switched banks vs the ideal-control netlist | gain at most 0.16 dB lower; corners unchanged (0.15 µm decoder, not re-run) | `results/ctl_integration.txt` |
+| Spec table vs the full amplifier (real controls), 9 PVT corners, 216 runs | 12 of 13 rows pass; 1 finding below | `results/verify_corners.txt`, `.json` |
+| Code staircase 0 -> 7 -> 0 with the real decoder, 800 kHz sine, 3 corners | pass (0.15 µm decoder, not re-run): amplitude within 0.09 dB of the AC gain in every segment; settles within 1 cycle (1.2 us) of a code change; V(g) disturbance < 40 mV | `results/verify_transient.txt` |
+| Monte Carlo of local mismatch of all thick-oxide devices, 50 samples, tt | pass (0.15 µm decoder, not re-run): gain sigma 0.002 / 0.005 / 0.014 dB (codes 0 / 3 / 7), bias sigma 0.6 mV | `results/verify_mc.txt` |
 | PVT with ideal controls (480 runs), noise, THD, settling, load, R/C corners | see the proposal numbers | `results/pvt_summary.txt`, `results/gaps_*.json`, `results/fh_results.txt` |
 
-Findings of `verify_corners.py` (these rows of the target-specification table are not met as written):
+Findings of `verify_corners.py` (one row of the target-specification table is not met as written; the power-down row is resolved):
 - **Gain step maximum.** Simulated steps are 1.62 to 2.24 dB; the table says 1.6 to 2.2 dB. The 2.24 dB is codes 6 to 7 at ff, 3.63 V, -40 C. Either state 2.3 dB as the maximum or accept 2.2 dB as a rounded value.
-- **Power-down current from VDD_D.** The 1.8 V decoder leaks up to 3.9 uA with EN = 0 at 110 C (fs, 2.97 V / 1.62 V; `ctl_corners.txt` gives up to 2.2 uA at ff and 7.6 uA at fs, 110 C, at their own VDD_D), against a 1 uA limit; at 27 C and below it is at most 10.2 nA, and the VDD_A current is at most 79 nA everywhere. The limit needs to be restated per supply and temperature.
+- **Power-down current from VDD_D (resolved, row passes).** The 1.8 V decoder devices were lengthened from 0.15 to 0.25 µm (`LDEC` in `ctl.py`). The VDD_D power-down current (EN = 0) is now 7.8 nA worst case (code 0, fs, 110 C, VDD_A 2.97 V / VDD_D 1.62 V) against the 1 µA limit, and at most 0.1 nA at 27 C and below; the VDD_A current is at most 79 nA everywhere. The 0.15 µm version leaked up to 7.6 µA at 110 C. `results/ctl_corners.txt` and the other stored decoder results are from the 0.15 µm version and were not re-run; the length study is in `results/ctl_leak_study.txt`.
 - The power-down output voltage is at most 9.73 mV against a 10 mV limit: little margin.
 
 Not covered, and not claimed: resistor and capacitor mismatch (the ngspice poly-resistor and MiM models carry no local mismatch), 1.8 V-device mismatch, supply sequencing, ESD, layout parasitics.
@@ -106,7 +106,7 @@ Apache-2.0 (see `LICENSE`).
 
 The 1.8 V controls are decoded in the 1.8 V domain and shifted to the 3.3 V analog supply (`v2/sim/ctl.py`). The level shifter in the separate SMACD repository is a 3.3 V to 1.8 V down-shifter and could not be reused for this direction; this one is new (cross-coupled thick-oxide latch, input inverter on VDD_D, output buffers on VDD_A).
 
-- Over 53 process, supply and temperature conditions all 16 control patterns give correct levels (within 1 % of VDD_A of the rails). Input-to-output delay 0.7 to 2.8 ns.
-- Static supply current: VDD_A at most 96 nA; VDD_D 5.6 nA typical (27 C, 1.8 V), up to 2.2 µA at ff 110 C and up to 7.6 µA at fs 110 C with EN = 0. The power-down limit in the proposal (1 µA) therefore holds for VDD_A in every simulated condition, and for VDD_D at 27 C in every corner (at most 0.15 µA) and at 110 C only for the tt and ss corners; see `results/ctl_corners.txt`.
-- With the real controls and switched capacitor banks the gain is at most 0.16 dB below the ideal-control netlist and the corner frequencies are unchanged. The Cc switches must sit between the input and the capacitor: on the capacitor-to-virtual-ground side, a 4/12 µm switch cost 1.5 dB at the top code (its on-resistance adds to the 3 kΩ branch) and a large one cost 0.5 dB at 10 pF (off-switch junction capacitance on the virtual ground).
+- Over 53 process, supply and temperature conditions all 16 control patterns give correct levels (within 1 % of VDD_A of the rails). Input-to-output delay 0.7 to 2.8 ns. These are 0.15 µm results; at 0.25 µm only the leakage study re-checked the 16 patterns (two corners, 0 failures, delay 2.56 ns at ss, -40 C).
+- Static supply current: VDD_A at most 96 nA. The decoder devices were lengthened from 0.15 to 0.25 µm, and with that the VDD_D power-down current (EN = 0) is 7.8 nA worst case (`results/verify_corners.txt`; at most 0.1 nA at 27 C and below). The power-down limit in the proposal (1 µA) therefore holds for VDD_A and for VDD_D in every simulated condition, and that row passes. `results/ctl_corners.txt` (VDD_D 5.6 nA typical, up to 2.2 µA at ff and 7.6 µA at fs, 110 C) and the other stored decoder results (`ctl_integration.txt`, `verify_transient.txt`, `verify_mc.txt`) are from the 0.15 µm version; see `results/ctl_leak_study.txt` for the length comparison.
+- With the real controls and switched capacitor banks the gain is at most 0.16 dB below the ideal-control netlist and the corner frequencies are unchanged (0.15 µm decoder, not re-run at 0.25 µm). The Cc switches must sit between the input and the capacitor: on the capacitor-to-virtual-ground side, a 4/12 µm switch cost 1.5 dB at the top code (its on-resistance adds to the 3 kΩ branch) and a large one cost 0.5 dB at 10 pF (off-switch junction capacitance on the virtual ground).
 - Not done: layout, LVS, post-layout simulation, large-signal (THD) effect of the switches, supply sequencing, ESD. Area is not extracted (rough estimate in the review notes).
