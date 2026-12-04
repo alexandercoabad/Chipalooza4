@@ -42,7 +42,7 @@ All checks below are schematic-level (ngspice, Sky130 models); there is no layou
 | Code staircase 0 -> 7 -> 0 with the real decoder, 800 kHz sine, 3 corners | pass: amplitude within 0.10 dB of the AC gain in every segment; settles within 1 cycle (1.2 us) of a code change; V(g) disturbance < 40 mV | `results/verify_transient.txt` |
 | Monte Carlo of local mismatch of all thick-oxide devices, 50 samples, tt | pass: gain sigma 0.002 / 0.005 / 0.005 dB (codes 0 / 3 / 7), bias sigma 0.6 mV | `results/verify_mc.txt` |
 | PVT with ideal controls (480 runs): gain, step, input impedance, bias, upper corner | `results/pvt_summary.txt` |
-| Noise, THD, settling, load, R/C corners | from the previous code 6/7 resistors and switches, not re-run; see the note below | `results/gaps_*.json`, `results/fh_results.txt` |
+| Noise, THD (worst -45.8 dB at 1 Vpp, limit -40 dB), settling after enable (worst 9.8 µs, limit 50 µs), load, R/C corners, upper corner | pass; re-run with the 16/48 um switches on codes 6 and 7 | `results/gaps_*.json`, `results/fh_results.txt`, `results/plots/` |
 
 Notes on `verify_corners.py` (all 13 rows pass):
 - **Gain step.** Simulated steps are 1.70 to 2.18 dB (codes 6 to 7 at both extremes), inside the 1.6 to 2.2 dB window. The earlier version failed at 2.24 dB (ff, 3.63 V, -40 C): the 6 to 7 step spread was 0.62 dB, wider than the 0.6 dB window, mostly from the on-resistance of the branch transmission gate in series with the 3.1 kohm code 7 resistor. The switches of codes 6 and 7 are now 16/48 um (`TG_SCALE` in `v2.py`; codes 0 to 5 stay 8/24 um) and their input resistors were re-solved to 4701 and 3341 ohm for 23.5 and 25.5 dB at tt. Cost: a little more area, and 0.70 MHz instead of 0.73 MHz as the lowest upper corner at code 7 (limit 0.5 MHz).
@@ -84,7 +84,7 @@ cd v2/sim && python3 smoke_test.py      # expects about 25.5 dB
 
 Scripts write `.pkl`/`.json` result files into the working directory; these are not committed (they can be regenerated).
 `pvt.py`/`analyze_pvt.py` were re-run in this repository layout (480 runs, 0 failed, about 7 minutes on 2 cores) with the 16/48 um switches on codes 6 and 7: gain error -1.58/+0.86 dB, step 1.70-2.18 dB (monotonic at every corner), Zin 4.94-29.42 kOhm, bias 1.315-1.987 V, Idd 0.23-0.93 mA, upper corner min 0.73 MHz. The proposal still quotes the numbers from before that change (-2.06/+1.11 dB, step 1.62-2.24 dB, Zin 4.89 kOhm, upper corner 0.82 MHz). Output: `results/pvt_summary.txt`. `pvt.py` uses a 1 uF coupling capacitor, so it does not exercise the 10/30/50 pF bank.
-`rerun30.py` and `rerun50.py` were re-run in this layout (before the code 6/7 switch change, not repeated since); output in `results/rerun_cc_bank.txt` (fL 200-708 kHz at 30 pF and 126-447 kHz at 50 pF, worst settling 9.84 µs).
+`rerun30.py` and `rerun50.py` were re-run in this layout; output in `results/rerun_cc_bank.txt` (fL 200-708 kHz at 30 pF and 126-447 kHz at 50 pF, worst settling 9.83 µs).
 Also checked in this repository layout: `smoke_test.py`, `make_plots.py`, `rerun30.py`, `v1/sim/v1_overlay.py`, `v1/sim/v1val2.py`.
 The plots show pre-layout typical-corner or stated-corner results; the 100 kHz point in the noise plot is the spec point, and the settling plot is for code 0.
 

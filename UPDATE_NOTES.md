@@ -29,5 +29,8 @@ Fix: the transmission gates of codes 6 and 7 are twice as wide. No spec change.
 | `results/ctl_corners.txt`, `ctl_integration.txt` | Re-run with 0.25 um decoder and the new switches (these were from 0.15 um) |
 | `results/pvt_summary.txt` | Re-run, 480 runs: step 1.70 to 2.18 dB, gain error -1.58/+0.86 dB, upper corner min 0.73 MHz |
 | `results/plots/` | Regenerated with `make_plots.py --fresh` |
+| `results/gaps_*.json`, `fh_results.txt`, `rerun_cc_bank.txt` | Re-run (see below) |
 
-Not re-run after this change (they use the previous code 6/7 resistors and switches): `gaps.py`, `fh.py`, `thd.py`, `sims2.py` results (`gaps_*.json`, `fh_results.txt`), `rerun30.py`/`rerun50.py` (`rerun_cc_bank.txt`), the xschem netlist simulation (`run_xschem_sim.py`; xschem not available), and the numbers quoted in `docs/Chipalooza_Challenge4_proposal.docx`.
+Also re-run after this change with the new switches: `gaps.py` (`gaps_load/pvt/rc/thd/settle.json`), `fh.py` (`fh_results.txt`), `rerun30.py` and `rerun50.py` (`rerun_cc_bank.txt`). Worst THD at 1 Vpp is -45.8 dB (ff, 3.63 V, 110 C, code 7; limit -40 dB), worst settling after enable 9.8 us (limit 50 us), upper corner at code 7 at least 0.73 MHz. `gaps_settle.json` was previously a 160 pF coupling run; it now follows `gaps.py` (50 pF, the current bank). Code 0 numbers moved slightly too (peaking 0.16 to 0.18 dB), because the larger off-switches add capacitance on the virtual ground.
+
+Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not available here). `docs/Chipalooza_Challenge4_proposal.docx` is the submitted document and is deliberately not changed; it still quotes the numbers from before the switch change (gain step 1.62 to 2.24 dB, gain error -2.1/+1.1 dB, upper corner 0.89 MHz at the top code, power-down 0.3 uA).
