@@ -3,9 +3,7 @@
 Self-biased CMOS inverter amplifier with a switched input-resistor bank (8 gain codes),
 a switched on-chip coupling-capacitor bank (off / 10 / 30 / 50 pF, external capacitor on CEXT),
 a switched feedback-capacitor bank (0 / 1 / 4 / 16 pF) and an enable. 3.3 V analog supply.
-The proposal and the schematic review summary are in `docs/`. Status: schematic stage; all v2 results are pre-layout schematic simulation.
-
-**Note on the proposal document.** `docs/Chipalooza_Challenge4_proposal.docx` is the document as submitted for the proposal review and is deliberately not updated. Where its numbers differ from the results in this repository (gain step, gain error, upper corner at the top code, power-down current), the repository and `docs/Chipalooza_4_Schematic_Review_Summary.docx` are current; the differences are listed in the summary's "Changes since the proposal" section.
+The proposal is in `docs/`. Status: proposal stage; all v2 results are pre-layout schematic simulation.
 
 ## Layout of this repository
 
@@ -18,7 +16,7 @@ The proposal and the schematic review summary are in `docs/`. Status: schematic 
 | `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` and netlisted with xschem 3.4.4 (headless) for the testbench simulation |
 | `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
-| `docs/` | `Chipalooza_Challenge4_proposal.docx` (proposal as submitted, not updated) and `Chipalooza_4_Schematic_Review_Summary.docx` (summary for the schematic design review, current numbers) |
+| `docs/` | Proposal document |
 
 The v1 file and module names (`tt_um_..._mixedsignal`) are those of the Tiny Tapeout submission and are left
 unchanged so that the GDS, LEF, Magic and extracted views stay consistent.
