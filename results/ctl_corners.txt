@@ -1,38 +1,38 @@
 ctlsim.py: decoder + 15 level shifters (1.8 V -> 3.3 V), transistor level, pre-layout, ngspice 42, Sky130 models
-Loads: real gate devices of the branch TGs (8/24 um), Cc/Cf bank TGs, enable header 300 um / footer 100 um.
-Static: DC operating point of all 16 control patterns (8 gain codes, HP 1-3, LP 1-3, EN = 0).
+Loads: real gate devices of the branch TGs (8/24 um for codes 0 to 5, 16/48 um for codes 6 and 7), Cc/Cf bank TGs, enable header 300 um / footer 100 um.
+Static: DC operating point of all 15 control patterns (8 gain codes, HP 1-3, LP 1-3, EN = 0).
 Delay: input edge to output crossing 50 % of VDD_A (gain code 0 -> 7, EN 1 -> 0, EN 0 -> 1 with HP 0 -> 3).
 
 conditions: 53 (5 process corners x -40/27/110 C x (VDD_D, VDD_A) = (1.62,3.63),(1.8,3.3),(1.98,2.97), plus (1.62,2.97),(1.98,3.63) for ss/ff at -40 and 110 C)
-logic failures: 0 (every output within 1 % of VDD_A of its expected rail in all 16 patterns)
+logic failures: 0 (every output within 1 % of VDD_A of its expected rail in all 15 patterns)
 lowest logic-high / VDD_A: 1.0000 ; highest logic-low: 0.0000 V
 static VDD_A current, max over all conditions and patterns: 95.9 nA
-static VDD_D current, max over all conditions and patterns: 9.88 uA
-delay over 27 conditions (tt/ss/ff, three temperatures, three supply pairs): min 0.68 ns, max 2.80 ns
+static VDD_D current, max over all conditions and patterns: 12.1 nA
+delay over 27 conditions (tt/ss/ff, three temperatures, three supply pairs): min 0.76 ns, max 2.84 ns
 
 EN = 0 static supply current (nA), (corner, T, VDD_D, VDD_A): VDD_D, VDD_A
    ('tt', -40, 1.8, 3.3) 0.1, 0.20
-   ('tt', 27, 1.8, 3.3) 5.6, 0.36
-   ('tt', 110, 1.8, 3.3) 343.6, 12.19
+   ('tt', 27, 1.8, 3.3) 0.1, 0.36
+   ('tt', 110, 1.8, 3.3) 0.5, 12.19
    ('ss', -40, 1.8, 3.3) 0.1, 0.20
-   ('ss', 27, 1.8, 3.3) 0.2, 0.23
-   ('ss', 110, 1.8, 3.3) 24.7, 3.34
-   ('ff', -40, 1.8, 3.3) 1.3, 0.20
-   ('ff', 27, 1.8, 3.3) 81.0, 1.10
-   ('ff', 110, 1.62, 3.63) 1645.0, 53.29
-   ('ff', 110, 1.8, 3.3) 2191.7, 48.35
-   ('ff', 110, 1.98, 2.97) 2925.8, 43.66
+   ('ss', 27, 1.8, 3.3) 0.1, 0.23
+   ('ss', 110, 1.8, 3.3) 0.2, 3.34
+   ('ff', -40, 1.8, 3.3) 0.1, 0.20
+   ('ff', 27, 1.8, 3.3) 0.1, 1.10
+   ('ff', 110, 1.62, 3.63) 2.9, 53.27
+   ('ff', 110, 1.8, 3.3) 3.1, 48.32
+   ('ff', 110, 1.98, 2.97) 3.3, 43.63
    ('sf', -40, 1.8, 3.3) 0.1, 0.21
-   ('sf', 27, 1.8, 3.3) 0.3, 2.17
-   ('sf', 110, 1.62, 3.63) 11.1, 95.94
-   ('sf', 110, 1.8, 3.3) 13.6, 86.98
-   ('sf', 110, 1.98, 2.97) 16.5, 78.47
-   ('fs', -40, 1.8, 3.3) 6.2, 0.20
-   ('fs', 27, 1.8, 3.3) 258.9, 0.22
-   ('fs', 110, 1.62, 3.63) 3928.3, 4.82
-   ('fs', 110, 1.8, 3.3) 5460.3, 4.24
-   ('fs', 110, 1.98, 2.97) 7576.0, 3.73
-   ('ff', 110, 1.62, 2.97) 1645.0, 43.65
-   ('ff', 110, 1.98, 3.63) 2925.8, 53.31
+   ('sf', 27, 1.8, 3.3) 0.1, 2.17
+   ('sf', 110, 1.62, 3.63) 1.2, 95.94
+   ('sf', 110, 1.8, 3.3) 1.3, 86.98
+   ('sf', 110, 1.98, 2.97) 1.4, 78.47
+   ('fs', -40, 1.8, 3.3) 0.1, 0.20
+   ('fs', 27, 1.8, 3.3) 0.2, 0.22
+   ('fs', 110, 1.62, 3.63) 7.8, 4.81
+   ('fs', 110, 1.8, 3.3) 8.3, 4.23
+   ('fs', 110, 1.98, 2.97) 9.0, 3.72
+   ('ff', 110, 1.62, 2.97) 2.9, 43.63
+   ('ff', 110, 1.98, 3.63) 3.3, 53.27
 
 Note: transient supply-current samples are not reported; they were dominated by settling and solver noise, and the DC operating-point values above are the static currents.

@@ -1,16 +1,16 @@
 verify_corners.py: v2 amplifier with real decoder, level shifters and switched banks; 216 runs, 9 corners (process, T C, VDD_A, VDD_D): [('tt', 27, 3.3, 1.8), ('ss', 110, 2.97, 1.62), ('ff', -40, 3.63, 1.98), ('ss', -40, 2.97, 1.62), ('ff', 110, 3.63, 1.98), ('sf', 110, 2.97, 1.62), ('fs', -40, 3.63, 1.98), ('sf', -40, 3.63, 1.98), ('fs', 110, 2.97, 1.62)]
-time 440 s; external-capacitor mode = 1 uF on CEXT, gain at 100 kHz
-PASS  midband gain range 10.5 to 27 dB: 11.02 to 26.61 dB
-PASS  gain error vs nominal -3 to +2 dB: -2.06 dB (code 7, hp 0, lp 0, ss 110 C 2.97 V) to +1.11 dB (code 7, hp 0, lp 0, ff -40 C 3.63 V)
-FAIL  gain step 1.6 to 2.2 dB, monotonic: 1.62 dB (codes 6->7, ss 110 C) to 2.24 dB (codes 6->7, ff -40 C)
-PASS  input impedance 4 to 32 kohm (100 kHz): 4.89 to 29.42 kohm
+time 254 s; external-capacitor mode = 1 uF on CEXT, gain at 100 kHz
+PASS  midband gain range 10.5 to 27 dB: 11.02 to 26.36 dB
+PASS  gain error vs nominal -3 to +2 dB: -1.59 dB (code 7, hp 0, lp 0, ss 110 C 2.97 V) to +0.86 dB (code 7, hp 0, lp 0, ff -40 C 3.63 V)
+PASS  gain step 1.6 to 2.2 dB, monotonic: 1.70 dB (codes 6->7, ss 110 C) to 2.18 dB (codes 6->7, ff -40 C)
+PASS  input impedance 4 to 32 kohm (100 kHz): 4.93 to 29.42 kohm
 PASS  bias point 0.44 to 0.55 of VDD_A: 0.458 to 0.538 (V(g) 1.380 to 1.904 V)
 PASS  supply current enabled <= 1.2 mA (VDD_A + VDD_D): 0.230 to 0.926 mA (core + decoder + level shifters)
-PASS  on-chip high-pass corner 100 kHz to 1.5 MHz: 106 kHz to 1.37 MHz
-PASS  peak gain with the on-chip bank inside 10.5 to 27 dB: 10.61 to 26.30 dB
-PASS  upper corner, widest setting, code 7 >= 500 kHz: 0.73 to 1.40 MHz
+PASS  on-chip high-pass corner 100 kHz to 1.5 MHz: 106 kHz to 1.36 MHz
+PASS  peak gain with the on-chip bank inside 10.5 to 27 dB: 10.60 to 26.06 dB
+PASS  upper corner, widest setting, code 7 >= 500 kHz: 0.70 to 1.45 MHz
 PASS  upper corner decreases with every low-pass setting (codes 0 and 7): all corners
 PASS  power-down current VDD_A <= 1 uA: 78.73 nA max
 PASS  power-down current VDD_D <= 1 uA: 7.8 nA max (code 0, hp 0, lp 0, fs 110 C 2.97 V); 27 C and below: 0.1 nA
 PASS  power-down output < 10 mV: 9.73 mV max
-TOTAL: 12/13 checks pass
+TOTAL: 13/13 checks pass

@@ -177,7 +177,7 @@ N 1280 1280 1310 1280 {lab=vss}
 C {devices/lab_pin.sym} 1310 1280 0 1 {name=p74 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/res_xhigh_po_5p73.sym} 600 1520 0 0 {name=rin6
 W=5.73
-L=12.7398
+L=13.4697
 model=res_xhigh_po_5p73
 spiceprefix=X
 mult=1}
@@ -187,7 +187,7 @@ N 600 1550 570 1550 {lab=b6}
 C {devices/lab_pin.sym} 570 1550 0 0 {name=p76 sig_type=std_logic lab=b6}
 N 580 1520 550 1520 {lab=vss}
 C {devices/lab_pin.sym} 550 1520 0 0 {name=p77 sig_type=std_logic lab=vss}
-C {v2_tg_rin.sym} 1100 1520 0 0 {name=xg6}
+C {v2_tg_rin2x.sym} 1100 1520 0 0 {name=xg6}
 N 920 1500 890 1500 {lab=b6}
 C {devices/lab_pin.sym} 890 1500 0 0 {name=p78 sig_type=std_logic lab=b6}
 N 920 1520 890 1520 {lab=g}
@@ -202,7 +202,7 @@ N 1280 1540 1310 1540 {lab=vss}
 C {devices/lab_pin.sym} 1310 1540 0 1 {name=p83 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/res_xhigh_po_5p73.sym} 600 1780 0 0 {name=rin7
 W=5.73
-L=8.8433
+L=9.5731
 model=res_xhigh_po_5p73
 spiceprefix=X
 mult=1}
@@ -212,7 +212,7 @@ N 600 1810 570 1810 {lab=b7}
 C {devices/lab_pin.sym} 570 1810 0 0 {name=p85 sig_type=std_logic lab=b7}
 N 580 1780 550 1780 {lab=vss}
 C {devices/lab_pin.sym} 550 1780 0 0 {name=p86 sig_type=std_logic lab=vss}
-C {v2_tg_rin.sym} 1100 1780 0 0 {name=xg7}
+C {v2_tg_rin2x.sym} 1100 1780 0 0 {name=xg7}
 N 920 1760 890 1760 {lab=b7}
 C {devices/lab_pin.sym} 890 1760 0 0 {name=p87 sig_type=std_logic lab=b7}
 N 920 1780 890 1780 {lab=g}

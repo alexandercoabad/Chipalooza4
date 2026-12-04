@@ -1,6 +1,6 @@
 ctl_leak_study.py: power-down current of the 1.8 V decoder + level shifters (EN = 0, gain 0, HP 0, LP 0) vs channel length L of the
 1.8 V logic devices (nfet_01v8 / pfet_01v8 in ctl.inv18 and ctl.nand18). Pre-layout, ngspice 42, Sky130 models.
-Leakage: 5 process corners x 27 and 110 C at VDD_D 1.98 V, VDD_A 3.3 V. Logic: 16-pattern static check at (ss, -40 C, 1.62/3.63 V) and
+Leakage: 5 process corners x 27 and 110 C at VDD_D 1.98 V, VDD_A 3.3 V. Logic: 15-pattern static check at (ss, -40 C, 1.62/3.63 V) and
 (ff, 110 C, 1.98/3.63 V). Delay: gain 0->7, EN and HP edges at (ss, -40 C, 1.62/3.63 V).
 
 L = 0.15 um: VDD_D power-down worst 7576.0 nA (fs, 110 C) | 27 C worst 381.0 nA (fs) | logic failures 0 | delay 2.49 ns

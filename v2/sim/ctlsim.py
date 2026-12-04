@@ -1,6 +1,6 @@
-"""Control block (ctl.py) check over corners: (1) DC truth table of all 16 control patterns, logic levels and static supply currents;
+"""Control block (ctl.py) check over corners: (1) DC truth table of all 15 control patterns, logic levels and static supply currents;
 (2) a short transient for input-to-output delay.  Usage: python3 ctlsim.py [quick]"""
-import numpy as np, simlib, ctl, pickle, time, sys, re
+import numpy as np, simlib, ctl, v2, pickle, time, sys, re
 from multiprocessing import Pool
 PATS=[(k,0,0,1) for k in range(8)]+[(0,h,0,1) for h in (1,2,3)]+[(0,0,l,1) for l in (1,2,3)]+[(0,0,0,0)]
 def bitsof(p):
@@ -9,7 +9,8 @@ def bitsof(p):
 def loads():
     s=''
     for k in range(8):
-        s+=f"Xls{k} 0 s{k} 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=8 l=0.5 nf=1\nXlsb{k} vdda sb{k} vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w=24 l=0.5 nf=1\n"
+        sc=v2.TG_SCALE[k]   # real gate load of the branch TG (16/48 um on codes 6 and 7)
+        s+=f"Xls{k} 0 s{k} 0 0 sky130_fd_pr__nfet_g5v0d10v5 w={8*sc} l=0.5 nf=1\nXlsb{k} vdda sb{k} vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w={24*sc} l=0.5 nf=1\n"
     for k in (1,2,3):
         s+=f"Xlh{k} 0 h{k} 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=4 l=0.5 nf=1\nXlhb{k} vdda hb{k} vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w=12 l=0.5 nf=1\n"
         s+=f"Xll{k} 0 l{k} 0 0 sky130_fd_pr__nfet_g5v0d10v5 w=2 l=0.5 nf=1\nXllb{k} vdda lb{k} vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w=6 l=0.5 nf=1\n"

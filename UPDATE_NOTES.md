@@ -11,5 +11,23 @@ Copy these files over the repository (same paths).
 | `results/ctl_leak_study.txt` | New summary of the length study |
 | `results/verify_corners.txt/.json` | Re-run with 0.25 um: 12/13 pass (VDD_D power-down 7.8 nA); old run kept as `verify_corners_L0.15.txt` |
 
-Not re-run with 0.25 um (stored results are from 0.15 um): `ctlsim.py` (`ctl_corners.txt`), `ctlint.py` (`ctl_integration.txt`), `verify_mc.py`, `verify_transient.py`.
-Remaining failing row: gain step maximum 2.24 dB against 2.2 dB (needs a spec change; rule 9).
+Superseded by the update below: the stored decoder, integration, transient and Monte Carlo results were re-run, and the gain-step row now passes.
+
+# Update 2: 16/48 um branch switches on codes 6 and 7
+
+Gain-step row (1.6 to 2.2 dB) failed at 2.24 dB (codes 6 to 7, ff, 3.63 V, -40 C): the step spread over PVT was 0.62 dB, wider than the 0.6 dB window, mainly from the branch-switch on-resistance in series with the 3.1 kohm code 7 resistor.
+Fix: the transmission gates of codes 6 and 7 are twice as wide. No spec change.
+
+| File | Change |
+|---|---|
+| `v2/sim/v2.py` | `TG_SCALE = [1,1,1,1,1,1,2,2]`; `tg()` takes `scale`; branch switches of codes 6 and 7 are 16/48 um |
+| `v2/sim/rin_design.json` | Codes 6 and 7 re-solved at tt/27 C/3.3 V: 4701.48 and 3341.41 ohm (were 4446.69 and 3086.66) |
+| `v2/sim/ctlsim.py` | Branch-switch gate loads follow `TG_SCALE`; "15 control patterns" (the script has always tested 15, not 16) |
+| `v2/schem/gen_v2_xschem.py`, `v2/schem/*.sch/.sym` | New leaf cell `v2_tg_rin2x` used by branches 6 and 7; regenerated; `check_v2_xschem.py` passes |
+| `results/verify_corners.txt/.json` | 13/13 pass: gain step 1.70 to 2.18 dB, gain error -1.59/+0.86 dB, upper corner 0.70 to 1.45 MHz |
+| `results/verify_transient.txt`, `verify_mc.txt/.json` | Re-run (pass); gain sigma at code 7 0.005 dB |
+| `results/ctl_corners.txt`, `ctl_integration.txt` | Re-run with 0.25 um decoder and the new switches (these were from 0.15 um) |
+| `results/pvt_summary.txt` | Re-run, 480 runs: step 1.70 to 2.18 dB, gain error -1.58/+0.86 dB, upper corner min 0.73 MHz |
+| `results/plots/` | Regenerated with `make_plots.py --fresh` |
+
+Not re-run after this change (they use the previous code 6/7 resistors and switches): `gaps.py`, `fh.py`, `thd.py`, `sims2.py` results (`gaps_*.json`, `fh_results.txt`), `rerun30.py`/`rerun50.py` (`rerun_cc_bank.txt`), the xschem netlist simulation (`run_xschem_sim.py`; xschem not available), and the numbers quoted in `docs/Chipalooza_Challenge4_proposal.docx`.

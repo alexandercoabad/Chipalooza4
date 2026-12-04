@@ -1,56 +1,56 @@
-verify_transient.py: code staircase 0 -> 7 -> 0, 800 kHz sine 10 mV peak, 50 pF coupling bank, LP 0, real decoder + level shifters; segment 16 us; time 357 s
+verify_transient.py: code staircase 0 -> 7 -> 0, 800 kHz sine 10 mV peak, 50 pF coupling bank, LP 0, real decoder + level shifters; segment 16 us; time 483 s
 corner ('tt', 27, 3.3, 1.8): PASS (transient amplitude within 0.09 dB of the AC gain in every segment; limit 0.5 dB)
   segment  0 code 0: transient  11.57 dB, AC  11.48 dB, difference +0.09 dB, settled after 0 cycles (0.0 us), V(g) 1.626 V
-  segment  1 code 1: transient  13.44 dB, AC  13.45 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
+  segment  1 code 1: transient  13.44 dB, AC  13.44 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment  2 code 2: transient  15.40 dB, AC  15.40 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment  3 code 3: transient  17.35 dB, AC  17.36 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment  4 code 4: transient  19.29 dB, AC  19.30 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.626 V
   segment  5 code 5: transient  21.22 dB, AC  21.22 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
-  segment  6 code 6: transient  23.13 dB, AC  23.14 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
+  segment  6 code 6: transient  23.14 dB, AC  23.14 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment  7 code 7: transient  25.02 dB, AC  25.03 dB, difference -0.01 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment  8 code 7: transient  25.02 dB, AC  25.03 dB, difference -0.01 dB, settled after 0 cycles (0.0 us), V(g) 1.626 V
-  segment  9 code 6: transient  23.13 dB, AC  23.14 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
+  segment  9 code 6: transient  23.14 dB, AC  23.14 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment 10 code 5: transient  21.22 dB, AC  21.22 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment 11 code 4: transient  19.29 dB, AC  19.30 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment 12 code 3: transient  17.35 dB, AC  17.36 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment 13 code 2: transient  15.40 dB, AC  15.40 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
-  segment 14 code 1: transient  13.44 dB, AC  13.45 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
+  segment 14 code 1: transient  13.44 dB, AC  13.44 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
   segment 15 code 0: transient  11.47 dB, AC  11.48 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.626 V
-  longest settling after a code change 1 cycles (1.2 us); supply current 0.486 mA steady, 0.694 mA peak within 1 us of a code change; V(g) over the run 1.618 to 1.643 V
-corner ('ss', 110, 2.97, 1.62): PASS (transient amplitude within 0.07 dB of the AC gain in every segment; limit 0.5 dB)
-  segment  0 code 0: transient  10.95 dB, AC  10.88 dB, difference +0.07 dB, settled after 0 cycles (0.0 us), V(g) 1.478 V
+  longest settling after a code change 1 cycles (1.2 us); supply current 0.486 mA steady, 1.006 mA peak within 1 us of a code change; V(g) over the run 1.618 to 1.634 V
+corner ('ss', 110, 2.97, 1.62): PASS (transient amplitude within 0.08 dB of the AC gain in every segment; limit 0.5 dB)
+  segment  0 code 0: transient  10.97 dB, AC  10.88 dB, difference +0.08 dB, settled after 0 cycles (0.0 us), V(g) 1.478 V
   segment  1 code 1: transient  12.69 dB, AC  12.70 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
   segment  2 code 2: transient  14.46 dB, AC  14.46 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
   segment  3 code 3: transient  16.17 dB, AC  16.17 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment  4 code 4: transient  17.81 dB, AC  17.82 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment  5 code 5: transient  19.37 dB, AC  19.38 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment  6 code 6: transient  20.84 dB, AC  20.84 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment  7 code 7: transient  22.19 dB, AC  22.20 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment  8 code 7: transient  22.19 dB, AC  22.20 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.478 V
-  segment  9 code 6: transient  20.84 dB, AC  20.84 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment 10 code 5: transient  19.37 dB, AC  19.38 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment 11 code 4: transient  17.81 dB, AC  17.82 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
+  segment  4 code 4: transient  17.81 dB, AC  17.81 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.478 V
+  segment  5 code 5: transient  19.37 dB, AC  19.37 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
+  segment  6 code 6: transient  21.17 dB, AC  21.18 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
+  segment  7 code 7: transient  22.58 dB, AC  22.58 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
+  segment  8 code 7: transient  22.58 dB, AC  22.58 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.478 V
+  segment  9 code 6: transient  21.17 dB, AC  21.18 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.478 V
+  segment 10 code 5: transient  19.37 dB, AC  19.37 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
+  segment 11 code 4: transient  17.81 dB, AC  17.81 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
   segment 12 code 3: transient  16.17 dB, AC  16.17 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
   segment 13 code 2: transient  14.46 dB, AC  14.46 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  segment 14 code 1: transient  12.69 dB, AC  12.70 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.478 V
+  segment 14 code 1: transient  12.69 dB, AC  12.70 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
   segment 15 code 0: transient  10.88 dB, AC  10.88 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.478 V
-  longest settling after a code change 1 cycles (1.2 us); supply current 0.263 mA steady, 0.316 mA peak within 1 us of a code change; V(g) over the run 1.467 to 1.493 V
-corner ('ff', -40, 3.63, 1.98): PASS (transient amplitude within 0.03 dB of the AC gain in every segment; limit 0.5 dB)
-  segment  0 code 0: transient  11.69 dB, AC  11.72 dB, difference -0.03 dB, settled after 0 cycles (0.0 us), V(g) 1.780 V
+  longest settling after a code change 1 cycles (1.2 us); supply current 0.263 mA steady, 0.443 mA peak within 1 us of a code change; V(g) over the run 1.468 to 1.488 V
+corner ('ff', -40, 3.63, 1.98): PASS (transient amplitude within 0.10 dB of the AC gain in every segment; limit 0.5 dB)
+  segment  0 code 0: transient  11.81 dB, AC  11.72 dB, difference +0.10 dB, settled after 0 cycles (0.0 us), V(g) 1.780 V
   segment  1 code 1: transient  13.75 dB, AC  13.75 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
   segment  2 code 2: transient  15.79 dB, AC  15.79 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
   segment  3 code 3: transient  17.84 dB, AC  17.84 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
   segment  4 code 4: transient  19.90 dB, AC  19.90 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.780 V
   segment  5 code 5: transient  21.97 dB, AC  21.97 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
-  segment  6 code 6: transient  24.05 dB, AC  24.06 dB, difference -0.01 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
-  segment  7 code 7: transient  26.14 dB, AC  26.15 dB, difference -0.01 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
-  segment  8 code 7: transient  26.14 dB, AC  26.15 dB, difference -0.01 dB, settled after 0 cycles (0.0 us), V(g) 1.780 V
-  segment  9 code 6: transient  24.05 dB, AC  24.06 dB, difference -0.01 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
+  segment  6 code 6: transient  23.87 dB, AC  23.87 dB, difference -0.01 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
+  segment  7 code 7: transient  25.91 dB, AC  25.91 dB, difference -0.01 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
+  segment  8 code 7: transient  25.91 dB, AC  25.91 dB, difference -0.01 dB, settled after 0 cycles (0.0 us), V(g) 1.780 V
+  segment  9 code 6: transient  23.87 dB, AC  23.87 dB, difference -0.01 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
   segment 10 code 5: transient  21.97 dB, AC  21.97 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
   segment 11 code 4: transient  19.90 dB, AC  19.90 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
   segment 12 code 3: transient  17.84 dB, AC  17.84 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
   segment 13 code 2: transient  15.79 dB, AC  15.79 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
-  segment 14 code 1: transient  13.75 dB, AC  13.75 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
+  segment 14 code 1: transient  13.75 dB, AC  13.75 dB, difference -0.00 dB, settled after 0 cycles (0.0 us), V(g) 1.780 V
   segment 15 code 0: transient  11.71 dB, AC  11.72 dB, difference -0.00 dB, settled after 1 cycles (1.2 us), V(g) 1.780 V
-  longest settling after a code change 1 cycles (1.2 us); supply current 0.926 mA steady, 1.805 mA peak within 1 us of a code change; V(g) over the run 1.766 to 1.798 V
+  longest settling after a code change 1 cycles (1.2 us); supply current 0.926 mA steady, 1.146 mA peak within 1 us of a code change; V(g) over the run 1.772 to 1.787 V
 TOTAL: PASS

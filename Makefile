@@ -21,7 +21,7 @@ smoke: pdk                              ## checks ngspice + PDK setup, expects 2
 schem:                                  ## regenerate the xschem files and compare them with the simulated netlist (8 injected faults must be rejected)
 	cd v2/schem && python3 gen_v2_xschem.py && python3 check_v2_xschem.py
 
-ctl: pdk                                ## decoder and level shifters: truth table of all 16 patterns at 3 conditions (drop 'quick' for the full 53 conditions)
+ctl: pdk                                ## decoder and level shifters: truth table of all 15 patterns at 3 conditions (drop 'quick' for the full 53 conditions)
 	cd v2/sim && python3 ctlsim.py quick
 
 verify-corners: pdk                     ## spec table vs the full amplifier with real controls, 9 corners, about 6 minutes -> results/verify_corners.txt

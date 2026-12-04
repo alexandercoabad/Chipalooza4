@@ -2,7 +2,8 @@
 import numpy as np
 RF = 100e3          # fixed feedback resistor
 L, WN, WP = 2.0, 32.0, 128.0      # core inverter (thick-oxide 3.3 V devices)
-TG_WN, TG_WP, TG_L = 8.0, 24.0, 0.5   # gain-select transmission gates
+TG_WN, TG_WP, TG_L = 8.0, 24.0, 0.5   # gain-select transmission gates (base size)
+TG_SCALE = [1, 1, 1, 1, 1, 1, 2, 2]   # per-branch width factor: codes 6 and 7 (3-4.7 kohm branches) use 16/48 um so the TG on-resistance spread does not widen the 6->7 step
 HDR_W, FTR_W = 300.0, 100.0           # enable header (pfet) / footer (nfet)
 RES_W = 5.73                          # xhigh_po wide resistor model (same family as v1)
 LPC = [0.0, 1e-12, 4e-12, 16e-12]     # Cf bank (across Rf) -> 4 settings (LP)
@@ -19,9 +20,9 @@ IDEAL_RES=False   # noise runs: sky130 poly-R model has no thermal noise in ngsp
 def res(name,a,b,R):
     if IDEAL_RES: return f"R{name} {a} {b} {R:.6g}\n"
     return f"X{name} {a} {b} 0 sky130_fd_pr__res_xhigh_po_5p73 w={RES_W} l={rl(R):.4f}\n"
-def tg(name,a,b,en,enb,vdd_node='vdda'):
-    return (f"Xtn{name} {a} {en} {b} 0 sky130_fd_pr__nfet_g5v0d10v5 w={TG_WN} l={TG_L} nf=1\n"
-            f"Xtp{name} {a} {enb} {b} {vdd_node} sky130_fd_pr__pfet_g5v0d10v5 w={TG_WP} l={TG_L} nf=1\n")
+def tg(name,a,b,en,enb,vdd_node='vdda',scale=1):
+    return (f"Xtn{name} {a} {en} {b} 0 sky130_fd_pr__nfet_g5v0d10v5 w={TG_WN*scale:g} l={TG_L} nf=1\n"
+            f"Xtp{name} {a} {enb} {b} {vdd_node} sky130_fd_pr__pfet_g5v0d10v5 w={TG_WP*scale:g} l={TG_L} nf=1\n")
 def netlist(Rin, code, vdd=3.3, cc=1e-6, lp=0, en=1, load=True, ain='dc 0 ac 1', extra='', tgs=True, core_wn=None, core_wp=None, core_l=None):
     """Rin: list of 8 branch resistors (series with TG). code: 0..7 selected branch.
     cc: coupling cap (F); lp: index into LPC"""
@@ -34,7 +35,7 @@ def netlist(Rin, code, vdd=3.3, cc=1e-6, lp=0, en=1, load=True, ain='dc 0 ac 1',
         on=(k==code)
         s+=f"Vs{k} s{k} 0 {vdd if on else 0}\nVsb{k} sb{k} 0 {0 if on else vdd}\n"
         s+=res(f"rin{k}",'a',f"b{k}",R)
-        s+=tg(f"g{k}",f"b{k}",'g',f"s{k}",f"sb{k}")
+        s+=tg(f"g{k}",f"b{k}",'g',f"s{k}",f"sb{k}",scale=TG_SCALE[k])
     s+=res("rf",'g','out',RF)
     if LPC[lp]>0:
         s+=f"Cf g out {LPC[lp]}\n"

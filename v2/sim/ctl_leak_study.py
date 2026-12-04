@@ -1,7 +1,7 @@
 """Power-down leakage of the 1.8 V decoder/level-shifter inputs vs channel length of the 1.8 V logic devices.
 Usage: python3 ctl_leak_study.py [L1 L2 ...]   (default 0.15 0.25 0.35 0.5).  Needs SKY130PR; run from this directory.
 Leakage: EN = 0 / gain 0 / HP 0 / LP 0 operating point at 5 process corners x 27 and 110 C, VDD_D 1.98 V, VDD_A 3.3 V (VDD_D leakage is
-set by VDD_D).  Logic and delay: full 16-pattern static check at three corners and the transient at two."""
+set by VDD_D).  Logic and delay: full 15-pattern static check at three corners and the transient at two."""
 import sys, time, pickle
 from multiprocessing import Pool
 import ctl, ctlsim, simlib

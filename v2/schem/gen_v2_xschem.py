@@ -44,6 +44,7 @@ def tg5(name, a, b, en, enb, wn, wp): return ctl.mos5(name + 'n', 'n', a, en, b,
 # ----- leaf cells: name -> (ports, device lines) -----------------------------------------------------------------------------------------
 LEAF = {}
 LEAF['v2_tg_rin'] = (['a', 'b', 'en', 'enb', 'vdda', 'vss'], gnd2vss(v2.tg('x', 'a', 'b', 'en', 'enb')))
+LEAF['v2_tg_rin2x'] = (['a', 'b', 'en', 'enb', 'vdda', 'vss'], gnd2vss(v2.tg('x', 'a', 'b', 'en', 'enb', scale=2)))
 LEAF['v2_tg_cc'] = (['a', 'b', 'en', 'enb', 'vdda', 'vss'], gnd2vss(tg5('x', 'a', 'b', 'en', 'enb', SWN, SWP)))
 LEAF['v2_tg_cf'] = (['a', 'b', 'en', 'enb', 'vdda', 'vss'], gnd2vss(tg5('x', 'a', 'b', 'en', 'enb', FWN, FWP)))
 LEAF['v2_inv18'] = (['a', 'y', 'vddd', 'vss'], gnd2vss(ctl.inv18('x', 'a', 'y')))
@@ -62,7 +63,7 @@ HIER = {}
 rows = []
 for k, R in enumerate(RIN):
     rows.append([('dev', gnd2vss(v2.res(f'rin{k}', 'a', f'b{k}', R))[0]),
-                 ('inst', f'xg{k}', 'v2_tg_rin', [f'b{k}', 'g', f's{k}', f'sb{k}', 'vdda', 'vss'])])
+                 ('inst', f'xg{k}', 'v2_tg_rin' if v2.TG_SCALE[k] == 1 else 'v2_tg_rin2x', [f'b{k}', 'g', f's{k}', f'sb{k}', 'vdda', 'vss'])])
 HIER['v2_rin_bank'] = (['a', 'g'] + [f's{k}' for k in range(8)] + [f'sb{k}' for k in range(8)] + ['vdda', 'vss'], rows)
 # coupling bank (input-side switches, as in ctlint.py): TG between 'in' and the capacitor, capacitor to 'a'
 rows = []

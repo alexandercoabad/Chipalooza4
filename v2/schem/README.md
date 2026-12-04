@@ -6,7 +6,7 @@ Connectivity is by net labels on every pin; placement is a plain grid (same meth
     python3 gen_v2_xschem.py     # (re)writes the .sch/.sym files here (needs numpy only)
     python3 check_v2_xschem.py   # flattens chipalooza_v2_amp.sch and compares it with the simulated netlist; 8 injected faults must be rejected
 
-Hierarchy: `chipalooza_v2_amp` -> `v2_core`, `v2_rin_bank` (8 x resistor + `v2_tg_rin`), `v2_cc_bank` (10/30/50 pF + `v2_tg_cc`),
+Hierarchy: `chipalooza_v2_amp` -> `v2_core`, `v2_rin_bank` (8 x resistor + `v2_tg_rin`, 8/24 µm switch, for codes 0 to 5, or `v2_tg_rin2x`, 16/48 µm, for codes 6 and 7), `v2_cc_bank` (10/30/50 pF + `v2_tg_cc`),
 `v2_cf_bank` (1/4/16 pF + `v2_tg_cf`), `v2_ctl` (`v2_decoder` + 15 level shifters `v2_lvlup`, `v2_lvlup_en`).
 `tb_v2_amp.sch` is an AC testbench (code 7, 50 pF coupling bank); it is not netlisted by the checker.
 
