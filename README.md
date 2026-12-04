@@ -14,6 +14,7 @@ The proposal is in `docs/`. Status: proposal stage; all v2 results are pre-layou
 | `v1/bench/` | `digitize_video_frames.py`: reads the Bode curves from frames of a bench screen recording (the video itself is not in the repo) |
 | `v2/sim/` | v2 simulation scripts and design data (`rin_design.json`, input-resistor values) |
 | `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` (xschem itself not run) |
+| `Makefile`, `.github/workflows/ci.yml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | Proposal document |
 
@@ -26,6 +27,28 @@ Code = `ui_in[1:0]`. From the schematic: 00 = no parallel resistor (300 kohm fee
 (about 27 kohm), 10 = 3 kohm path (about 3 kohm), 11 = 100 kohm path (about 75 kohm).
 Measured by an independent tester at 100 kHz, 20 mVpp in: 637, 222, 151, 340 mV for codes 0 to 3
 (30.1, 20.9, 17.6, 24.6 dB), which follows the order of the effective feedback resistances.
+
+## Verification status (pre-layout)
+
+All checks below are schematic-level (ngspice, Sky130 models); there is no layout, DRC, LVS or post-layout simulation yet. `make reproduce` runs the quick ones, `make verify` everything.
+
+| Check | Result | Where |
+|---|---|---|
+| xschem schematics vs the simulated netlist (flat graph comparison, 362 devices) with 8 injected faults | match; all 8 faults rejected | `v2/schem/check_v2_xschem.py` |
+| xschem netlist of the testbench simulated in ngspice (code 7, 50 pF bank, tt) | 25.04 dB, fL 0.447 MHz = `ctl_integration.txt`; xschem itself run headless (3.4.4) | `v2/schem/run_xschem_sim.py` |
+| Decoder + level shifters: all 16 control patterns, levels, static current, delay | correct over the simulated conditions | `results/ctl_corners.txt` |
+| Full amplifier with real controls and switched banks vs the ideal-control netlist | gain at most 0.16 dB lower; corners unchanged | `results/ctl_integration.txt` |
+| Spec table vs the full amplifier (real controls), 9 PVT corners, 216 runs | 11 of 13 rows pass; 2 findings below | `results/verify_corners.txt`, `.json` |
+| Code staircase 0 -> 7 -> 0 with the real decoder, 800 kHz sine, 3 corners | pass: amplitude within 0.09 dB of the AC gain in every segment; settles within 1 cycle (1.2 us) of a code change; V(g) disturbance < 40 mV | `results/verify_transient.txt` |
+| Monte Carlo of local mismatch of all thick-oxide devices, 50 samples, tt | pass: gain sigma 0.002 / 0.005 / 0.014 dB (codes 0 / 3 / 7), bias sigma 0.6 mV | `results/verify_mc.txt` |
+| PVT with ideal controls (480 runs), noise, THD, settling, load, R/C corners | see the proposal numbers | `results/pvt_summary.txt`, `results/gaps_*.json`, `results/fh_results.txt` |
+
+Findings of `verify_corners.py` (these rows of the target-specification table are not met as written):
+- **Gain step maximum.** Simulated steps are 1.62 to 2.24 dB; the table says 1.6 to 2.2 dB. The 2.24 dB is codes 6 to 7 at ff, 3.63 V, -40 C. Either state 2.3 dB as the maximum or accept 2.2 dB as a rounded value.
+- **Power-down current from VDD_D.** The 1.8 V decoder leaks up to 3.9 uA with EN = 0 at 110 C (fs, 2.97 V / 1.62 V; `ctl_corners.txt` gives up to 2.2 uA at ff and 7.6 uA at fs, 110 C, at their own VDD_D), against a 1 uA limit; at 27 C and below it is at most 10.2 nA, and the VDD_A current is at most 79 nA everywhere. The limit needs to be restated per supply and temperature.
+- The power-down output voltage is at most 9.73 mV against a 10 mV limit: little margin.
+
+Not covered, and not claimed: resistor and capacitor mismatch (the ngspice poly-resistor and MiM models carry no local mismatch), 1.8 V-device mismatch, supply sequencing, ESD, layout parasitics.
 
 ## Requirements
 
@@ -52,6 +75,7 @@ cd v2/sim && python3 smoke_test.py      # expects about 25.5 dB
 | `gaps.py`, `fh.py` | Settling after enable, load and THD gap-closing runs, upper corner |
 | `bias_sweep.py` | Bias voltage and supply current over PVT |
 | `make_plots.py` | Summary plots written to `results/plots/` (gain vs frequency and vs code, high-pass and upper corners, noise, enable settling); simulates what it needs, about 3 minutes on 2 cores, then reuses `plot_cache.pkl` (`--fresh` to re-simulate) |
+| `verify_corners.py`, `verify_transient.py`, `verify_mc.py`, `verify_common.py`, `mismatch.py` | Spec-table check of the full amplifier with real controls over 9 corners; code-staircase transient; mismatch Monte Carlo (`mismatch.py` is the per-instance mismatch injector of the dsm_adc repository); outputs `results/verify_*.txt` |
 | `run_rest.py`, `rerun30.py`, `rerun50.py`, `rerun100.py` | Re-runs for coupling-capacitor bank changes (the bank is `HPC` in `v2.py`; the current bank is 10/30/50 pF) |
 | `ctl.py` | Control decoder (1.8 V logic: GAIN[2:0] to 8 one-hot branch selects, HP[1:0] and LP[1:0] to 3 one-hot capacitor selects) and 15 thick-oxide 1.8 V to 3.3 V level shifters with true and complement outputs, transistor level |
 | `ctlsim.py` | DC truth table of all 16 control patterns, logic levels, static supply currents and input-to-output delay over process, supply and temperature; output in `results/ctl_corners.txt` |
