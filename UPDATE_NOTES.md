@@ -34,3 +34,13 @@ Fix: the transmission gates of codes 6 and 7 are twice as wide. No spec change.
 Also re-run after this change with the new switches: `gaps.py` (`gaps_load/pvt/rc/thd/settle.json`), `fh.py` (`fh_results.txt`), `rerun30.py` and `rerun50.py` (`rerun_cc_bank.txt`). Worst THD at 1 Vpp is -45.8 dB (ff, 3.63 V, 110 C, code 7; limit -40 dB), worst settling after enable 9.8 us (limit 50 us), upper corner at code 7 at least 0.73 MHz. `gaps_settle.json` was previously a 160 pF coupling run; it now follows `gaps.py` (50 pF, the current bank). Code 0 numbers moved slightly too (peaking 0.16 to 0.18 dB), because the larger off-switches add capacitance on the virtual ground.
 
 Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not available here). `docs/Chipalooza_Challenge4_proposal.docx` is the submitted document and is deliberately not changed; it still quotes the numbers from before the switch change (gain step 1.62 to 2.24 dB, gain error -2.1/+1.1 dB, upper corner 0.89 MHz at the top code, power-down 0.3 uA).
+
+# Update 3: capacitive-load test, Makefile and CI
+
+| File | Change |
+|---|---|
+| `v2/sim/verify_cload.py` | New: output capacitance 1 fF to 2.2 nF, codes 0 and 7, 3 corners: gain at 1 kHz and 100 kHz, peaking, upper corner, step overshoot, THD at 1 Vpp, enable settling (about 30 minutes) |
+| `results/verify_cload.txt`, `.json` | Results: stable at every load (peaking at most 0.19 dB, overshoot at most 9.5 %, THD at most -48.6 dB, enable settling at most 7.1 us); bandwidth falls with CL (code 7 loses 1 dB at 100 kHz with 100 pF) |
+| `Makefile`, `.github/workflows/ci.yaml` | `make verify-cload`; `make verify` now takes about an hour; CI runs it in the on-demand `verify` job |
+| `README.md` | Capacitive-load row in the verification table; the "PVT with ideal controls" row now has its result column |
+| `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Capacitive-load bullet; run time of `make verify` corrected |
