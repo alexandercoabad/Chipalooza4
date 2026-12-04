@@ -56,6 +56,11 @@ Notes on `verify_corners.py` (all 13 rows pass):
 
 - **Supply rejection.** Weak, as expected for a single-stage inverter amplifier: PSRR is 2.8 to 4.8 dB from 100 Hz to 10 MHz at every code and corner simulated (`results/psrr.txt`). Ripple on VDD_A appears at the output at 0.6 to 0.7 times the gain of a signal at the input (supply-to-output gain 8.4 dB at code 0 and 20.9 dB at code 7, typical corner, 1 kHz). The amplifier needs a clean VDD_A (regulated or well-decoupled supply); the simulation has an ideal supply and no board decoupling.
 
+**Independent reproduction (GitHub Actions, ubuntu-24.04, ngspice 42, pinned Sky130 models, commit aebea1e).**
+- Run #18 (on push): `reproduce` (smoke test, xschem regeneration and netlist comparison, control truth tables) and `xschem` (xschem netlist simulated in ngspice) both passed: https://github.com/alexandercoabad/Chipalooza4/actions/runs/47323131937
+- Run #19 (manual, `make verify`): `verify` passed in 10 min 20 s, 13/13 spec rows, code staircase, Monte Carlo and capacitive-load sweep; its `verify_*` result files are identical to the committed `results/verify_*` (text identical, JSON within 2e-15 relative): https://github.com/alexandercoabad/Chipalooza4/actions/runs/47323477712
+- Copies of both run summaries are in `docs/ci/` (`run_18_reproduce_xschem.pdf`, `run_19_verify.pdf`). GitHub deletes run logs and artifacts after about 90 days; the committed `results/` files are the lasting record.
+
 Not covered, and not claimed: resistor and capacitor mismatch (the ngspice poly-resistor and MiM models carry no local mismatch), 1.8 V-device mismatch, supply sequencing, ESD, layout parasitics.
 
 ## Requirements

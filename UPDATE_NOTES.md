@@ -54,3 +54,11 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 | `Makefile` | `make xsky` fetches the xschem Sky130 symbols at a pinned commit; `make xschem-sim` uses it |
 | `v2/schem/run_xschem_sim.py` | Exits non-zero unless the result is 25.04 dB (+-0.1), fL 0.40 to 0.50 MHz, fH 1.3 to 1.5 MHz |
 
+# Update 5: CI evidence
+
+| File | Change |
+|---|---|
+| `README.md` | "Independent reproduction" paragraph with links to runs #18 and #19 |
+| `docs/ci/run_18_reproduce_xschem.pdf`, `docs/ci/run_19_verify.pdf` | Run summaries of the two GitHub Actions runs |
+| `Makefile`, `.github/workflows/ci.yaml` | Run-time comments corrected: `make verify` takes about 10 minutes on GitHub's runners, about an hour on 2 cores; per-target estimates removed |
+| `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Run time corrected; CI runs referenced |
