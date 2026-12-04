@@ -1,5 +1,7 @@
 # Chipalooza Challenge #4: programmable-gain inverter amplifier (Sky130)
 
+[![ci](https://github.com/alexandercoabad/Chipalooza4/actions/workflows/ci.yaml/badge.svg)](https://github.com/alexandercoabad/Chipalooza4/actions/workflows/ci.yaml)
+
 Self-biased CMOS inverter amplifier with a switched input-resistor bank (8 gain codes),
 a switched on-chip coupling-capacitor bank (off / 10 / 30 / 50 pF, external capacitor on CEXT),
 a switched feedback-capacitor bank (0 / 1 / 4 / 16 pF) and an enable. 3.3 V analog supply.
@@ -16,7 +18,7 @@ The proposal and the schematic review summary are in `docs/`. Status: schematic 
 | `v1/bench/` | `digitize_video_frames.py`: reads the Bode curves from frames of a bench screen recording (the video itself is not in the repo) |
 | `v2/sim/` | v2 simulation scripts and design data (`rin_design.json`, input-resistor values) |
 | `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` and netlisted with xschem 3.4.4 (headless) for the testbench simulation |
-| `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` on every push and `verify` on demand |
+| `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` and `xschem` (`make xschem-sim`, the xschem netlist simulated in ngspice) on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | `Chipalooza_Challenge4_proposal.docx` (proposal as submitted, not updated) and `Chipalooza_4_Schematic_Review_Summary.docx` (summary for the schematic design review, current numbers) |
 

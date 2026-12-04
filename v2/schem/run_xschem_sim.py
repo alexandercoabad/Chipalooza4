@@ -33,4 +33,8 @@ r = subprocess.run(['ngspice', '-b', 'run.cir'], cwd=W, capture_output=True, tex
 bad = [l for l in (r.stdout + r.stderr).split('\n') if re.search(r"can't find|fatal|error", l, re.I)]
 print('ngspice problems:', bad[:5] or 'none')
 d = np.loadtxt(W + '/ac.txt'); f, g = d[:, 0], d[:, 1]; pk = g.max(); i = g.argmax(); lo = np.where(g[:i] < pk - 3)[0]; hi = np.where(g[i:] < pk - 3)[0]
-print('peak gain %.2f dB at %.3g Hz; fL %.3g Hz; fH %.3g Hz' % (pk, f[i], f[lo[-1] + 1] if len(lo) else float('nan'), f[i + hi[0]] if len(hi) else float('nan')))
+fl = f[lo[-1] + 1] if len(lo) else float('nan'); fh = f[i + hi[0]] if len(hi) else float('nan')
+print('peak gain %.2f dB at %.3g Hz; fL %.3g Hz; fH %.3g Hz' % (pk, f[i], fl, fh))
+ok = not bad and abs(pk - 25.04) < 0.10 and 0.40e6 < fl < 0.50e6 and 1.3e6 < fh < 1.5e6      # tt row of results/ctl_integration.txt (grid step 12 %)
+print('xschem netlist simulation:', 'PASS' if ok else 'FAIL (expected 25.04 dB, fL 0.45 MHz, fH 1.4 MHz)')
+sys.exit(0 if ok else 1)

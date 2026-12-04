@@ -2,10 +2,12 @@
 # Requirements: ngspice 42, Python 3 (numpy, scipy), git.  Optional: xschem + xvfb (netlist test of the schematics).
 PDK_PR_COMMIT := f62031a1be9aefe902d6d54cddd6f59b57627436
 PDK_DIR       ?= $(CURDIR)/pdk/skywater-pdk-libs-sky130_fd_pr
+XSKY_COMMIT   := 2bfd7d654e12492d47986b78e68bb770e633b5da
+XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: reproduce verify pdk smoke schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
+.PHONY: reproduce verify pdk xsky smoke schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload   ## full pre-layout verification, about 1 hour on 2 cores
@@ -36,8 +38,12 @@ verify-cload: pdk                       ## capacitive load 1 fF to 2.2 nF: peaki
 verify-mc: pdk                          ## Monte Carlo of local mismatch (50 samples), about 6 minutes -> results/verify_mc.txt
 	cd v2/sim && python3 verify_mc.py 50
 
-xschem-sim: pdk                         ## netlist the testbench with xschem and simulate it; needs xschem, xvfb and XSCHEM_SKY130 (clone of StefanSchippers/xschem_sky130)
-	cd v2/schem && python3 run_xschem_sim.py
+xsky:                                   ## fetch the pinned xschem Sky130 symbols
+	@test -d $(XSKY_DIR)/.git || (mkdir -p $(dir $(XSKY_DIR)) && git clone -q https://github.com/StefanSchippers/xschem_sky130.git $(XSKY_DIR))
+	@git -C $(XSKY_DIR) checkout -q $(XSKY_COMMIT)
+
+xschem-sim: pdk xsky                    ## netlist the testbench with xschem (needs xschem and xvfb-run), simulate it with ngspice, expects 25.04 dB / 0.45 MHz / 1.4 MHz
+	cd v2/schem && XSCHEM_SKY130=$(XSKY_DIR) python3 run_xschem_sim.py
 
 clean:
 	rm -rf $(SIMTMP) v2/schem/_xrun v2/sim/__pycache__ v2/schem/__pycache__

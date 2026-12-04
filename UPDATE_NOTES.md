@@ -44,3 +44,13 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 | `Makefile`, `.github/workflows/ci.yaml` | `make verify-cload`; `make verify` now takes about an hour; CI runs it in the on-demand `verify` job |
 | `README.md` | Capacitive-load row in the verification table; the "PVT with ideal controls" row now has its result column |
 | `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Capacitive-load bullet; run time of `make verify` corrected |
+
+# Update 4: CI badge and xschem job
+
+| File | Change |
+|---|---|
+| `README.md` | CI status badge; CI description |
+| `.github/workflows/ci.yaml` | New `xschem` job: installs xschem and xvfb, runs `make xschem-sim` on every push |
+| `Makefile` | `make xsky` fetches the xschem Sky130 symbols at a pinned commit; `make xschem-sim` uses it |
+| `v2/schem/run_xschem_sim.py` | Exits non-zero unless the result is 25.04 dB (+-0.1), fL 0.40 to 0.50 MHz, fH 1.3 to 1.5 MHz |
+
