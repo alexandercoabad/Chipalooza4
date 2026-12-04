@@ -13,7 +13,7 @@ The proposal is in `docs/`. Status: proposal stage; all v2 results are pre-layou
 | `v1/sim/` | v1 simulation scripts: schematic with the real transmission-gate mux (`v1val2.py`), post-layout extracted netlist (`v1rcx.py`, `v1_overlay.py`) |
 | `v1/bench/` | `digitize_video_frames.py`: reads the Bode curves from frames of a bench screen recording (the video itself is not in the repo) |
 | `v2/sim/` | v2 simulation scripts and design data (`rin_design.json`, input-resistor values) |
-| `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` (xschem itself not run) |
+| `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` and netlisted with xschem 3.4.4 (headless) for the testbench simulation |
 | `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | Proposal document |
@@ -35,7 +35,7 @@ All checks below are schematic-level (ngspice, Sky130 models); there is no layou
 | Check | Result | Where |
 |---|---|---|
 | xschem schematics vs the simulated netlist (flat graph comparison, 362 devices) with 8 injected faults | match; all 8 faults rejected | `v2/schem/check_v2_xschem.py` |
-| xschem netlist of the testbench simulated in ngspice (code 7, 50 pF bank, tt) | 25.04 dB, fL 0.447 MHz = `ctl_integration.txt`; the xschem run (headless, 3.4.4) was done on the schematic before the code 6/7 switch change and was not repeated (xschem not available for the last update) | `v2/schem/run_xschem_sim.py` |
+| xschem netlist of the testbench simulated in ngspice (code 7, 50 pF bank, tt) | 25.04 dB, fL 0.447 MHz = `ctl_integration.txt`; re-run on the current schematic (after the code 6/7 switch change): peak gain 25.04 dB, fL 0.447 MHz, fH 1.41 MHz | `v2/schem/run_xschem_sim.py` |
 | Decoder + level shifters: all 15 control patterns, levels, static current, delay | correct over the simulated conditions | `results/ctl_corners.txt` |
 | Full amplifier with real controls and switched banks vs the ideal-control netlist | gain at most 0.17 dB lower; corners within one grid step (20 points/decade) | `results/ctl_integration.txt` |
 | Spec table vs the full amplifier (real controls), 9 PVT corners, 216 runs | 13 of 13 rows pass; notes below | `results/verify_corners.txt`, `.json` |
