@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.raw
+*.log
+.DS_Store
+.simtmp/
+/pdk/
+/scripts/_xrun/
+/testbenches/xschem/simulations/
+/schematic/xschem/simulations/
