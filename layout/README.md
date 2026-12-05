@@ -6,30 +6,34 @@ the official KLayout `sky130A_mr.drc` deck, Netgen LVS and fault-injected netlis
 
 ## Status: 16 cells, all clean
 
+Pictures of every cell are in [`../render/img/`](../render/img/); the cell names in the first column link to them.
+
 Widths are the cell width in um (the resistor cells are 9.4 um to 292 um tall, fixed by the resistor length). Columns: Magic DRC errors (flattened cell), KLayout `sky130A_mr` items, Netgen + `wcheck.py` LVS,
 and how many of the fault-injected netlists fail LVS.
 
 | Cell | What it is | Width um | Magic | KLayout | LVS | Faults detected |
 |---|---|---|---|---|---|---|
-| `v2_tg_rin` | Rin switch, 8 / 24 um | 21.8 | 0 | 0 | match | 6 of 6 |
-| `v2_tg_rin2x` | Rin switch, 16 / 48 um (gain codes 6, 7) | 40.1 | 0 | 0 | match | 6 of 6 |
-| `v2_tg_cc` | coupling-cap bank switch | 76.7 | 0 | 0 | match | 6 of 6 |
-| `v2_tg_cf` | feedback-cap bank switch | 9.6 | 0 | 0 | match | 6 of 6 |
-| `v2_inv18` | 1.8 V inverter | 9.8 | 0 | 0 | match | 6 of 6 |
-| `v2_nand2_18` | 1.8 V NAND2 | 16.2 | 0 | 0 | match | 6 of 6 |
-| `v2_nand3_18` | 1.8 V NAND3 | 22.6 | 0 | 0 | match | 6 of 6 |
-| `v2_lvlup` | level shifter 1.8 V to 3.3 V | 37.1 | 0 | 0 | match | 6 of 6 |
-| `v2_lvlup_en` | level shifter with enable pair | 56.6 | 0 | 0 | match | 6 of 6 |
-| `v2_decoder` | gain / HP / LP decoder (114 devices) | 427.4 | 0 | 0 | match | 6 of 6 |
-| `v2_cf_bank` | feedback-cap bank: 3 MiM + 3 switches | 237.8 | 0 | 0 | match | 7 of 7 |
-| `v2_cc_bank` | coupling-cap bank: 51 unit MiM + 3 switches | 1136.7 | 0 | 0 | match | 7 of 7 |
-| `v2_core_fets` | inverter core, all transistors (no Rf) | 430.2 | 0 | 0 | match | 6 of 6 |
-| `v2_rin_sw` | 8 Rin switches (no resistors) | 241.1 | 0 | 0 | match | 6 of 6 |
-| `v2_rin_res` | 8 poly Rin resistors | n/a (fixed) | 0 | 0 | match | 5 of 5 |
-| `v2_rf` | 100 k feedback poly resistor | n/a (fixed) | 0 | 0 | match | 5 of 5 |
+| [`v2_tg_rin`](../render/img/v2_tg_rin.png) | Rin switch, 8 / 24 um | 21.8 | 0 | 0 | match | 6 of 6 |
+| [`v2_tg_rin2x`](../render/img/v2_tg_rin2x.png) | Rin switch, 16 / 48 um (gain codes 6, 7) | 40.1 | 0 | 0 | match | 6 of 6 |
+| [`v2_tg_cc`](../render/img/v2_tg_cc.png) | coupling-cap bank switch | 76.7 | 0 | 0 | match | 6 of 6 |
+| [`v2_tg_cf`](../render/img/v2_tg_cf.png) | feedback-cap bank switch | 9.6 | 0 | 0 | match | 6 of 6 |
+| [`v2_inv18`](../render/img/v2_inv18.png) | 1.8 V inverter | 9.8 | 0 | 0 | match | 6 of 6 |
+| [`v2_nand2_18`](../render/img/v2_nand2_18.png) | 1.8 V NAND2 | 16.2 | 0 | 0 | match | 6 of 6 |
+| [`v2_nand3_18`](../render/img/v2_nand3_18.png) | 1.8 V NAND3 | 22.6 | 0 | 0 | match | 6 of 6 |
+| [`v2_lvlup`](../render/img/v2_lvlup.png) | level shifter 1.8 V to 3.3 V | 37.1 | 0 | 0 | match | 6 of 6 |
+| [`v2_lvlup_en`](../render/img/v2_lvlup_en.png) | level shifter with enable pair | 56.6 | 0 | 0 | match | 6 of 6 |
+| [`v2_decoder`](../render/img/v2_decoder.png) | gain / HP / LP decoder (114 devices) | 427.4 | 0 | 0 | match | 6 of 6 |
+| [`v2_cf_bank`](../render/img/v2_cf_bank.png) | feedback-cap bank: 3 MiM + 3 switches | 237.8 | 0 | 0 | match | 7 of 7 |
+| [`v2_cc_bank`](../render/img/v2_cc_bank.png) | coupling-cap bank: 51 unit MiM + 3 switches | 1136.7 | 0 | 0 | match | 7 of 7 |
+| [`v2_core_fets`](../render/img/v2_core_fets.png) | inverter core, all transistors (no Rf) | 430.2 | 0 | 0 | match | 6 of 6 |
+| [`v2_rin_sw`](../render/img/v2_rin_sw.png) | 8 Rin switches (no resistors) | 241.1 | 0 | 0 | match | 6 of 6 |
+| [`v2_rin_res`](../render/img/v2_rin_res.png) | 8 poly Rin resistors | n/a (fixed) | 0 | 0 | match | 5 of 5 |
+| [`v2_rf`](../render/img/v2_rf.png) | 100 k feedback poly resistor | n/a (fixed) | 0 | 0 | match | 5 of 5 |
 
 Reproduce: `make layout-cells` (about 15 minutes on 2 cores after the one-time PDK build; needs `tools/setup_open_pdks.sh` and apt `klayout netgen-lvs`). Each cell directory holds a `summary.txt` with the numbers above.
 Checked 5-6 Dec 2026 in the cloud sandbox. The KLayout deck was also run on a copy with an injected 0.2 um metal2 sliver and flagged it, so the 0 is not a deck that did nothing.
+
+Click a cell name to see its picture (`render/img/`, made by `common/render.py` from the GDS).
 
 ## What is **not** laid out
 
