@@ -1,0 +1,140 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 0
+use sky130_fd_pr__res_xhigh_po_5p73_CQ6MXM  r_rin0
+timestamp 0
+transform 1 0 739 0 1 -7309
+box -1999 -8747 1999 8747
+use sky130_fd_pr__res_xhigh_po_5p73_842SZH  r_rin1
+timestamp 0
+transform 1 0 2617 0 1 -5762
+box -1999 -7200 1999 7200
+use sky130_fd_pr__res_xhigh_po_5p73_5PMS4C  r_rin2
+timestamp 0
+transform 1 0 4495 0 1 -4535
+box -1999 -5973 1999 5973
+use sky130_fd_pr__res_xhigh_po_5p73_T52UUT  r_rin3
+timestamp 0
+transform 1 0 6373 0 1 -3559
+box -1999 -4997 1999 4997
+use sky130_fd_pr__res_xhigh_po_5p73_NL7PZB  r_rin4
+timestamp 0
+transform 1 0 8251 0 1 -2784
+box -1999 -4222 1999 4222
+use sky130_fd_pr__res_xhigh_po_5p73_2DLU5Y  r_rin5
+timestamp 0
+transform 1 0 10129 0 1 -2168
+box -1999 -3606 1999 3606
+use sky130_fd_pr__res_xhigh_po_5p73_V34UFC  r_rin6
+timestamp 0
+transform 1 0 12007 0 1 -1751
+box -1999 -3189 1999 3189
+use sky130_fd_pr__res_xhigh_po_5p73_MA53YB  r_rin7
+timestamp 0
+transform 1 0 13885 0 1 -1361
+box -1999 -2799 1999 2799
+<< locali >>
+rect 710 -14772 768 -14709
+rect 2588 -11678 2646 -11615
+rect 4466 -9224 4524 -9161
+rect 6344 -7272 6402 -7209
+rect 8222 -5722 8280 -5659
+rect 10100 -4490 10158 -4427
+rect 11978 -3656 12036 -3593
+rect 13856 -2876 13914 -2813
+<< viali >>
+rect 722 -14760 756 -14726
+rect 2600 -11666 2634 -11632
+rect 4478 -9212 4512 -9178
+rect 6356 -7260 6390 -7226
+rect 8234 -5710 8268 -5676
+rect 10112 -4478 10146 -4444
+rect 11990 -3644 12024 -3610
+rect 13868 -2864 13902 -2830
+<< metal1 >>
+rect 170 -409 1308 0
+rect 170 -14618 1308 -14209
+rect 703 -14779 775 -14707
+rect 2048 -409 3186 0
+rect 2048 -11524 3186 -11115
+rect 2581 -11685 2653 -11613
+rect 3926 -409 5064 0
+rect 3926 -9070 5064 -8661
+rect 4459 -9231 4531 -9159
+rect 5804 -409 6942 0
+rect 5804 -7118 6942 -6709
+rect 6337 -7279 6409 -7207
+rect 7682 -409 8820 0
+rect 7682 -5568 8820 -5159
+rect 8215 -5729 8287 -5657
+rect 9560 -409 10698 0
+rect 9560 -4336 10698 -3927
+rect 10093 -4497 10165 -4425
+rect 11438 -409 12576 0
+rect 11438 -3502 12576 -3093
+rect 11971 -3663 12043 -3591
+rect 13316 -409 14454 0
+rect 13316 -2722 14454 -2313
+rect 13849 -2883 13921 -2811
+<< metal2 >>
+rect 639 -304 13985 -104
+<< via1 >>
+rect 713 -230 765 -178
+rect 2591 -230 2643 -178
+rect 4469 -230 4521 -178
+rect 6347 -230 6399 -178
+rect 8225 -230 8277 -178
+rect 10103 -230 10155 -178
+rect 11981 -230 12033 -178
+rect 13859 -230 13911 -178
+<< labels >>
+rlabel metal1 739 -14414 739 -14414 0 b0
+port 2 nsew
+rlabel metal1 739 -204 739 -204 0 a
+port 1 nsew
+rlabel metal1 739 -14743 739 -14743 0 vss
+port 10 nsew
+rlabel metal1 2617 -11320 2617 -11320 0 b1
+port 3 nsew
+rlabel metal1 2617 -204 2617 -204 0 a
+port 1 nsew
+rlabel metal1 2617 -11649 2617 -11649 0 vss
+port 10 nsew
+rlabel metal1 4495 -8866 4495 -8866 0 b2
+port 4 nsew
+rlabel metal1 4495 -204 4495 -204 0 a
+port 1 nsew
+rlabel metal1 4495 -9195 4495 -9195 0 vss
+port 10 nsew
+rlabel metal1 6373 -6914 6373 -6914 0 b3
+port 5 nsew
+rlabel metal1 6373 -204 6373 -204 0 a
+port 1 nsew
+rlabel metal1 6373 -7243 6373 -7243 0 vss
+port 10 nsew
+rlabel metal1 8251 -5364 8251 -5364 0 b4
+port 6 nsew
+rlabel metal1 8251 -204 8251 -204 0 a
+port 1 nsew
+rlabel metal1 8251 -5693 8251 -5693 0 vss
+port 10 nsew
+rlabel metal1 10129 -4132 10129 -4132 0 b5
+port 7 nsew
+rlabel metal1 10129 -204 10129 -204 0 a
+port 1 nsew
+rlabel metal1 10129 -4461 10129 -4461 0 vss
+port 10 nsew
+rlabel metal1 12007 -3298 12007 -3298 0 b6
+port 8 nsew
+rlabel metal1 12007 -204 12007 -204 0 a
+port 1 nsew
+rlabel metal1 12007 -3627 12007 -3627 0 vss
+port 10 nsew
+rlabel metal1 13885 -2518 13885 -2518 0 b7
+port 9 nsew
+rlabel metal1 13885 -204 13885 -204 0 a
+port 1 nsew
+rlabel metal1 13885 -2847 13885 -2847 0 vss
+port 10 nsew
+<< end >>

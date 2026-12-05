@@ -1,0 +1,22 @@
+* v2_cf_bank: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um
+.subckt v2_cf_bank g out l1 l2 l3 lb1 lb2 lb3 vdda vss
+XCfb1 g fm1 sky130_fd_pr__cap_mim_m3_1 w=22.36 l=22.36
+Xxfb1_Xxn_0 fm1 l1 out vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxfb1_Xxp_0 fm1 lb1 out vdda sky130_fd_pr__pfet_g5v0d10v5 w=6.0 l=0.5 nf=1
+XCfb2_0 g fm2 sky130_fd_pr__cap_mim_m3_1 w=25.81 l=25.81
+XCfb2_1 g fm2 sky130_fd_pr__cap_mim_m3_1 w=25.81 l=25.81
+XCfb2_2 g fm2 sky130_fd_pr__cap_mim_m3_1 w=25.81 l=25.81
+Xxfb2_Xxn_0 fm2 l2 out vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxfb2_Xxp_0 fm2 lb2 out vdda sky130_fd_pr__pfet_g5v0d10v5 w=6.0 l=0.5 nf=1
+XCfb3_0 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_1 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_2 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_3 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_4 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_5 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_6 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_7 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+XCfb3_8 g fm3 sky130_fd_pr__cap_mim_m3_1 w=29.81 l=29.81
+Xxfb3_Xxn_0 fm3 l3 out vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxfb3_Xxp_0 fm3 lb3 out vdda sky130_fd_pr__pfet_g5v0d10v5 w=7.5 l=0.5 nf=1
+.ends

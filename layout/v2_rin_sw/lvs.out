@@ -1,0 +1,50 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_J6GKRA in circuit v2_rin_sw (0)(30 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_YJRXUS in circuit v2_rin_sw (0)(10 instances)
+Class v2_rin_sw:  Merged 24 devices.
+Class v2_rin_sw:  Merged 24 devices.
+
+Subcircuit summary:
+Circuit 1: v2_rin_sw                       |Circuit 2: v2_rin_sw                       
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (8)           |sky130_fd_pr__pfet_g5v0d10v5 (8)           
+sky130_fd_pr__nfet_g5v0d10v5 (8)           |sky130_fd_pr__nfet_g5v0d10v5 (8)           
+Number of devices: 16                      |Number of devices: 16                      
+Number of nets: 27                         |Number of nets: 27                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_rin_sw                       |Circuit 2: v2_rin_sw                       
+-------------------------------------------|-------------------------------------------
+s2                                         |s2                                         
+s6                                         |s6                                         
+s3                                         |s3                                         
+s0                                         |s0                                         
+s4                                         |s4                                         
+s1                                         |s1                                         
+s7                                         |s7                                         
+s5                                         |s5                                         
+sb3                                        |sb3                                        
+sb2                                        |sb2                                        
+sb7                                        |sb7                                        
+sb1                                        |sb1                                        
+sb6                                        |sb6                                        
+sb0                                        |sb0                                        
+sb5                                        |sb5                                        
+sb4                                        |sb4                                        
+g                                          |g                                          
+b2                                         |b2                                         
+b3                                         |b3                                         
+b6                                         |b6                                         
+b0                                         |b0                                         
+b1                                         |b1                                         
+b7                                         |b7                                         
+b5                                         |b5                                         
+b4                                         |b4                                         
+vss                                        |vss                                        
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_rin_sw and v2_rin_sw are equivalent.
+Circuits match uniquely.

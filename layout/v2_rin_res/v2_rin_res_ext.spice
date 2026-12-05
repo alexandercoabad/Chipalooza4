@@ -1,0 +1,45 @@
+* NGSPICE file created from v2_rin_res.ext - technology: sky130A
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_CQ6MXM B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=69.05
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_842SZH B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=53.58
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_5PMS4C B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=41.31
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_T52UUT B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=31.55
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_NL7PZB B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=23.8
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_2DLU5Y B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=17.64
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_V34UFC B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=13.47
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_MA53YB B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=9.57
+.ends
+
+.subckt v2_rin_res a b0 b1 b2 b3 b4 b5 b6 b7 vss
+Xr_rin0 vss a b0 sky130_fd_pr__res_xhigh_po_5p73_CQ6MXM
+Xr_rin1 vss a b1 sky130_fd_pr__res_xhigh_po_5p73_842SZH
+Xr_rin2 vss a b2 sky130_fd_pr__res_xhigh_po_5p73_5PMS4C
+Xr_rin3 vss a b3 sky130_fd_pr__res_xhigh_po_5p73_T52UUT
+Xr_rin4 vss a b4 sky130_fd_pr__res_xhigh_po_5p73_NL7PZB
+Xr_rin5 vss a b5 sky130_fd_pr__res_xhigh_po_5p73_2DLU5Y
+Xr_rin6 vss a b6 sky130_fd_pr__res_xhigh_po_5p73_V34UFC
+Xr_rin7 vss a b7 sky130_fd_pr__res_xhigh_po_5p73_MA53YB
+.ends
+

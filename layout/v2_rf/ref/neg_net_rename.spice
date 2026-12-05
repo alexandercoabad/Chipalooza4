@@ -1,0 +1,4 @@
+* v2_rf: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um
+.subckt v2_rf out g vss
+Xrf zz_extra g vss sky130_fd_pr__res_xhigh_po_5p73 l=286.5
+.ends

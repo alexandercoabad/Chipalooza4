@@ -1,0 +1,102 @@
+* v2_cc_bank: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um
+.subckt v2_cc_bank in a h1 h2 h3 hb1 hb2 hb3 vdda vss
+Xxcb1_Xxn_0_0 in h1 cm1 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxn_0_1 in h1 cm1 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxn_1_0 in h1 cm1 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxn_1_1 in h1 cm1 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_0_0 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_0_1 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_1_0 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_1_1 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_2_0 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_2_1 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_3_0 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_3_1 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_4_0 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_4_1 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_5_0 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb1_Xxp_5_1 in hb1 cm1 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+XCcb1_0 cm1 a sky130_fd_pr__cap_mim_m3_1 w=28.86 l=28.86
+XCcb1_1 cm1 a sky130_fd_pr__cap_mim_m3_1 w=28.86 l=28.86
+XCcb1_2 cm1 a sky130_fd_pr__cap_mim_m3_1 w=28.86 l=28.86
+XCcb1_3 cm1 a sky130_fd_pr__cap_mim_m3_1 w=28.86 l=28.86
+XCcb1_4 cm1 a sky130_fd_pr__cap_mim_m3_1 w=28.86 l=28.86
+XCcb1_5 cm1 a sky130_fd_pr__cap_mim_m3_1 w=28.86 l=28.86
+Xxcb2_Xxn_0_0 in h2 cm2 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxn_0_1 in h2 cm2 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxn_1_0 in h2 cm2 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxn_1_1 in h2 cm2 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_0_0 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_0_1 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_1_0 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_1_1 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_2_0 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_2_1 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_3_0 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_3_1 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_4_0 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_4_1 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_5_0 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb2_Xxp_5_1 in hb2 cm2 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+XCcb2_0 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_1 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_2 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_3 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_4 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_5 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_6 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_7 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_8 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_9 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_10 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_11 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_12 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_13 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_14 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_15 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+XCcb2_16 cm2 a sky130_fd_pr__cap_mim_m3_1 w=29.7 l=29.7
+Xxcb3_Xxn_0_0 in h3 cm3 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxn_0_1 in h3 cm3 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxn_1_0 in h3 cm3 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxn_1_1 in h3 cm3 vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_0_0 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_0_1 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_1_0 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_1_1 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_2_0 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_2_1 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_3_0 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_3_1 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_4_0 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_4_1 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_5_0 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxcb3_Xxp_5_1 in hb3 cm3 vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+XCcb3_0 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_1 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_2 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_3 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_4 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_5 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_6 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_7 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_8 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_9 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_10 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_11 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_12 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_13 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_14 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_15 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_16 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_17 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_18 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_19 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_20 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_21 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_22 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_23 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_24 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_25 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_26 cm3 a sky130_fd_pr__cap_mim_m3_1 w=29.87 l=29.87
+XCcb3_27 cm3 a sky130_fd_pr__cap_mim_m3_1 w=37.3375 l=37.3375
+.ends

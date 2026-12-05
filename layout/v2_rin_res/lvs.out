@@ -1,0 +1,37 @@
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_CQ6MXM in circuit v2_rin_res (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_842SZH in circuit v2_rin_res (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_5PMS4C in circuit v2_rin_res (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_T52UUT in circuit v2_rin_res (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_NL7PZB in circuit v2_rin_res (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_2DLU5Y in circuit v2_rin_res (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_V34UFC in circuit v2_rin_res (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_MA53YB in circuit v2_rin_res (0)(1 instance)
+
+Subcircuit summary:
+Circuit 1: v2_rin_res                      |Circuit 2: v2_rin_res                      
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__res_xhigh_po_5p73 (8)        |sky130_fd_pr__res_xhigh_po_5p73 (8)        
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_rin_res                      |Circuit 2: v2_rin_res                      
+-------------------------------------------|-------------------------------------------
+b0                                         |b0                                         
+b1                                         |b1                                         
+b2                                         |b2                                         
+b3                                         |b3                                         
+b4                                         |b4                                         
+b5                                         |b5                                         
+b6                                         |b6                                         
+b7                                         |b7                                         
+a                                          |a                                          
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_rin_res and v2_rin_res are equivalent.
+Circuits match uniquely.

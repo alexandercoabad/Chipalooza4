@@ -1,0 +1,10 @@
+* NGSPICE file created from v2_rf.ext - technology: sky130A
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_59DYVA B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=286.5
+.ends
+
+.subckt v2_rf out g vss
+Xr_rf vss g out sky130_fd_pr__res_xhigh_po_5p73_59DYVA
+.ends
+

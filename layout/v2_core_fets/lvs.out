@@ -1,0 +1,32 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_XEQAW9 in circuit v2_core_fets (0)(16 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_3CN8G7 in circuit v2_core_fets (0)(38 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_P64CPD in circuit v2_core_fets (0)(14 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_FMM3KM in circuit v2_core_fets (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_XEZYU8 in circuit v2_core_fets (0)(1 instance)
+Class v2_core_fets:  Merged 68 devices.
+Class v2_core_fets:  Merged 68 devices.
+
+Subcircuit summary:
+Circuit 1: v2_core_fets                    |Circuit 2: v2_core_fets                    
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (2)           |sky130_fd_pr__pfet_g5v0d10v5 (2)           
+sky130_fd_pr__nfet_g5v0d10v5 (3)           |sky130_fd_pr__nfet_g5v0d10v5 (3)           
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: v2_core_fets                    |Circuit 2: v2_core_fets                    
+-------------------------------------------|-------------------------------------------
+en                                         |en                                         
+vss                                        |vss                                        
+enb                                        |enb                                        
+vdda                                       |vdda                                       
+g                                          |g                                          
+out                                        |out                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_core_fets and v2_core_fets are equivalent.
+Circuits match uniquely.

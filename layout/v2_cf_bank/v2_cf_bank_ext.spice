@@ -1,0 +1,44 @@
+* NGSPICE file created from v2_cf_bank.ext - technology: sky130A
+
+.subckt sky130_fd_pr__cap_mim_m3_1_9C79Z4 C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=25.81 w=25.81
+.ends
+
+.subckt sky130_fd_pr__cap_mim_m3_1_9NWF29 C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=22.36 w=22.36
+.ends
+
+.subckt sky130_fd_pr__cap_mim_m3_1_CUKE7C C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=29.81 w=29.81
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_99RJQ2 B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=1.74 pd=12.58 as=1.74 ps=12.58 w=6 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+.ends
+
+.subckt v2_cf_bank l1 l2 l3 vss g out lb1 lb2 lb3 vdda
+Xc_Cfb2_0 c_Cfb2_2/C2 g sky130_fd_pr__cap_mim_m3_1_9C79Z4
+Xc_Cfb2_1 c_Cfb2_2/C2 g sky130_fd_pr__cap_mim_m3_1_9C79Z4
+Xc_Cfb2_2 c_Cfb2_2/C2 g sky130_fd_pr__cap_mim_m3_1_9C79Z4
+Xc_Cfb1 c_Cfb1/C2 g sky130_fd_pr__cap_mim_m3_1_9NWF29
+Xc_Cfb3_0 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_1 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xp_xfb3_Xxp_0 vdda c_Cfb3_8/C2 out lb3 sky130_fd_pr__pfet_g5v0d10v5_99RJQ2
+Xc_Cfb3_2 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_3 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xp_xfb2_Xxp_0 vdda c_Cfb2_2/C2 out lb2 sky130_fd_pr__pfet_g5v0d10v5_99RJQ2
+Xp_xfb1_Xxp_0 vdda c_Cfb1/C2 out lb1 sky130_fd_pr__pfet_g5v0d10v5_99RJQ2
+Xc_Cfb3_4 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_5 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_6 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_7 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_8 c_Cfb3_8/C2 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xn_xfb3_Xxn_0 vss c_Cfb3_8/C2 out l3 sky130_fd_pr__nfet_g5v0d10v5_9BDQA4
+Xn_xfb2_Xxn_0 vss c_Cfb2_2/C2 out l2 sky130_fd_pr__nfet_g5v0d10v5_9BDQA4
+Xn_xfb1_Xxn_0 vss c_Cfb1/C2 out l1 sky130_fd_pr__nfet_g5v0d10v5_9BDQA4
+.ends
+

@@ -1,0 +1,22 @@
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_5p73_59DYVA in circuit v2_rf (0)(1 instance)
+
+Subcircuit summary:
+Circuit 1: v2_rf                           |Circuit 2: v2_rf                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__res_xhigh_po_5p73 (1)        |sky130_fd_pr__res_xhigh_po_5p73 (1)        
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_rf                           |Circuit 2: v2_rf                           
+-------------------------------------------|-------------------------------------------
+out                                        |out                                        
+g                                          |g                                          
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_rf and v2_rf are equivalent.
+Circuits match uniquely.

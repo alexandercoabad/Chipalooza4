@@ -1,0 +1,24 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 0
+use sky130_fd_pr__res_xhigh_po_5p73_59DYVA  r_rf
+timestamp 0
+transform 1 0 739 0 1 -29054
+box -1999 -30492 1999 30492
+<< locali >>
+rect 710 -58262 768 -58199
+<< viali >>
+rect 722 -58250 756 -58216
+<< metal1 >>
+rect 170 -409 1308 0
+rect 170 -58108 1308 -57699
+rect 703 -58269 775 -58197
+<< labels >>
+rlabel metal1 739 -57904 739 -57904 0 out
+port 1 nsew
+rlabel metal1 739 -204 739 -204 0 g
+port 2 nsew
+rlabel metal1 739 -58233 739 -58233 0 vss
+port 3 nsew
+<< end >>

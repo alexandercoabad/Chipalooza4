@@ -1,0 +1,38 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_J6GKRA in circuit v2_cc_bank (0)(36 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_P8R4E7 in circuit v2_cc_bank (0)(17 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_YJRXUS in circuit v2_cc_bank (0)(12 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_UK44KD in circuit v2_cc_bank (0)(28 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_VZDW3V in circuit v2_cc_bank (0)(6 instances)
+Class v2_cc_bank:  Merged 90 devices.
+Class v2_cc_bank:  Merged 90 devices.
+
+Subcircuit summary:
+Circuit 1: v2_cc_bank                      |Circuit 2: v2_cc_bank                      
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (3)           |sky130_fd_pr__pfet_g5v0d10v5 (3)           
+sky130_fd_pr__cap_mim_m3_1 (3)             |sky130_fd_pr__cap_mim_m3_1 (3)             
+sky130_fd_pr__nfet_g5v0d10v5 (3)           |sky130_fd_pr__nfet_g5v0d10v5 (3)           
+Number of devices: 9                       |Number of devices: 9                       
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_cc_bank                      |Circuit 2: v2_cc_bank                      
+-------------------------------------------|-------------------------------------------
+h1                                         |h1                                         
+h3                                         |h3                                         
+h2                                         |h2                                         
+hb2                                        |hb2                                        
+hb3                                        |hb3                                        
+hb1                                        |hb1                                        
+in                                         |in                                         
+vss                                        |vss                                        
+vdda                                       |vdda                                       
+a                                          |a                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_cc_bank and v2_cc_bank are equivalent.
+Circuits match uniquely.

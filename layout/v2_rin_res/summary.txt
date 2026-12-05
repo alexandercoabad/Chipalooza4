@@ -1,0 +1,11 @@
+Magic (flattened) DRC_COUNT: 0
+v2_rin_res KLayout items: 0
+v2_rin_res negative netlists: 5
+v2_rin_res lvs.out: MATCH
+negative test bulk detected
+negative test drop_dev detected
+negative test net_rename detected
+negative test passive_size detected
+negative test short detected
+lvs rc=0
+wcheck: OK 8 device groups
