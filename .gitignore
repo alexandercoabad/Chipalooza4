@@ -8,3 +8,5 @@ __pycache__/
 /scripts/_xrun/
 /testbenches/xschem/simulations/
 /schematic/xschem/simulations/
+layout/*/build/
+layout/common/__pycache__/
