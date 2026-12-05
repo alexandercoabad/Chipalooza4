@@ -1,4 +1,4 @@
-* v2_tg_rin: reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide devices are split into equal parallel instances of w <= 8 um
+* v2_tg_rin: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um
 .subckt v2_tg_rin a b en enb vdda vss
 Xtnx a b en vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
 Xtpx_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1

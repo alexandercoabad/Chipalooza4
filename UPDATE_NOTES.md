@@ -75,10 +75,11 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 
 
 
-## Update 7 (5 Dec 2026): first sub-block layouts
+## Update 7 (5-6 Dec 2026): sub-block layouts
 
-- New `layout/` with the dsm_adc row/channel generator (`layout/common/`, two small changes: a 1.8 V device option and single-row cells) and a generic build, DRC, LVS and fault-test flow.
-- Four thick-oxide cells done and checked: `v2_tg_rin`, `v2_tg_rin2x`, `v2_tg_cc`, `v2_tg_cf`. Magic DRC 0, KLayout `sky130A_mr` 0 items, Netgen LVS match, 6 of 6 injected faults fail LVS.
-- Found: Netgen's sky130 setup adds the widths of parallel devices and did not flag a width fault on one of them. Added `layout/common/wcheck.py` (summed W per device group) as a second LVS verdict.
-- Not done (see `layout/README.md`): the 1.8 V cells (0.25 um devices break the strap spacing rules, a router change is needed), resistors, MiM banks, the core, the top cell, extraction and post-layout simulation.
-- New `make layout-cells` and `tools/setup_open_pdks.sh` (copied from the dsm_adc entry). Not added to CI yet (the PDK build takes about 6 minutes).
+- New `layout/`: the dsm_adc row/channel generator (`layout/common/`, extended: 1.8 V devices, MiM capacitors, resistors, stricter spacing checks) and a generic build, DRC, LVS and fault-test flow.
+- 16 cells laid out and checked, all clean: Magic DRC 0, KLayout `sky130A_mr` 0 items, Netgen LVS match, every injected fault detected. Switches, 1.8 V gates, level shifters, decoder, inverter core (without Rf), Rin switches, Rin and Rf resistors, both cap banks.
+- Found: Netgen's sky130 setup adds the widths of parallel devices and did not flag a width fault on one of them; added `layout/common/wcheck.py` (summed size per device group) as a second LVS verdict.
+- Found: the Sky130 MiM pcell is limited to 30 um, so the 10/30/50 pF and 1/4/16 pF capacitors are arrays of unit capacitors (same total area within 0.1 %).
+- Not done (see `layout/README.md`): the control block `v2_ctl` as one cell (router did not converge), the top cell and all block-to-block routing, extraction and post-layout simulation, a compact floorplan (`v2_cc_bank` is 1137 um wide).
+- New `make layout-cells` and `tools/setup_open_pdks.sh` (from the dsm_adc entry). Not in CI (the PDK build takes about 6 minutes).

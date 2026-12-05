@@ -1,39 +1,65 @@
-# layout/ : sub-block layouts (Magic, Sky130A), 5 Dec 2026
+# layout/ : sub-block layouts (Magic, Sky130A), 5-6 Dec 2026
 
-Same method as `layout/` in the dsm_adc SMACD entry: the row/channel generator (`common/autolay3.py`, copied from `dsm_adc/layout/clkgen/`) builds each cell from PDK pcells
-(Magic `gencell`), one reference netlist per cell is the single source of truth, and each cell is checked with Magic DRC, the official KLayout `sky130A_mr.drc` deck, Netgen LVS and
-fault-injected netlists that must fail LVS.
+Same method as `layout/` in the dsm_adc SMACD entry: the row/channel generator (`common/autolay3.py`, copied from `dsm_adc/layout/clkgen/` and extended) builds each cell from PDK pcells
+(Magic `gencell`); one flat reference netlist per cell is the single source of truth (`common/gen_refs.py`, from `netlist/schematic/chipalooza_v2_amp.spice`); each cell is checked with Magic DRC,
+the official KLayout `sky130A_mr.drc` deck, Netgen LVS and fault-injected netlists that must fail LVS.
 
-## Status
+## Status: 16 cells, all clean
 
-| Cell (schematic subckt) | Size (width of the row, um) | Magic DRC | KLayout `sky130A_mr` | Netgen LVS | Fault tests that fail LVS |
-|---|---|---|---|---|---|
-| `v2_tg_rin` (8 / 24 um switch) | 21.8 | 0 | 0 items | match | 6 of 6 |
-| `v2_tg_rin2x` (16 / 48 um switch, codes 6 and 7) | 40.1 | 0 | 0 items | match | 6 of 6 |
-| `v2_tg_cc` (16 / 6 x 16 um switch of the coupling-cap bank) | 76.7 | 0 | 0 items | match | 6 of 6 |
-| `v2_tg_cf` (2 / 6 um switch of the feedback-cap bank) | 9.6 | 0 | 0 items | match | 6 of 6 |
+Widths are the cell width in um (the resistor cells are 9.4 um to 292 um tall, fixed by the resistor length). Columns: Magic DRC errors (flattened cell), KLayout `sky130A_mr` items, Netgen + `wcheck.py` LVS,
+and how many of the fault-injected netlists fail LVS.
 
-Reproduce: `make layout-cells` (needs `tools/setup_open_pdks.sh`, plus apt `klayout netgen-lvs`; about 1 minute after the one-time PDK build).
-Checked 5 Dec 2026 on the cloud sandbox; the deck was also run on a copy with an injected 0.2 um metal2 sliver and reported m2.1 and m2.6, so the 0 above is not a deck that silently did nothing.
+| Cell | What it is | Width um | Magic | KLayout | LVS | Faults detected |
+|---|---|---|---|---|---|---|
+| `v2_tg_rin` | Rin switch, 8 / 24 um | 21.8 | 0 | 0 | match | 6 of 6 |
+| `v2_tg_rin2x` | Rin switch, 16 / 48 um (gain codes 6, 7) | 40.1 | 0 | 0 | match | 6 of 6 |
+| `v2_tg_cc` | coupling-cap bank switch | 76.7 | 0 | 0 | match | 6 of 6 |
+| `v2_tg_cf` | feedback-cap bank switch | 9.6 | 0 | 0 | match | 6 of 6 |
+| `v2_inv18` | 1.8 V inverter | 9.8 | 0 | 0 | match | 6 of 6 |
+| `v2_nand2_18` | 1.8 V NAND2 | 16.2 | 0 | 0 | match | 6 of 6 |
+| `v2_nand3_18` | 1.8 V NAND3 | 22.6 | 0 | 0 | match | 6 of 6 |
+| `v2_lvlup` | level shifter 1.8 V to 3.3 V | 37.1 | 0 | 0 | match | 6 of 6 |
+| `v2_lvlup_en` | level shifter with enable pair | 56.6 | 0 | 0 | match | 6 of 6 |
+| `v2_decoder` | gain / HP / LP decoder (114 devices) | 427.4 | 0 | 0 | match | 6 of 6 |
+| `v2_cf_bank` | feedback-cap bank: 3 MiM + 3 switches | 237.8 | 0 | 0 | match | 7 of 7 |
+| `v2_cc_bank` | coupling-cap bank: 51 unit MiM + 3 switches | 1136.7 | 0 | 0 | match | 7 of 7 |
+| `v2_core_fets` | inverter core, all transistors (no Rf) | 430.2 | 0 | 0 | match | 6 of 6 |
+| `v2_rin_sw` | 8 Rin switches (no resistors) | 241.1 | 0 | 0 | match | 6 of 6 |
+| `v2_rin_res` | 8 poly Rin resistors | n/a (fixed) | 0 | 0 | match | 5 of 5 |
+| `v2_rf` | 100 k feedback poly resistor | n/a (fixed) | 0 | 0 | match | 5 of 5 |
 
-## What is **not** laid out yet
+Reproduce: `make layout-cells` (about 15 minutes on 2 cores after the one-time PDK build; needs `tools/setup_open_pdks.sh` and apt `klayout netgen-lvs`). Each cell directory holds a `summary.txt` with the numbers above.
+Checked 5-6 Dec 2026 in the cloud sandbox. The KLayout deck was also run on a copy with an injected 0.2 um metal2 sliver and flagged it, so the 0 is not a deck that did nothing.
 
-- **1.8 V logic and the level shifters** (`v2_inv18`, `v2_nand2_18`, `v2_nand3_18`, `v2_lvlup`, `v2_lvlup_en`, so also the decoder and `v2_ctl`): the engine's strap pitch is tuned for the 0.5 um thick-oxide
-  devices of dsm_adc. With the 0.25 um 1.8 V devices (strip pitch 0.54 um) the 0.3 um metal3/metal4 straps and the via pads break met2.2, met3.2, met4.2 and met1.6 (tried, about 12 to 90 violations per cell,
-  `autolay3.py` has a first half-fix, `narrow`, that clears met2 and met4 but not met3). Needs a router change (offset pad rows), not a different cell size.
-- **Inverter core** (`v2_core`), **resistor banks** (`v2_rin_bank` and the 100 k feedback resistor), **MiM cap banks** (`v2_cc_bank`, `v2_cf_bank`) and **the top cell**: the generator has no poly-resistor
-  cell and none of these has been placed. dsm_adc builds its top by scripted KLayout placement (`layout/top_compact/`); nothing like it exists here yet.
-- No parasitic extraction or post-layout simulation. The switch on-resistance and the cap-bank parasitics are the first things worth extracting.
-- No flat LVS: only single cells are checked.
+## What is **not** laid out
 
-## Notes on how LVS is done
+- **The control block `v2_ctl`** (decoder plus 15 level shifters, 266 devices, flat): the router did not converge (1 unresolved conflict after 60 000 iterations, about 45 minutes, 977 um wide, no usable layout). Its parts
+  (`v2_decoder`, `v2_lvlup`, `v2_lvlup_en`) are laid out individually; a version without the decoder (the 152 level-shifter devices) was started but not finished.
+- **Top cell and block assembly**: no placement of the blocks next to each other and no routing between them. Needed for `final/gds`, the slot size, flat LVS and parasitic extraction.
+- **No parasitic extraction or post-layout simulation.**
+- **Cell shapes are not floorplanned**: the generator makes one or two long rows. `v2_cc_bank` is a 1137 um strip (51 unit capacitors in two rows); the 500 um slots of the large slot size cannot hold it as is.
+  MiM capacitors need a 2-D tiling in the generator.
+- **The `v2_core` resistor Rf and the Rin resistors are separate cells** (`v2_rf`, `v2_rin_res`), and the Rin switches are `v2_rin_sw`; the core transistors are `v2_core_fets`. Reassembling them is part of the missing top cell.
 
-- `common/gen_refs.py` writes `<cell>/<cell>_sch.spice` from `netlist/schematic/chipalooza_v2_amp.spice`; a device wider than 8 um becomes `ceil(W/8)` equal parallel instances (one single-finger cell each). The total W is unchanged.
-- Netgen's sky130 setup merges parallel devices and **adds their widths**, and a +25 % width fault on one of three parallel pfets was not flagged by it. `common/wcheck.py` therefore compares the summed W
-  and the L values per device group (model, drain/source pair, gate, bulk) between extraction and reference, to 0.5 %, and `lvs.sh` requires both Netgen and `wcheck.py` to pass. With it all six faults are caught.
-- `common/make_neg.py` makes the faults: gate/source swap, width +25 %, bulk to the other rail, drain-source short, a missing device, a moved connection.
+## How the checks work, and their limits
+
+- `common/gen_refs.py` flattens the xschem netlist. A MOSFET wider than 8 um becomes `ceil(W/8)` equal parallel single-finger instances (the router cannot strap multi-finger cells at 0.4 um pitch). A MiM capacitor is limited to 30 um
+  by the PDK pcell: bigger ones (up to 158 um, 50 pF) are `ceil(area/899 um2)` equal square unit capacitors in parallel, total area equal within 0.1 %. The LVS reference is therefore this split netlist, not the schematic one-to-one.
+- Netgen's sky130 setup merges parallel devices and **adds their widths**, and a +25 % width fault on one of three parallel pfets was not flagged. `common/wcheck.py` compares the summed W and the L values (MOSFET), the summed
+  area (MiM) and the summed length (resistor) per device group between extraction and reference, to 0.5 %. `lvs.sh` requires both to pass. Internal nets are not compared by name (Magic and xschem name them differently), so they count as one anonymous net in
+  that check only; Netgen still compares the full connectivity.
+- Faults (`common/make_neg.py`): gate/source swap, width +25 %, bulk to the other rail, drain-source short, missing device, moved connection (transistor cells); size +25 %, short, moved end, wrong bulk, missing resistor (resistor cells);
+  size +25 % of one capacitor/resistor (banks).
+- Magic DRC runs on a flattened copy of each cell, so PDK-cell internals are judged in context.
+- **Resistor guard rings**: each ring has a local tie (mcon and metal1 pad, with a `vss` label); the rings and the `vss` rail are **not** wired together, they only share a net name in the extraction. Wiring is part of the top cell.
+- Capacitor plates: the first net of a capacitor in the netlist is drawn as the top plate, the second as the bottom plate (the one with the larger parasitic to the substrate). Check that this is the orientation you want for the cap banks.
+
+## Changes to the dsm_adc generator (`common/autolay3.py`)
+
+A fifth spec key `dev` (1.8 V `01v8` devices next to thick-oxide ones); single-row cells; for 0.25 um devices the strip pads jump outwards on metal2 and the unused poly contact frame is filled (m1.6);
+the gate jumper picks a position at least 0.6 um from every strip strap (the 2 um long-channel cells); via2/via3 spacing and same-net metal spacing in the router check; the top plate and the bottom bar of a MiM capacitor are routing obstacles.
 
 ## Files
 
-`common/` generator and scripts, `<cell>/` holds `<cell>.mag`, `<cell>.gds`, `<cell>_ext.spice` (extracted), `<cell>_sch.spice` (reference), `lvs.out`, `lvs_neg_*.out`, `klayout_<cell>.lyrdb`, `ref/neg_*.spice`.
-The GDS files are the cell layouts, not a submission: `final/gds/` stays empty until there is a top cell.
+`common/` scripts. `<cell>/` holds `<cell>.mag`, `<cell>.gds`, `<cell>_ext.spice` (extracted), `<cell>_sch.spice` (reference), `lvs.out`, `summary.txt`, `klayout_<cell>.lyrdb`, `ref/neg_*.spice`.
+The GDS files are cell layouts, not a submission: `final/gds/` stays empty until there is a top cell.

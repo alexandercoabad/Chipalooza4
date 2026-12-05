@@ -30,7 +30,8 @@ def pin_info_cap(build, cell):
     d = mp.parse(f'{build}/{cell}.mag'); L = d['layers']
     mc = L['mimcapcontact'][0]; v3 = L['via3'][0]; m3 = mp.bbox({'metal3': L['metal3']})
     vx = (v3[0] + v3[2]) // 2; bar = max((r for r in L['metal4'] if r[0] <= vx <= r[2]), key=lambda r: r[3] - r[1])   # the tall metal4 bar over the via3 column
-    return dict(top_x=(mc[0] + mc[2]) // 2, top_y=(mc[1] + mc[3]) // 2, bot_x=(bar[0] + bar[2]) // 2, bar=bar, m3=m3, cp=L['checkpaint'][0], plate=mc)
+    t4 = [mp.bbox({'mimcap': L['mimcap']})]
+    return dict(top_x=(mc[0] + mc[2]) // 2, top_y=(mc[1] + mc[3]) // 2, bot_x=(bar[0] + bar[2]) // 2, bar=bar, m3=m3, cp=L['checkpaint'][0], plate=mc, top4=t4[0])   # top4: metal4 of the top plate (Chipalooza: so check() sees it)
 
 
 def pin_info(build, cell):
@@ -42,9 +43,10 @@ def pin_info(build, cell):
     pc = L['polycont']; yg = max((r[1] + r[3]) // 2 for r in pc)
     gx = sorted((r[0] + r[2]) // 2 for r in pc if (r[1] + r[3]) // 2 > 0)
     cp = d['layers'].get('checkpaint', [None])[0]
-    return dict(xs=xs, ys=ys, rr=rr, yg=yg, gx=gx, cp=cp)
+    return dict(xs=xs, ys=ys, rr=rr, yg=yg, gx=gx, cp=cp, pc=list(pc))
 
 
+SPLIT = (416, 316)     # Chipalooza: outward metal2 jumper of strip pads in narrow (0.25 um) cells (left, right), units of 5 nm; the ring-tie strap sits at -335 and the gate strap at +229
 CAPGAP, CAPSP = 700, 300     # gap between the last cell of a row and its first capacitor; spacing between capacitors (units of 5 nm)
 
 
@@ -133,15 +135,23 @@ def route(plan, order_n, order_p, extra, torder=None, gap_n=300, gap_p=760, trk_
     for n, (x, y) in pos.items():
         s = specs[n]; k = (s['kind'], s['w'], s['l'], s['nf'], s.get('dev', 'g5v0d10v5')); i = plan.info[k]; cp = i['cp']
         uses += f"use {plan.cells[k]}  {n}\ntimestamp 0\ntransform 1 0 {x} 0 1 {y}\nbox {cp[0]} {cp[1]} {cp[2]} {cp[3]}\n"
+    for n, (x, y) in pos.items():                              # Chipalooza: the unused (second) poly contact of a 1.8 V pcell is a hollow 0.29 x 0.23 um metal1 frame (m1.6 min area 0.083 um2): fill it and grow it outwards
+        s = specs[n]; i = plan.inf(n)
+        if s.get('dev') != '01v8': continue
+        for r in i['pc']:
+            cy = (r[1] + r[3]) // 2
+            if cy * (1 if s['kind'] == 'n' else -1) > 0: continue          # the contact the gate strap uses
+            cx = (r[0] + r[2]) // 2; lo, hi = (cy - 35, cy + 23) if cy < 0 else (cy - 23, cy + 35)     # frame is x +-29, y +-23 around the contact centre
+            R.append(('metal1', x + cx - 29, y + lo, x + cx + 29, y + hi, s['gates'][0]))
     xs_ = {}; kinds_ = {}
     capx = {'n': wn_ + CAPGAP, 'p': wp_ + CAPGAP}; cap_pos = {}
     for k, cn in enumerate(caps):
-        cs = specs[cn]; ci = plan.info[('c', cs['w'], cs['l'], 0)]; row = cs['row']
+        cs = specs[cn]; ci = plan.info[('c', cs['w'], cs['l'], 0, cs.get('dev', 'g5v0d10v5'))]; row = cs['row']
         capx[row] += ex_caps[k] - ci['m3'][0]; xo = capx[row]; capx[row] = xo + ci['m3'][2] + CAPSP
         # capm.11: MIM plate needs 1.34 um (268 units) to unrelated metal3, so keep clear of the pads (+-80) on the first/last track
         yo = (y0 - 80 - 300 - ci['m3'][3]) if row == 'n' else (ytop - 140 + 80 + 300 - ci['m3'][1])
         cap_pos[cn] = (xo, yo)
-        uses += f"use {plan.cells[('c', cs['w'], cs['l'], 0)]}  {cn}\ntimestamp 0\ntransform 1 0 {xo} 0 1 {yo}\nbox {ci['cp'][0]} {ci['cp'][1]} {ci['cp'][2]} {ci['cp'][3]}\n"
+        uses += f"use {plan.cells[('c', cs['w'], cs['l'], 0, cs.get('dev', 'g5v0d10v5'))]}  {cn}\ntimestamp 0\ntransform 1 0 {xo} 0 1 {yo}\nbox {ci['cp'][0]} {ci['cp'][1]} {ci['cp'][2]} {ci['cp'][3]}\n"
     def cap_strap(x, ys, net, ytk):
         # vertical metal4 strap from inside the plate contact (ys) to the track, via3 + metal3 pad + via2 onto the metal2 track
         rect('metal4', x-30, min(ys, ytk) - 36, x+30, max(ys, ytk) + 36, net)
@@ -149,7 +159,9 @@ def route(plan, order_n, order_p, extra, torder=None, gap_n=300, gap_p=760, trk_
         rect('via2', x-28, ytk-28, x+28, ytk+28, net); rect('metal2', x-50, ytk-50, x+50, ytk+50, net)
         xs_.setdefault(net, []).append(x); kinds_.setdefault((net, x), False)
     for cn, (xo, yo) in cap_pos.items():
-        cs = specs[cn]; ci = plan.info[('c', cs['w'], cs['l'], 0)]; up = cs['row'] == 'n'
+        cs = specs[cn]; ci = plan.info[('c', cs['w'], cs['l'], 0, cs.get('dev', 'g5v0d10v5'))]; up = cs['row'] == 'n'
+        if ci['top4']: t = ci['top4']; rect('metal4', xo + t[0], yo + t[1], xo + t[2], yo + t[3], cs['strips'][0])
+        b = ci['bar']; rect('metal4', xo + b[0], yo + b[1], xo + b[2], yo + b[3], cs['strips'][1])
         cap_strap(xo + ci['top_x'], yo + ci['top_y'], cs['strips'][0], ytr[cs['strips'][0]])
         cap_strap(xo + ci['bot_x'], yo + (ci['bar'][3] - 20 if up else ci['bar'][1] + 20), cs['strips'][1], ytr[cs['strips'][1]])
     def to_track(x, y, net, ytk, up):
@@ -167,14 +179,21 @@ def route(plan, order_n, order_p, extra, torder=None, gap_n=300, gap_p=760, trk_
         for si, (net, dx) in enumerate(zip(s['strips'], i['xs'])):
             xx = x + dx
             if net not in ytr: continue                         # net private to this cell (shared strip between two fingers): no wire needed
-            hw2 = 38 if narrow else 50                           # metal2 pad half width (met2.2 spacing at 0.54 um pitch)
-            rect('metal1', xx-40, py-40, xx+40, py+40, net); rect('via1', xx-26, py-26, xx+26, py+26, net); rect('metal2', xx-hw2, py-50, xx+hw2, py+50, net)
-            to_track(xx, py, net, ytr[net], up if not (narrow and si % 2) else not up)   # neighbouring strips alternate strap layer (metal3 / metal4) so that 0.3 um straps clear 0.3 um spacing
+            rect('metal1', xx-40, py-40, xx+40, py+40, net); rect('via1', xx-26, py-26, xx+26, py+26, net)
+            if narrow:                                           # strip pitch too small for 0.3 um straps: jumper outwards on metal2 (left strip left, right strip right), strap from there
+                xj = xx + (-SPLIT[0] if si < len(i['xs']) / 2 else SPLIT[1])
+                rect('metal2', (xj-50 if xj < xx else xx-38), py-50, (xx+38 if xj < xx else xj+50), py+50, net); to_track(xj, py, net, ytr[net], up)   # strip end only 38 wide: pitch 0.54 um, met2.2 0.14 um
+            else:
+                rect('metal2', xx-50, py-50, xx+50, py+50, net); to_track(xx, py, net, ytr[net], up)
         for f, (net, dx) in enumerate(zip(s['gates'], i['gx'])):
             xg = x + dx; gy = y + sgn * i['yg']; gv = gy + sgn * 12
             rect('metal1', xg-40, min(gy-sgn*23, gy+sgn*50), xg+40, max(gy-sgn*23, gy+sgn*50), net); rect('via1', xg-26, gv-26, xg+26, gv+26, net)
             xj = xg + (229 if (s['nf'] == 1 or f >= s['nf'] // 2 and s['nf'] > 1) else -229)
             if s['nf'] > 1 and f < s['nf'] // 2: xj = xg - 229
+            if s['nf'] == 1:      # Chipalooza: long-channel cells (L = 2 um) have strip straps at +-229 too: take the first jumper position at least 0.6 um from every strip strap
+                sx = [x + d for d in i['xs']]
+                for off in (229, -229, 330, -330, 440, -440):
+                    if all(abs(xg + off - q) >= 125 for q in sx): xj = xg + off; break
             lo, hi = min(xg, xj), max(xg, xj); rect('metal2', lo-50, gv-50, hi+50, gv+50, net)
             to_track(xj, gv, net, ytr[net], up)
         # ring tie at the ring corner facing away from the channel, jumper to a strap in the gap on the left
@@ -200,7 +219,7 @@ def route(plan, order_n, order_p, extra, torder=None, gap_n=300, gap_p=760, trk_
 
 
 def check(res, sp=60):
-    SP = {'metal2': 30, 'metal3': sp, 'metal4': sp}
+    SP = {'metal2': 30, 'metal3': sp, 'metal4': sp, 'via2': 24, 'via3': 40}     # Chipalooza: via2 (0.12 um) and via3 (0.2 um) spacing between different nets added
     bad = []; by = collections.defaultdict(list)
     for l, a, b, c, d, net in res['R']:
         if net is not None and l in SP: by[l].append((a, b, c, d, net))
@@ -211,7 +230,9 @@ def check(res, sp=60):
             for j in range(i + 1, len(rs)):
                 B = rs[j]; q = SP[l]
                 if B[0] >= A[2] + q: break
-                if A[4] != B[4] and A[1] < B[3] + q and B[1] < A[3] + q: bad.append((l, A, B))
+                near = A[1] < B[3] + q and B[1] < A[3] + q
+                touch = A[0] <= B[2] and B[0] <= A[2] and A[1] <= B[3] and B[1] <= A[3]      # overlapping or abutting rectangles merge into one via array
+                if near and (A[4] != B[4] or not touch): bad.append((l, A, B))      # spacing also applies between disjoint shapes of one net
     return bad
 
 

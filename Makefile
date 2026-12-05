@@ -51,10 +51,9 @@ xschem-sim: pdk xsky                    ## netlist the testbench with xschem (ne
 
 # where tools/setup_open_pdks.sh installed Magic and the Sky130A PDK (about 6 minutes; also needs apt: klayout netgen-lvs)
 OPENEDA ?= $(HOME)/openeda
-LAYOUT_CELLS := v2_tg_rin v2_tg_rin2x v2_tg_cc v2_tg_cf
 
-layout-cells:                           ## thick-oxide switch cells: generate, Magic DRC, KLayout DRC, Netgen LVS + 6 fault tests each (about 1 minute); needs tools/setup_open_pdks.sh
-	@for c in $(LAYOUT_CELLS); do (cd layout/$$c && PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c "../common/build.sh $$c && ../common/lvs.sh $$c && ../common/drc.sh $$c") || exit 1; done
+layout-cells:                           ## all sub-block layouts: generate, Magic DRC, KLayout DRC, Netgen LVS + fault tests (about 30 min on 2 cores); needs tools/setup_open_pdks.sh
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/run_all.sh
 
 clean:
 	rm -rf layout/*/build $(SIMTMP) scripts/_xrun v2/sim/__pycache__ scripts/__pycache__ testbenches/xschem/simulations
