@@ -10,3 +10,10 @@ __pycache__/
 /schematic/xschem/simulations/
 layout/*/build/
 layout/common/__pycache__/
+layout/*/build.log
+layout/*/lvs.log
+layout/*/klayout.log
+layout/*/klayout.sum
+layout/*/lvs_neg_*.out
+layout/*/lvs*.wcheck
+layout/*/lvs_neg_*.out.wcheck
