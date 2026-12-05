@@ -1,0 +1,34 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_J6GKRA in circuit v2_tg_cc (0)(12 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_YJRXUS in circuit v2_tg_cc (0)(4 instances)
+Class v2_tg_cc:  Merged 14 devices.
+Class v2_tg_cc:  Merged 13 devices.
+
+Subcircuit summary:
+Circuit 1: v2_tg_cc                        |Circuit 2: v2_tg_cc                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (1)           |sky130_fd_pr__pfet_g5v0d10v5 (1)           
+sky130_fd_pr__nfet_g5v0d10v5 (1)           |sky130_fd_pr__nfet_g5v0d10v5 (1)           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+There were property errors.
+sky130_fd_pr__pfet_g5v0d10v5_J6GKRAp_xp_0_0/sky130_fd_pr__pfet_g5v0d10v50 vs. sky130_fd_pr__pfet_g5v0d10v5xp_0_0:
+ w circuit1: 96   circuit2: 88   (delta=8.7%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: v2_tg_cc                        |Circuit 2: v2_tg_cc                        
+-------------------------------------------|-------------------------------------------
+b                                          |b                                          
+a                                          |a                                          
+en                                         |en                                         
+vss                                        |vss                                        
+enb                                        |enb                                        
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_tg_cc and v2_tg_cc are equivalent.
+Circuits match uniquely.
+Property errors were found.
+The following cells had property errors: v2_tg_cc

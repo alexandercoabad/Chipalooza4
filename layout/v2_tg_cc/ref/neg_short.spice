@@ -1,0 +1,19 @@
+* v2_tg_cc: reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide devices are split into equal parallel instances of w <= 8 um
+.subckt v2_tg_cc a b en enb vdda vss
+Xxn_0_0 a en a vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxn_0_1 a en b vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxn_1_0 a en b vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxn_1_1 a en b vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_0_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_0_1 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_1_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_1_1 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_2_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_2_1 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_3_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_3_1 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_4_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_4_1 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_5_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xxp_5_1 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+.ends

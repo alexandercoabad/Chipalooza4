@@ -22,7 +22,9 @@ The proposal and the schematic review summary are in `docs/`. Status: schematic 
 | `netlist/schematic/` | `chipalooza_v2_amp.spice`, the xschem SPICE netlist of the top cell (made by `make schematic-netlist`; the input of the LVS at the layout stage) |
 | `scripts/` | `gen_v2_xschem.py` (generates the schematics), `check_v2_xschem.py` (compares them with the simulated netlist), `run_xschem_sim.py` (netlists the testbench with xschem and simulates it) |
 | `submission.yaml` | Submission description of the template; slot size is TBD (Sky130 slot sizes not published) |
-| `final/`, `layout/`, `floorplan/`, `verification/{drc,lvs}/`, `netlist/{layout,pex}/`, `render/img/` | Template folders for the layout stage, empty so far (no layout yet) |
+| `layout/` | Sub-block layouts (Magic, Sky130A) of the four thick-oxide switch cells: Magic and KLayout DRC clean, Netgen LVS match, 6 of 6 fault tests detected (`make layout-cells`). 1.8 V logic, level shifters, resistor and cap banks and the top cell are not laid out yet: see `layout/README.md`. |
+| `tools/` | `setup_open_pdks.sh`: builds Magic and the Sky130A PDK from pinned commits (from the dsm_adc entry) |
+| `final/`, `floorplan/`, `verification/{drc,lvs}/`, `netlist/{layout,pex}/`, `render/img/` | Template folders for the layout stage, empty so far (no layout yet) |
 | `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` and `xschem` (`make xschem-sim`, the xschem netlist simulated in ngspice) on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | `Chipalooza_Challenge4_proposal.docx` (proposal as submitted, not updated) and `Chipalooza_4_Schematic_Review_Summary.docx` (summary for the schematic design review, current numbers) |

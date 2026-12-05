@@ -1,0 +1,49 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_J6GKRA in circuit v2_tg_cc (0)(12 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_YJRXUS in circuit v2_tg_cc (0)(4 instances)
+Class v2_tg_cc:  Merged 14 devices.
+Class v2_tg_cc:  Merged 13 devices.
+
+Subcircuit summary:
+Circuit 1: v2_tg_cc                        |Circuit 2: v2_tg_cc                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (1)           |sky130_fd_pr__pfet_g5v0d10v5 (1)           
+sky130_fd_pr__nfet_g5v0d10v5 (1)           |sky130_fd_pr__nfet_g5v0d10v5 (2) **Mismatc 
+Number of devices: 2 **Mismatch**          |Number of devices: 3 **Mismatch**          
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: v2_tg_cc                        |Circuit 2: v2_tg_cc                        
+
+---------------------------------------------------------------------------------------
+Net: vss                                   |Net: a                                     
+  sky130_fd_pr__nfet_g5v0d10v5/4 = 1       |  sky130_fd_pr__nfet_g5v0d10v5/(1|3) = 1   
+                                           |  sky130_fd_pr__pfet_g5v0d10v5/(1|3) = 1   
+                                           |                                           
+Net: en                                    |Net: en                                    
+  sky130_fd_pr__nfet_g5v0d10v5/2 = 1       |  sky130_fd_pr__nfet_g5v0d10v5/2 = 2       
+                                           |                                           
+Net: a                                     |Net: vss                                   
+  sky130_fd_pr__pfet_g5v0d10v5/(1|3) = 1   |  sky130_fd_pr__nfet_g5v0d10v5/4 = 2       
+  sky130_fd_pr__nfet_g5v0d10v5/(1|3) = 1   |                                           
+                                           |                                           
+Net: b                                     |Net: b                                     
+  sky130_fd_pr__pfet_g5v0d10v5/(1|3) = 1   |  sky130_fd_pr__nfet_g5v0d10v5/(1|3) = 3   
+  sky130_fd_pr__nfet_g5v0d10v5/(1|3) = 1   |  sky130_fd_pr__pfet_g5v0d10v5/(1|3) = 1   
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: v2_tg_cc                        |Circuit 2: v2_tg_cc                        
+
+---------------------------------------------------------------------------------------
+Instance: sky130_fd_pr__nfet_g5v0d10v5_YJR |Instance: sky130_fd_pr__nfet_g5v0d10v5xn_0 
+  (1,3) = (2,2)                            |  (1,3) = (4,2)                            
+  2 = 1                                    |  2 = 2                                    
+  4 = 1                                    |  4 = 2                                    
+                                           |                                           
+(no matching instance)                     |Instance: sky130_fd_pr__nfet_g5v0d10v5xn_0 
+                                           |  (1,3) = (4,4)                            
+                                           |  2 = 2                                    
+                                           |  4 = 2                                    
+                                           |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Netlists do not match.

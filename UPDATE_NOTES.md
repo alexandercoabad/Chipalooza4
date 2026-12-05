@@ -73,3 +73,12 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 | CI | The `xschem` job also runs `make schematic-netlist` |
 | Earlier entries | Entries above that mention `v2/schem/` describe the repository before this update |
 
+
+
+## Update 7 (5 Dec 2026): first sub-block layouts
+
+- New `layout/` with the dsm_adc row/channel generator (`layout/common/`, two small changes: a 1.8 V device option and single-row cells) and a generic build, DRC, LVS and fault-test flow.
+- Four thick-oxide cells done and checked: `v2_tg_rin`, `v2_tg_rin2x`, `v2_tg_cc`, `v2_tg_cf`. Magic DRC 0, KLayout `sky130A_mr` 0 items, Netgen LVS match, 6 of 6 injected faults fail LVS.
+- Found: Netgen's sky130 setup adds the widths of parallel devices and did not flag a width fault on one of them. Added `layout/common/wcheck.py` (summed W per device group) as a second LVS verdict.
+- Not done (see `layout/README.md`): the 1.8 V cells (0.25 um devices break the strap spacing rules, a router change is needed), resistors, MiM banks, the core, the top cell, extraction and post-layout simulation.
+- New `make layout-cells` and `tools/setup_open_pdks.sh` (copied from the dsm_adc entry). Not added to CI yet (the PDK build takes about 6 minutes).

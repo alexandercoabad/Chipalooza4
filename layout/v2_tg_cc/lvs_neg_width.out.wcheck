@@ -1,0 +1,1 @@
+wcheck: FAIL 2 device groups, total W 130.0 um ('W/L', ('sky130_fd_pr__pfet_g5v0d10v5', frozenset({'b', 'a'}), 'enb', 'vdda'), 96.0, 98.0)

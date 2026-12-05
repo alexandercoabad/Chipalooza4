@@ -1,0 +1,29 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_J6GKRA in circuit v2_tg_rin2x (0)(6 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_YJRXUS in circuit v2_tg_rin2x (0)(2 instances)
+Class v2_tg_rin2x:  Merged 6 devices.
+Class v2_tg_rin2x:  Merged 6 devices.
+
+Subcircuit summary:
+Circuit 1: v2_tg_rin2x                     |Circuit 2: v2_tg_rin2x                     
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (1)           |sky130_fd_pr__pfet_g5v0d10v5 (1)           
+sky130_fd_pr__nfet_g5v0d10v5 (1)           |sky130_fd_pr__nfet_g5v0d10v5 (1)           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_tg_rin2x                     |Circuit 2: v2_tg_rin2x                     
+-------------------------------------------|-------------------------------------------
+b                                          |b                                          
+a                                          |a                                          
+en                                         |en                                         
+vss                                        |vss                                        
+enb                                        |enb                                        
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_tg_rin2x and v2_tg_rin2x are equivalent.
+Circuits match uniquely.

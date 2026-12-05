@@ -1,0 +1,27 @@
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 in circuit v2_tg_cf (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_99RJQ2 in circuit v2_tg_cf (0)(1 instance)
+
+Subcircuit summary:
+Circuit 1: v2_tg_cf                        |Circuit 2: v2_tg_cf                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (1)           |sky130_fd_pr__nfet_g5v0d10v5 (1)           
+sky130_fd_pr__pfet_g5v0d10v5 (1)           |sky130_fd_pr__pfet_g5v0d10v5 (1)           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_tg_cf                        |Circuit 2: v2_tg_cf                        
+-------------------------------------------|-------------------------------------------
+b                                          |b                                          
+a                                          |a                                          
+en                                         |en                                         
+vss                                        |vss                                        
+enb                                        |enb                                        
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_tg_cf and v2_tg_cf are equivalent.
+Circuits match uniquely.

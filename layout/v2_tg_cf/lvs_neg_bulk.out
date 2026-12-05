@@ -1,0 +1,26 @@
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 in circuit v2_tg_cf (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_99RJQ2 in circuit v2_tg_cf (0)(1 instance)
+
+Cell v2_tg_cf disconnected node: vss
+
+Subcircuit summary:
+Circuit 1: v2_tg_cf                        |Circuit 2: v2_tg_cf                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_g5v0d10v5 (1)           |sky130_fd_pr__nfet_g5v0d10v5 (1)           
+sky130_fd_pr__pfet_g5v0d10v5 (1)           |sky130_fd_pr__pfet_g5v0d10v5 (1)           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6 **Mismatch**             |Number of nets: 5 **Mismatch**             
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: v2_tg_cf                        |Circuit 2: v2_tg_cf                        
+
+---------------------------------------------------------------------------------------
+Net: vss                                   |Net: vdda                                  
+  sky130_fd_pr__nfet_g5v0d10v5/4 = 1       |  sky130_fd_pr__nfet_g5v0d10v5/4 = 1       
+                                           |  sky130_fd_pr__pfet_g5v0d10v5/4 = 1       
+                                           |                                           
+Net: vdda                                  |(no matching net)                          
+  sky130_fd_pr__pfet_g5v0d10v5/4 = 1       |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Netlists do not match.

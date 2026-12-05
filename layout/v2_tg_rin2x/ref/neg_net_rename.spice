@@ -1,0 +1,11 @@
+* v2_tg_rin2x: reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide devices are split into equal parallel instances of w <= 8 um
+.subckt v2_tg_rin2x a b en enb vdda vss
+Xtnx_0 a en b vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xtnx_1 b en b vss sky130_fd_pr__nfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xtpx_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xtpx_1 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xtpx_2 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xtpx_3 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xtpx_4 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+Xtpx_5 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 w=8.0 l=0.5 nf=1
+.ends

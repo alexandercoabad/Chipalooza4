@@ -1,0 +1,17 @@
+* NGSPICE file created from v2_tg_rin.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_J6GKRA B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_YJRXUS B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.5
+.ends
+
+.subckt v2_tg_rin en vss a b enb vdda
+Xp_tpx_1 vdda a b enb sky130_fd_pr__pfet_g5v0d10v5_J6GKRA
+Xp_tpx_0 vdda a b enb sky130_fd_pr__pfet_g5v0d10v5_J6GKRA
+Xp_tpx_2 vdda a b enb sky130_fd_pr__pfet_g5v0d10v5_J6GKRA
+Xn_tnx vss a b en sky130_fd_pr__nfet_g5v0d10v5_YJRXUS
+.ends
+

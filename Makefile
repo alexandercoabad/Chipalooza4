@@ -7,7 +7,7 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
+.PHONY: layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
@@ -49,5 +49,12 @@ schematic-netlist: xsky                 ## xschem SPICE netlist of the top cell 
 xschem-sim: pdk xsky                    ## netlist the testbench with xschem (needs xschem and xvfb-run), simulate it with ngspice, expects 25.04 dB / 0.45 MHz / 1.4 MHz
 	cd scripts && XSCHEM_SKY130=$(XSKY_DIR) python3 run_xschem_sim.py
 
+# where tools/setup_open_pdks.sh installed Magic and the Sky130A PDK (about 6 minutes; also needs apt: klayout netgen-lvs)
+OPENEDA ?= $(HOME)/openeda
+LAYOUT_CELLS := v2_tg_rin v2_tg_rin2x v2_tg_cc v2_tg_cf
+
+layout-cells:                           ## thick-oxide switch cells: generate, Magic DRC, KLayout DRC, Netgen LVS + 6 fault tests each (about 1 minute); needs tools/setup_open_pdks.sh
+	@for c in $(LAYOUT_CELLS); do (cd layout/$$c && PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c "../common/build.sh $$c && ../common/lvs.sh $$c && ../common/drc.sh $$c") || exit 1; done
+
 clean:
-	rm -rf $(SIMTMP) scripts/_xrun v2/sim/__pycache__ scripts/__pycache__ testbenches/xschem/simulations
+	rm -rf layout/*/build $(SIMTMP) scripts/_xrun v2/sim/__pycache__ scripts/__pycache__ testbenches/xschem/simulations
