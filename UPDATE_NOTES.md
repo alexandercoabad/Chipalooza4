@@ -62,3 +62,14 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 | `docs/ci/run_18_reproduce_xschem.pdf`, `docs/ci/run_19_verify.pdf` | Run summaries of the two GitHub Actions runs |
 | `Makefile`, `.github/workflows/ci.yaml` | Run-time comments corrected: `make verify` takes about 10 minutes on GitHub's runners, about an hour on 2 cores; per-target estimates removed |
 | `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Run time corrected; CI runs referenced |
+
+# Update 6: repository layout follows the Chipalooza template (rule 18)
+
+| Change | Detail |
+|---|---|
+| `v2/schem/` removed | Schematics and symbols are in `schematic/xschem/`, the testbench is `testbenches/xschem/chipalooza_v2_amp_tb_ac.sch` (renamed from `tb_v2_amp.sch`), the scripts are in `scripts/`; the `.sch` and `.sym` files are byte-identical to the previous ones |
+| Scripts | `gen_v2_xschem.py`, `check_v2_xschem.py`, `run_xschem_sim.py` use the new default paths; `make schem` and `make xschem-sim` are unchanged for the user; all checks still pass (362 devices, 8 faults rejected, 25.04 dB / 0.447 MHz / 1.41 MHz) |
+| New | `submission.yaml` (slot size TBD), `xschemrc` files, `.gitignore`, `netlist/schematic/chipalooza_v2_amp.spice` (`make schematic-netlist`), empty template folders `final/ layout/ floorplan/ verification/ netlist/{layout,pex}/ render/` |
+| CI | The `xschem` job also runs `make schematic-netlist` |
+| Earlier entries | Entries above that mention `v2/schem/` describe the repository before this update |
+

@@ -17,10 +17,21 @@ The proposal and the schematic review summary are in `docs/`. Status: schematic 
 | `v1/sim/` | v1 simulation scripts: schematic with the real transmission-gate mux (`v1val2.py`), post-layout extracted netlist (`v1rcx.py`, `v1_overlay.py`) |
 | `v1/bench/` | `digitize_video_frames.py`: reads the Bode curves from frames of a bench screen recording (the video itself is not in the repo) |
 | `v2/sim/` | v2 simulation scripts and design data (`rin_design.json`, input-resistor values) |
-| `v2/schem/` | xschem schematics of the v2 amplifier (top, core, banks, decoder and level shifters; 15 cells + testbench), generated from the simulation netlist generators by `gen_v2_xschem.py` and re-checked by `check_v2_xschem.py` and netlisted with xschem 3.4.4 (headless) for the testbench simulation |
+| `schematic/xschem/` | xschem schematics of the v2 amplifier (top `chipalooza_v2_amp`, core, banks, decoder and level shifters: 16 cells), generated from the simulation netlist generators; `xschemrc` |
+| `testbenches/xschem/` | `chipalooza_v2_amp_tb_ac.sch`, the AC testbench (code 7, 50 pF coupling bank), and its `xschemrc` |
+| `netlist/schematic/` | `chipalooza_v2_amp.spice`, the xschem SPICE netlist of the top cell (made by `make schematic-netlist`; the input of the LVS at the layout stage) |
+| `scripts/` | `gen_v2_xschem.py` (generates the schematics), `check_v2_xschem.py` (compares them with the simulated netlist), `run_xschem_sim.py` (netlists the testbench with xschem and simulates it) |
+| `submission.yaml` | Submission description of the template; slot size is TBD (Sky130 slot sizes not published) |
+| `final/`, `layout/`, `floorplan/`, `verification/{drc,lvs}/`, `netlist/{layout,pex}/`, `render/img/` | Template folders for the layout stage, empty so far (no layout yet) |
 | `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` and `xschem` (`make xschem-sim`, the xschem netlist simulated in ngspice) on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | `Chipalooza_Challenge4_proposal.docx` (proposal as submitted, not updated) and `Chipalooza_4_Schematic_Review_Summary.docx` (summary for the schematic design review, current numbers) |
+
+**Template.** The folder layout follows the IHP example template of rule 18 (`simi1505/sg13cmos5l_chipalooza_analog_project`) where there is something to put in it:
+`schematic/xschem`, `testbenches/xschem`, `netlist/`, `scripts/`, `final/`, `layout/`, `floorplan/`, `verification/`, `render/` and `submission.yaml`. That template is specific to
+the IHP process and its IIC-OSIC-TOOLS `sak-*` scripts; the Sky130 template had not been published when this was written, so the layout-stage Makefile targets
+(DRC, LVS, PEX, LEF, LIB, header, GDS copy) are not here yet. The simulation flow stays in `v2/sim/` and `results/` (the template keeps simulations in `testbenches/xschem/plot_simulations/`),
+and v1 (the Tiny Tapeout submission) stays in `v1/`.
 
 The v1 file and module names (`tt_um_..._mixedsignal`) are those of the Tiny Tapeout submission and are left
 unchanged so that the GDS, LEF, Magic and extracted views stay consistent.
@@ -38,8 +49,8 @@ All checks below are schematic-level (ngspice, Sky130 models); there is no layou
 
 | Check | Result | Where |
 |---|---|---|
-| xschem schematics vs the simulated netlist (flat graph comparison, 362 devices) with 8 injected faults | match; all 8 faults rejected | `v2/schem/check_v2_xschem.py` |
-| xschem netlist of the testbench simulated in ngspice (code 7, 50 pF bank, tt) | 25.04 dB, fL 0.447 MHz = `ctl_integration.txt`; re-run on the current schematic (after the code 6/7 switch change): peak gain 25.04 dB, fL 0.447 MHz, fH 1.41 MHz | `v2/schem/run_xschem_sim.py` |
+| xschem schematics vs the simulated netlist (flat graph comparison, 362 devices) with 8 injected faults | match; all 8 faults rejected | `scripts/check_v2_xschem.py` |
+| xschem netlist of the testbench simulated in ngspice (code 7, 50 pF bank, tt) | 25.04 dB, fL 0.447 MHz = `ctl_integration.txt`; re-run on the current schematic (after the code 6/7 switch change): peak gain 25.04 dB, fL 0.447 MHz, fH 1.41 MHz | `scripts/run_xschem_sim.py` |
 | Decoder + level shifters: all 15 control patterns, levels, static current, delay | correct over the simulated conditions | `results/ctl_corners.txt` |
 | Full amplifier with real controls and switched banks vs the ideal-control netlist | gain at most 0.17 dB lower; corners within one grid step (20 points/decade) | `results/ctl_integration.txt` |
 | Spec table vs the full amplifier (real controls), 9 PVT corners, 216 runs | 13 of 13 rows pass; notes below | `results/verify_corners.txt`, `.json` |

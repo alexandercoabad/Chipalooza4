@@ -7,7 +7,7 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: reproduce verify pdk xsky smoke schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
+.PHONY: reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
@@ -20,8 +20,8 @@ pdk:                                    ## fetch the pinned Sky130 device models
 smoke: pdk                              ## checks ngspice + PDK setup, expects 25.50 dB
 	cd v2/sim && python3 smoke_test.py
 
-schem:                                  ## regenerate the xschem files and compare them with the simulated netlist (8 injected faults must be rejected)
-	cd v2/schem && python3 gen_v2_xschem.py && python3 check_v2_xschem.py
+schem:                                  ## (schematic/xschem, testbenches/xschem) regenerate the xschem files and compare them with the simulated netlist (8 injected faults must be rejected)
+	cd scripts && python3 gen_v2_xschem.py && python3 check_v2_xschem.py
 
 ctl: pdk                                ## decoder and level shifters: truth table of all 15 patterns at 3 conditions (drop 'quick' for the full 53 conditions)
 	cd v2/sim && python3 ctlsim.py quick
@@ -42,8 +42,12 @@ xsky:                                   ## fetch the pinned xschem Sky130 symbol
 	@test -d $(XSKY_DIR)/.git || (mkdir -p $(dir $(XSKY_DIR)) && git clone -q https://github.com/StefanSchippers/xschem_sky130.git $(XSKY_DIR))
 	@git -C $(XSKY_DIR) checkout -q $(XSKY_COMMIT)
 
+schematic-netlist: xsky                 ## xschem SPICE netlist of the top cell -> netlist/schematic/chipalooza_v2_amp.spice (for LVS and the layout stage); needs xschem and xvfb-run
+	XSCHEM_SKY130=$(XSKY_DIR) xvfb-run -a xschem -n -s -q --no_x --rcfile schematic/xschem/xschemrc schematic/xschem/chipalooza_v2_amp.sch
+	sed -i 's#$(CURDIR)/##g' netlist/schematic/chipalooza_v2_amp.spice          # no absolute paths in the committed netlist
+
 xschem-sim: pdk xsky                    ## netlist the testbench with xschem (needs xschem and xvfb-run), simulate it with ngspice, expects 25.04 dB / 0.45 MHz / 1.4 MHz
-	cd v2/schem && XSCHEM_SKY130=$(XSKY_DIR) python3 run_xschem_sim.py
+	cd scripts && XSCHEM_SKY130=$(XSKY_DIR) python3 run_xschem_sim.py
 
 clean:
-	rm -rf $(SIMTMP) v2/schem/_xrun v2/sim/__pycache__ v2/schem/__pycache__
+	rm -rf $(SIMTMP) scripts/_xrun v2/sim/__pycache__ scripts/__pycache__ testbenches/xschem/simulations
