@@ -1,0 +1,47 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_Q2WD9T in circuit v2_decoder (0)(21 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_3MH44K in circuit v2_decoder (0)(21 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_AJNBGE in circuit v2_decoder (0)(36 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_7C2GR2 in circuit v2_decoder (0)(12 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_WDZ9WU in circuit v2_decoder (0)(24 instances)
+
+Subcircuit summary:
+Circuit 1: v2_decoder                      |Circuit 2: v2_decoder                      
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (57)               |sky130_fd_pr__pfet_01v8 (57)               
+sky130_fd_pr__nfet_01v8 (57)               |sky130_fd_pr__nfet_01v8 (57)               
+Number of devices: 114                     |Number of devices: 114                     
+Number of nets: 66                         |Number of nets: 66                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_decoder                      |Circuit 2: v2_decoder                      
+-------------------------------------------|-------------------------------------------
+hp0                                        |hp0                                        
+lp0                                        |lp0                                        
+hp1                                        |hp1                                        
+lp1                                        |lp1                                        
+d_s0                                       |d_s0                                       
+d_s1                                       |d_s1                                       
+d_s2                                       |d_s2                                       
+d_s3                                       |d_s3                                       
+d_s4                                       |d_s4                                       
+d_s5                                       |d_s5                                       
+d_s6                                       |d_s6                                       
+d_s7                                       |d_s7                                       
+d_h2                                       |d_h2                                       
+d_l2                                       |d_l2                                       
+d_h1                                       |d_h1                                       
+d_l1                                       |d_l1                                       
+d_h3                                       |d_h3                                       
+d_l3                                       |d_l3                                       
+vss                                        |vss                                        
+gn0                                        |gn0                                        
+gn1                                        |gn1                                        
+gn2                                        |gn2                                        
+vddd                                       |vddd                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_decoder and v2_decoder are equivalent.
+Circuits match uniquely.

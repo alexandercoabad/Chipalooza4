@@ -1,0 +1,39 @@
+* NGSPICE file created from v2_lvlup.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_2PPV84 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_YL2AKR B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_3MH44K B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.25
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_Q2WD9T B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.25
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+.ends
+
+.subckt v2_lvlup vss inp out outb vdda vddd
+Xp_xbp2_0 vdda outb vdda p_xmp2_0/D sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE
+Xn_xmn1_0 vss p_xmp2_0/G vss inp sky130_fd_pr__nfet_g5v0d10v5_2PPV84
+Xp_xmp1_0 vdda p_xmp2_0/G vdda p_xmp2_0/D sky130_fd_pr__pfet_g5v0d10v5_YL2AKR
+Xn_nxi vss p_pxi/D vss inp sky130_fd_pr__nfet_01v8_3MH44K
+Xp_pxi vddd p_pxi/D vddd inp sky130_fd_pr__pfet_01v8_Q2WD9T
+Xn_xbn1_0 vss out vss p_xmp2_0/G sky130_fd_pr__nfet_g5v0d10v5_9BDQA4
+Xp_xbp1_0 vdda out vdda p_xmp2_0/G sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE
+Xn_xmn2_0 vss p_xmp2_0/D vss p_pxi/D sky130_fd_pr__nfet_g5v0d10v5_2PPV84
+Xp_xmp2_0 vdda p_xmp2_0/D vdda p_xmp2_0/G sky130_fd_pr__pfet_g5v0d10v5_YL2AKR
+Xn_xbn2_0 vss outb vss p_xmp2_0/D sky130_fd_pr__nfet_g5v0d10v5_9BDQA4
+.ends
+

@@ -1,0 +1,7 @@
+* v2_nand2_18: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um
+.subckt v2_nand2_18 a b y vddd vss
+Xnx_0 y x_m0 a vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1
+Xnx_1 x_m0 b vss vss sky130_fd_pr__nfet_01v8 w=2.0 l=0.25 nf=1
+Xpx_0 y a vddd vddd sky130_fd_pr__pfet_01v8 w=1.0 l=0.25 nf=1
+Xpx_1 y b vddd vddd sky130_fd_pr__pfet_01v8 w=1.0 l=0.25 nf=1
+.ends

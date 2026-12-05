@@ -1,0 +1,13 @@
+* v2_lvlup: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um
+.subckt v2_lvlup inp out outb vddd vdda vss
+Xnxi x_ib inp vss vss sky130_fd_pr__nfet_01v8 w=1.0 l=0.25 nf=1
+Xpxi out inp vddd vddd sky130_fd_pr__pfet_01v8 w=2.0 l=0.25 nf=1
+Xxmn1_0 x_nb inp vss vss sky130_fd_pr__nfet_g5v0d10v5 w=4.0 l=0.5 nf=1
+Xxmn2_0 x_n x_ib vss vss sky130_fd_pr__nfet_g5v0d10v5 w=4.0 l=0.5 nf=1
+Xxmp1_0 x_nb x_n vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w=1.0 l=0.5 nf=1
+Xxmp2_0 x_n x_nb vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w=1.0 l=0.5 nf=1
+Xxbn1_0 out x_nb vss vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxbp1_0 out x_nb vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w=4.0 l=0.5 nf=1
+Xxbn2_0 outb x_n vss vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxbp2_0 outb x_n vdda vdda sky130_fd_pr__pfet_g5v0d10v5 w=4.0 l=0.5 nf=1
+.ends

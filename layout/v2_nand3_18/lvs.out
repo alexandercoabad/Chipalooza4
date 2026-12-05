@@ -1,0 +1,27 @@
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_WDZ9WU in circuit v2_nand3_18 (0)(3 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_AJNBGE in circuit v2_nand3_18 (0)(3 instances)
+
+Subcircuit summary:
+Circuit 1: v2_nand3_18                     |Circuit 2: v2_nand3_18                     
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (3)                |sky130_fd_pr__nfet_01v8 (3)                
+sky130_fd_pr__pfet_01v8 (3)                |sky130_fd_pr__pfet_01v8 (3)                
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: v2_nand3_18                     |Circuit 2: v2_nand3_18                     
+-------------------------------------------|-------------------------------------------
+vddd                                       |vddd                                       
+b                                          |b                                          
+c                                          |c                                          
+a                                          |a                                          
+y                                          |y                                          
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_nand3_18 and v2_nand3_18 are equivalent.
+Circuits match uniquely.

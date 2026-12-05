@@ -1,0 +1,19 @@
+* NGSPICE file created from v2_nand3_18.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_01v8_WDZ9WU B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.87 pd=6.58 as=0.87 ps=6.58 w=3 l=0.25
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_AJNBGE B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.25
+.ends
+
+.subckt v2_nand3_18 vss a b c y vddd
+Xn_nx_0 vss y n_nx_1/D a sky130_fd_pr__nfet_01v8_WDZ9WU
+Xn_nx_1 vss n_nx_1/D n_nx_2/D b sky130_fd_pr__nfet_01v8_WDZ9WU
+Xp_px_0 vddd y vddd a sky130_fd_pr__pfet_01v8_AJNBGE
+Xn_nx_2 vss n_nx_2/D vss c sky130_fd_pr__nfet_01v8_WDZ9WU
+Xp_px_1 vddd y vddd b sky130_fd_pr__pfet_01v8_AJNBGE
+Xp_px_2 vddd y vddd c sky130_fd_pr__pfet_01v8_AJNBGE
+.ends
+

@@ -1,0 +1,33 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE in circuit v2_lvlup (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_2PPV84 in circuit v2_lvlup (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_YL2AKR in circuit v2_lvlup (0)(2 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_3MH44K in circuit v2_lvlup (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_01v8_Q2WD9T in circuit v2_lvlup (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 in circuit v2_lvlup (0)(2 instances)
+
+Subcircuit summary:
+Circuit 1: v2_lvlup                        |Circuit 2: v2_lvlup                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (4)           |sky130_fd_pr__pfet_g5v0d10v5 (4)           
+sky130_fd_pr__nfet_g5v0d10v5 (4)           |sky130_fd_pr__nfet_g5v0d10v5 (4)           
+sky130_fd_pr__nfet_01v8 (1)                |sky130_fd_pr__nfet_01v8 (1)                
+sky130_fd_pr__pfet_01v8 (1)                |sky130_fd_pr__pfet_01v8 (1)                
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: v2_lvlup                        |Circuit 2: v2_lvlup                        
+-------------------------------------------|-------------------------------------------
+inp                                        |inp                                        
+vss                                        |vss                                        
+vddd                                       |vddd                                       
+out                                        |out                                        
+outb                                       |outb                                       
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_lvlup and v2_lvlup are equivalent.
+Circuits match uniquely.
