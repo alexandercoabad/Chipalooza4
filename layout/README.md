@@ -43,21 +43,24 @@ Click a cell name to see its picture (`render/img/`, made by `common/render.py` 
 
 - **The control block `v2_ctl`** (decoder plus 15 level shifters, 266 devices, flat): the router did not converge (1 unresolved conflict after 60 000 iterations, about 45 minutes, 977 um wide, no usable layout). Its parts
   (`v2_decoder`, `v2_lvlup`, `v2_lvlup_en`) are laid out individually; a version without the decoder (the 152 level-shifter devices) was started but not finished.
-- **Top cell, flat LVS**: the blocks are placed and wired (see "Top cell, work in progress" below), but there is no flat LVS yet. Needed for `final/gds`, the slot size, flat LVS and parasitic extraction.
+- **Top cell LVS is from Magic's extraction of the `.mag` files, not from the GDS**: Magic cannot connect a MiM capacitor from a GDS (the via3 cuts inside `capm` are read as plain vias), so a flat GDS read-back gives 64 unconnected top plates. The GDS gets an independent KLayout connectivity check instead (`common/gds_conn.py`: the 64 plates form 4 top-plate nets). The block `.mag` files refer to PDK-cell children in `layout/<cell>/build/`, which is gitignored: the GDS files are the deliverable, and `run_all.sh` rebuilds the children (same seed, identical GDS).
 - **No parasitic extraction or post-layout simulation.**
 - **Cell shapes**: the row generator makes long strips (`v2_core_fets` 427 um, `v2_decoder` 424 um). The capacitor banks are split into a switch cell and a 2-D capacitor array (`v2_cc_sw` + `v2_cc_caps`, `v2_cf_sw` + `v2_cf_caps`, made by `common/gen_caps.py`); the old one-piece `v2_cc_bank` (1137 um strip) and `v2_cf_bank` stay as they were.
   The capacitors are not arranged for matching (no common centroid).
 - **The `v2_core` resistor Rf and the Rin resistors are separate cells** (`v2_rf`, `v2_rin_res`), and the Rin switches are `v2_rin_sw`; the core transistors are `v2_core_fets`. Reassembling them is part of the missing top cell.
 
-## Top cell, work in progress (step 3 of 5: routing)
+## Top cell (placed, routed and checked)
 
 - `common/floorplan.py` places the 24 instances of 16 distinct cells (decoder, 14 + 1 level shifters, core transistors, Rf, Rin switches and resistors, cc and cf switches and capacitor arrays) in rows: [`render/img/top_floorplan.png`](../render/img/top_floorplan.png) (diagram), [`render/img/top_placed.png`](../render/img/top_placed.png) (placed layout, no wiring), `top/v2_top_placed.gds`.
 - `common/route_top.py` maps every pin label of every block to its net of `netlist/schematic/chipalooza_v2_amp.spice` and routes the nets between the blocks: [`render/img/top_routed.png`](../render/img/top_routed.png), `top/v2_top_routed.gds`, `top/route_summary.txt`, `top/nets.json`.
   - Every pin leaves its block on its own metal3 column (the metal2 stub is extended; cap-array pins on metal4/metal5 and resistor pins on metal1 get the matching via stacks), then a maze router connects the terminals on a 0.9 um grid with metal2 (horizontal), metal3 (vertical) and metal4 (horizontal). Block outlines are obstacles. Signal wires are 0.3 um wide, vdda / vddd / vss 0.6 um.
   - Result: **64 multi-pin nets routed, 0 failed** (198 pins, 73 nets; the 9 single-pin nets are the amplifier's own inputs and outputs), 21.9 mm of wire on the grid, 144 via2 and 136 via3.
-  - **KLayout DRC of the whole top (sky130A_mr.drc): 0 violations.** Magic DRC of the top was not run.
+  - **Final top GDS `top/chipalooza_v2_amp.gds`** (written by Magic from `top/build/chipalooza_v2_amp.mag`; picture `render/img/top_final.png`): Magic DRC of the flattened top 0, KLayout `sky130A_mr.drc` 0 violations.
+  - **Top LVS** (`common/top_build.sh`): hierarchical Magic extraction against the flat 506-device amplifier netlist `chipalooza_v2_amp/chipalooza_v2_amp_sch.spice`: Netgen "Circuits match uniquely", all 15 pins equivalent, `wcheck.py` OK. Negative tests, all detected: 7 netlist faults and 10 layout faults (5 opens: in, out, vdda, xcc_cm2, xcf_fm3; 5 shorts: in-out, vdda-vss, vdda-vddd, gain[0]-gain[1], cext-tp_bias).
+  - **Bug found and fixed on the way:** the cap arrays drew the via4 contact 0.8 um square; Magic needs 1.18 um (0.8 cut + 2 x 0.19) and otherwise writes **no via4 cut**, so in the earlier cap-array GDS every top plate was floating (KLayout connectivity: 51 and 13 separate plates instead of 3 and 1). `gen_caps.py` now draws 1.18 um; the cap-array GDS files were rebuilt and re-verified (Magic 0, KLayout 0, LVS match, faults 5/5).
+  - `wcheck.py` now expands any hierarchy depth and uses a 0.1 % tolerance (a +25 % width on one 8 um finger of 474 um was missed at 0.5 %).
 - Size: the routed metal covers 542 x 562 um = 0.305 mm2 (blocks 49 %). The Sky130 slot sizes are not published; the IHP template sizes (large 500 x 415 um = 0.21 mm2) are smaller than this floorplan.
-- Not done yet: **flat LVS of the whole amplifier** (so the connectivity is checked only by the router's own bookkeeping so far), top-level pins at the die edge, supply rails sized for current (the supplies are 0.6 um wires, no rail or IR check), extraction and post-layout simulation.
+- Not done: I/O pins at the die edge, IR drop and electromigration of the supply wires (0.6 um, connectivity only), antenna check, parasitic extraction and post-layout simulation, common-centroid matching of the capacitors. The die (0.31 mm2) is larger than the IHP large slot (0.21 mm2).
 
 ## How the checks work, and their limits
 

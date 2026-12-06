@@ -1,6 +1,6 @@
 """Total-size check that complements Netgen: the sky130 netgen setup merges parallel devices and adds their widths, and in practice a width fault on one of
 several parallel fingers/cells was not flagged.  Devices are grouped by (model, terminal nets) and the summed size must agree between the extracted layout and the
-reference netlist, to 0.5 %:  MOSFET: summed W and the set of L;  MiM capacitor: summed area W*L;  poly resistor: summed length (W is fixed by the model).
+reference netlist, to 0.1 %:  MOSFET: summed W and the set of L;  MiM capacitor: summed area W*L;  poly resistor: summed length (W is fixed by the model).
 Nets that are not ports of the cell are internal and count as '#' (Magic and xschem name them differently).
 usage: python3 wcheck.py <cell>_ext.spice <ref.spice> <cell>   -> exit 0 / 1"""
 import re, sys, collections
@@ -19,23 +19,23 @@ def dev_of(model, ln, nets):
     raise SystemExit('unknown model ' + model)
 def main(ext, ref, cell):
     PORTS.update(re.search(r'^\.subckt \S+ (.*)$', open(ref).read(), re.M).group(1).split())
-    sub = {}; cur = None; top = []
+    sub = {}; cur = None
     for ln in open(ext).read().replace('\n+', ' ').splitlines():
         t = ln.split()
         if not t: continue
         if t[0] == '.subckt': cur = t[1]; sub[cur] = [t[2:], []]; continue
         if t[0] == '.ends': cur = None; continue
-        if cur and cur != cell and t[0].startswith('X'): sub[cur][1].append(ln)
-        if cur == cell and t[0].startswith('X'): top.append(t)
+        if cur and t[0].startswith('X'): sub[cur][1].append(ln)
     E = []
-    for t in top:
-        pins, devs = sub[t[-1]]; net = dict(zip(pins, t[1:-1]))
-        for ln in devs:
-            u = ln.split(); model = [x for x in u if x.startswith('sky130')][0]; mi = u.index(model)
-            nets = [net[x] if x in net else x for x in u[1:mi]]
+    def expand(name, net):                                  # hierarchy of any depth (top -> blocks -> PDK cells -> device): one device list with top-level nets
+        for ln in sub[name][1]:
+            u = ln.split(); model = [x for x in u if x.startswith('sky130') or x in sub][0]; mi = u.index(model)
+            nets = [net.get(x, x) for x in u[1:mi]]
+            if model in sub: expand(model, dict(zip(sub[model][0], nets))); continue
             if 'fet' in model: nets = [nets[2], nets[1], nets[0], nets[3]]       # extraction order is S G D B -> d g s b
             if 'res_' in model: nets = nets[:3]
             E.append(dev_of(model, ln, nets))
+    expand(cell, {})
     R = []
     for ln in open(ref):
         t = ln.split()
@@ -49,7 +49,7 @@ def main(ext, ref, cell):
     GE, GR = groups(E), groups(R); bad = []
     for k in set(GE) | set(GR):
         if k not in GE or k not in GR: bad.append(('missing', k)); continue
-        if abs(GE[k][0] - GR[k][0]) > 0.005 * GR[k][0] or (GE[k][1] != GR[k][1] and 'fet' in k[0]): bad.append(('size', k, GE[k][0], GR[k][0]))
+        if abs(GE[k][0] - GR[k][0]) > 0.001 * GR[k][0] or (GE[k][1] != GR[k][1] and 'fet' in k[0]): bad.append(('size', k, GE[k][0], GR[k][0]))
     print('wcheck:', 'OK' if not bad else 'FAIL', len(GR), 'device groups', *bad[:3])
     return 0 if not bad else 1
 if __name__ == '__main__': sys.exit(main(*sys.argv[1:4]))

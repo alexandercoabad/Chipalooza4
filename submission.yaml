@@ -30,6 +30,9 @@ long-description: |
   Status: schematic and pre-layout simulation. See README.md for the verification table (spec table over 9 PVT corners with the real controls,
   code staircase, mismatch Monte Carlo, capacitive load) and docs/ for the proposal and review summary. Test plan: docs/ (proposal, section on testing).
 
+  Known limitation: supply rejection is weak (PSRR 2.8 to 4.8 dB, 100 Hz to 10 MHz, all codes and corners, simulated with an ideal supply), as usual for a
+  single-stage self-biased inverter. The amplifier needs a clean or regulated VDD_A. It is not one of the verified specification rows; see README.md.
+
 # Deliverables of the layout stage; these files do not exist yet (no layout), each glob must match exactly one file when they do.
 gds-path: final/gds/*.gds
 lef-path: final/lef/*.lef

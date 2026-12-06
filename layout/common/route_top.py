@@ -237,6 +237,38 @@ def route_net(n, grps, net, flat, NX, NY, power):
         tree |= tgt; segs.append(path)
     return True, segs
 
+def write_mag(blocks, sh, out, pins, tops):
+    """layout/top/build/chipalooza_v2_amp.mag: the blocks as instances plus the routing (same shapes as the GDS made here; vias are drawn at the Magic contact sizes)"""
+    L = {'m2': 'metal2', 'm3': 'metal3', 'm4': 'metal4', 'via1': 'via1', 'via2': 'via2', 'via3': 'via3', 'via4': 'via4'}; VS = {'via1': 26, 'via2': 28, 'via3': 32, 'via4': 118}
+    rects = collections.defaultdict(list)
+    for src in (sh, out):
+        for lname, rs in src.r.items():
+            if lname not in L: continue
+            for x1, y1, x2, y2, net in rs:
+                if lname in VS:
+                    cx, cy = (x1 + x2) // 2, (y1 + y2) // 2; assert cx % 5 == 0 and cy % 5 == 0, (lname, cx, cy); cx //= 5; cy //= 5; r = (cx - VS[lname], cy - VS[lname], cx + VS[lname], cy + VS[lname])
+                else:
+                    assert all(v % 5 == 0 for v in (x1, y1, x2, y2)), (lname, x1, y1, x2, y2); r = (x1 // 5, y1 // 5, x2 // 5, y2 // 5)
+                rects[L[lname]].append(r)
+    o = ['magic', 'tech sky130A', 'magscale 1 2', 'timestamp 0']
+    for lay, rs in rects.items(): o.append(f'<< {lay} >>'); o += [f'rect {a} {b} {c} {d}' for a, b, c, d in sorted(set(rs))]
+    for b in blocks:
+        ly = db.Layout(); ly.read(os.path.join(ROOT, b['cell'], b['cell'] + '.gds')); bb = ly.top_cell().bbox(); dx, dy = b['box'][0] - bb.left, b['box'][1] - bb.bottom
+        assert dx % 5 == 0 and dy % 5 == 0
+        o += [f"use {b['cell']}  {b['inst']}", 'timestamp 0', f'transform 1 0 {dx // 5} 0 1 {dy // 5}', f'box {bb.left // 5} {bb.bottom // 5} {bb.right // 5} {bb.top // 5}']
+    o.append('<< labels >>'); prim = ['in', 'cext', 'out', 'tp_bias', 'vdda', 'vddd', 'vss', 'gain[0]', 'gain[1]', 'gain[2]', 'hp[0]', 'hp[1]', 'lp[0]', 'lp[1]', 'en']
+    for k, n in enumerate(prim):
+        p = next(q for q in pins if q['net'] == n); x, y = p['xc'] // 5, p['ye'] // 5
+        o += [f'flabel metal3 {x} {y} {x} {y} 0 FreeSans 120 0 0 0 {n}', f'port {k + 1} nsew']
+    o.append('<< end >>'); os.makedirs(os.path.join(TOP, 'build'), exist_ok=True)
+    byn = collections.defaultdict(list)                          # routing rectangles by layer with their net (magic units), for the layout fault tests (top_fault.py)
+    for src in (sh, out):
+        for lname, rs in src.r.items():
+            if lname in L:
+                for x1, y1, x2, y2, net in rs: byn[lname].append([x1 // 5, y1 // 5, x2 // 5, y2 // 5, net])
+    json.dump(byn, open(os.path.join(TOP, 'build', 'routes.json'), 'w'))
+    open(os.path.join(TOP, 'build', 'chipalooza_v2_amp.mag'), 'w').write('\n'.join(o) + '\n')
+
 def emit(fp, blocks, pins, sh, paths, nid, I0, J0, failed, NX, NY):
     plane = NX * NY
     def dec(v): l, r = divmod(v, plane); i, j = divmod(r, NY); return l, i, j
@@ -268,6 +300,8 @@ def emit(fp, blocks, pins, sh, paths, nid, I0, J0, failed, NX, NY):
             done.add(p['net']); top.shapes(ly.layer(*LAYER['lab3'])).insert(db.Text(p['net'], db.Trans(p['xc'], p['ye'])))
     ys = [b['box'][1] for b in blocks] + [b['box'][3] for b in blocks]; xs = [b['box'][0] for b in blocks] + [b['box'][2] for b in blocks]
     ly.write(os.path.join(TOP, 'v2_top_routed.gds'))
+    write_mag(blocks, sh, out, pins, tops)
+    json.dump([dict(inst=p['inst'], local=p['local'], net=p['net'], xc=p['xc'], y=p['y'], ye=p['ye'], up=bool(p['up'])) for p in pins], open(os.path.join(TOP, 'pins.json'), 'w'))
     tot = sum(length.values()) / 1000
     with open(os.path.join(TOP, 'route_summary.txt'), 'w') as f:
         f.write(f'nets routed {len(paths)}, failed {len(failed)} {failed}\nrouted wire length {tot:.0f} um on the grid (+ escapes), vias2 {stats["via2"]}, vias3 {stats["via3"]}\n')

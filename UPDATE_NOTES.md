@@ -98,3 +98,11 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 - New files: `layout/top/v2_top_routed.gds`, `route_summary.txt`, `nets.json`, `klayout_top.lyrdb`, `render/img/top_routed.png`; `top_floorplan.png` and `top_placed.png` are redrawn.
 - Not verified yet: flat LVS of the top against the amplifier netlist (next step).
 
+
+## Update 10 (7 Dec 2026): top cell checked, cap-array via4 fix
+
+- New `layout/common/top_build.sh`, `top_fault.py`, `gds_conn.py`; `route_top.py` also writes `layout/top/build/chipalooza_v2_amp.mag` and `routes.json`; new reference `layout/chipalooza_v2_amp/chipalooza_v2_amp_sch.spice` (506 devices), `lvs.out`, `chipalooza_v2_amp_ext.spice`.
+- Result for `layout/top/chipalooza_v2_amp.gds`: Magic DRC 0, KLayout DRC 0, Netgen match with `wcheck` OK, 7/7 netlist and 10/10 layout faults detected, 64 caps form 4 top-plate nets in the GDS.
+- **Fix of Update 6/7 (cap arrays):** via4 was drawn 0.8 um and Magic wrote no via4 cut, so the cap-array GDS had floating top plates. `gen_caps.py` now draws 1.18 um; `v2_cc_caps` and `v2_cf_caps` GDS rebuilt. Please replace the old files.
+- `wcheck.py`: any hierarchy depth, 0.1 % tolerance.
+- `render/img/top_final.png`: the finished top layout. PSRR limitation text added to README.md and submission.yaml.

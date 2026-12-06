@@ -27,7 +27,7 @@ cells = A.gen_cells(specs, B, magic, env); info = {k: A.pin_info_cap(B, c) for k
 key = lambda c: ('c', c['w'], c['w'], 0, 'g5v0d10v5')
 GAPX, GAPY = 300, 600       # between cap metal3 outlines (1.5 um); between rows: 3 um (holds the metal4 bus)
 BUS_W = 120                 # metal4 bus / trunk width 0.6 um
-V4 = 80; M5W = 200          # via4 half size 0.4 um (0.8 um square); metal5 bar half width 1.0 um
+V4 = 118; M5W = 200          # via4 contact half size 118 units: Magic draws the contact 1.18 um square (0.8 cut + 2 x 0.19 enclosure; a 0.8 um contact is a width error and writes NO via4 cut to the GDS); metal5 bar half width 1.0 um
 R = []; LAB = []; uses = ''
 def rect(l, x1, y1, x2, y2): R.append((l, int(x1), int(y1), int(x2), int(y2)))
 rows = []                     # (group net, [caps])

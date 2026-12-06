@@ -17,6 +17,9 @@ def subckts():
         body = m.group(2).split('\n'); first = body[0].split()
         # first line of the body = rest of the .subckt line (ports); the xschem netlist puts all ports on that line
         out[m.group(1)] = (first, [l for l in body[1:] if l.strip() and not l.startswith(('*', '.'))])
+    # the amplifier itself is the top level of the file (instances, no .subckt line): make it a pseudo subckt so that it can be flattened like the others
+    head = txt.split('\n.subckt', 1)[0]; hd = re.search(r'\*\*\.subckt chipalooza_v2_amp (.*?)\n\*\.', head + '\n*.', re.S).group(1).replace('\n*+', ' ').split()
+    out['chipalooza_v2_amp'] = (hd, [l for l in head.split('\n') if l.startswith('x')])
     return out
 def flat(S, cell, nets=None, prefix=''):
     ports, lines = S[cell]; mp = dict(zip(ports, nets)) if nets else {p: p for p in ports}
@@ -45,7 +48,7 @@ def fmt(kind, name, nets, model, ln, drop=()):
     w, l = float(g("w").group(1)), float(g("l").group(1)); k = max(1, math.ceil(w * l / MAXCAP - 1e-9)); ws = math.floor(math.sqrt(w * l / k) * 100) / 100   # the Sky130 MiM pcell is limited to 30 um: a bigger capacitor is k equal parallel unit capacitors of the same total area
     return [f'X{nm}{"_%d" % i if k > 1 else ""} {nets[0]} {nets[1]} {model} w={ws if k > 1 else w} l={ws if k > 1 else l}' for i in range(k)]
 def write(cell, S):
-    src = {'v2_core_fets': 'v2_core', 'v2_rf': 'v2_core', 'v2_rin_sw': 'v2_rin_bank', 'v2_rin_res': 'v2_rin_bank', 'v2_lvlsh': 'v2_ctl', 'v2_cc_sw': 'v2_cc_bank', 'v2_cc_caps': 'v2_cc_bank', 'v2_cf_sw': 'v2_cf_bank', 'v2_cf_caps': 'v2_cf_bank'}.get(cell, cell)
+    src = {'v2_core_fets': 'v2_core', 'v2_rf': 'v2_core', 'v2_rin_sw': 'v2_rin_bank', 'v2_rin_res': 'v2_rin_bank', 'v2_lvlsh': 'v2_ctl', 'v2_cc_sw': 'v2_cc_bank', 'v2_cc_caps': 'v2_cc_bank', 'v2_cf_sw': 'v2_cf_bank', 'v2_cf_caps': 'v2_cf_bank', 'chipalooza_v2_amp': 'chipalooza_v2_amp'}.get(cell, cell)
     ports = S[src][0]; devs = flat(S, src)
     if cell == 'v2_core_fets': devs = [d for d in devs if d[0] != 'res']
     if cell == 'v2_rf': devs = [d for d in devs if d[0] == 'res']; ports = ['out', 'g', 'vss']
