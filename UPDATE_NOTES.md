@@ -106,3 +106,11 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 - **Fix of Update 6/7 (cap arrays):** via4 was drawn 0.8 um and Magic wrote no via4 cut, so the cap-array GDS had floating top plates. `gen_caps.py` now draws 1.18 um; `v2_cc_caps` and `v2_cf_caps` GDS rebuilt. Please replace the old files.
 - `wcheck.py`: any hierarchy depth, 0.1 % tolerance.
 - `render/img/top_final.png`: the finished top layout. PSRR limitation text added to README.md and submission.yaml.
+
+## Update 11 (7 Dec 2026): compacted top
+
+- `floorplan.py`: channels 30 -> 8 um, escape margins x 0.85 (settings `CH`, `ESCF`). Die 558 x 562 -> 549 x 452 um (0.314 -> 0.248 mm2, -21 %); all 64 nets still route; Magic DRC 0, KLayout DRC 0, LVS match, 17/17 negative tests detected, 4 top-plate nets in the GDS. Pictures redrawn.
+
+## Update 12 (7 Dec 2026): feedback resistor moved left
+
+- `floorplan.py`: the tall Rf column now sits 5 um (`RF_X`) from the nearest block instead of 25 um right of the widest row. Die 549 -> 529 um wide (0.248 -> 0.239 mm2; GDS 518 x 454 um = 0.235 mm2). Same checks as Update 11: DRC 0 / 0, LVS match, 17/17 negative tests, 4 top-plate nets.

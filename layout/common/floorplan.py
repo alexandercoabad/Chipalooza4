@@ -6,8 +6,9 @@ import os, sys, json
 import klayout.db as db
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(ROOT, 'top')
 ESC = {'v2_decoder': 40.0, 'v2_lvlup': 14.0, 'v2_lvlup_en': 14.0}     # escape margin left of a block (um): vertical wires leave the block pins here (default 30)
-CH = 30.0       # routing channel between rows (um)
-RF_X = 25.0     # the tall feedback resistor stands in its own column right of the rows
+CH = float(os.environ.get("CH", 8.0))       # routing channel between rows (um)
+ESCF = float(os.environ.get("ESCF", 0.85))   # scale of the escape margins
+RF_X = float(os.environ.get("RF_X", 5.0))     # gap left of the tall feedback resistor to the nearest block
 def bbox(cell):
     ly = db.Layout(); ly.read(os.path.join(ROOT, cell, cell + '.gds')); b = ly.top_cell().dbbox(); return b.width(), b.height()
 SIZE = {c: bbox(c) for c in ['v2_decoder', 'v2_lvlup', 'v2_lvlup_en', 'v2_core_fets', 'v2_rf', 'v2_rin_sw', 'v2_rin_res', 'v2_cf_sw', 'v2_cf_caps', 'v2_cc_sw', 'v2_cc_caps']}
@@ -30,14 +31,17 @@ def place():
             inst, cell, rot = it[:3]; yo = it[3] if len(it) > 3 else 0; w, h = dims(cell, rot)
             if yo:                                   # second line of a stack: same x as the first-line item above it
                 x0 = col[len(col) - 3 + [i[0] for i in items if len(i) > 3 and i[3] == yo].index(inst)]; pl.append(dict(inst=inst, cell=cell, rot=rot, x=x0, y=y + yo, w=w, h=h, row=rname)); continue
-            x += ESC.get(cell, 30.0); col[len(col)] = x; pl.append(dict(inst=inst, cell=cell, rot=rot, x=x, y=y, w=w, h=h, row=rname)); x += w
+            x += ESC.get(cell, 30.0) * ESCF; col[len(col)] = x; pl.append(dict(inst=inst, cell=cell, rot=rot, x=x, y=y, w=w, h=h, row=rname)); x += w
         die_w = max(die_w, x); y += hrow + CH
         if rname == 'core': ycore = pl[-1]['y']
-    w, h = dims('v2_rf', 'R0'); pl.append(dict(inst='xcore_rf', cell='v2_rf', rot='R0', x=die_w + RF_X, y=ycore, w=w, h=h, row='feedback resistor'))
+    w, h = dims('v2_rf', 'R0')                      # the tall resistor stands right of the rows, below the capacitor row, as far left as the rows it passes allow
+    ycap = next(b['y'] for b in pl if b['row'] == 'capacitors'); yrf = max(0.0, ycap - CH - h)
+    xrf = max(b['x'] + b['w'] for b in pl if b['y'] < yrf + h and b['y'] + b['h'] > yrf) + RF_X
+    pl.append(dict(inst='xcore_rf', cell='v2_rf', rot='R0', x=xrf, y=yrf, w=w, h=h, row='feedback resistor')); die_w = max(die_w, xrf - RF_X)
     for i, a in enumerate(pl):                      # no two blocks may overlap
         for b in pl[i + 1:]:
             assert a['x'] + a['w'] <= b['x'] or b['x'] + b['w'] <= a['x'] or a['y'] + a['h'] <= b['y'] or b['y'] + b['h'] <= a['y'], (a['inst'], b['inst'])
-    return pl, die_w + RF_X + w + 15, max(y - CH, ycore + h)
+    return pl, max(die_w, xrf + w) + 15, max(y - CH, yrf + h)
 if __name__ == '__main__':
     pl, W, H = place(); os.makedirs(OUT, exist_ok=True)
     json.dump(dict(die=[W, H], blocks=pl), open(os.path.join(OUT, 'floorplan.json'), 'w'), indent=1)

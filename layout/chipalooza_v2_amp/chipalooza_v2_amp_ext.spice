@@ -424,7 +424,7 @@ X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=13.47
 X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=9.57
 .ends
 
-.subckt v2_rin_res a b0 b1 b2 b4 b5 b6 b7 b3 vss
+.subckt v2_rin_res a b0 b1 b3 b4 b5 b6 b7 b2 vss
 Xr_rin0 vss a b0 sky130_fd_pr__res_xhigh_po_5p73_CQ6MXM
 Xr_rin1 vss a b1 sky130_fd_pr__res_xhigh_po_5p73_842SZH
 Xr_rin2 vss a b2 sky130_fd_pr__res_xhigh_po_5p73_5PMS4C
@@ -567,8 +567,8 @@ Xxsh_l1 xdec/d_l1 xcf_sw/l1 xcf_sw/lb1 vdda vddd vss v2_lvlup
 Xxsh_l2 xdec/d_l2 xcf_sw/l2 xcf_sw/lb2 vdda vddd vss v2_lvlup
 Xxsh_l3 xdec/d_l3 xcf_sw/l3 xcf_sw/lb3 vdda vddd vss v2_lvlup
 Xxsh_h1 xdec/d_h1 xcc_sw/h1 xcc_sw/hb1 vdda vddd vss v2_lvlup
-Xxrin_res cext xrin_sw/b0 xrin_sw/b1 xrin_sw/b2 xrin_sw/b4 xrin_sw/b5 xrin_sw/b6 xrin_sw/b7
-+ xrin_sw/b3 vss v2_rin_res
+Xxrin_res cext xrin_sw/b0 xrin_sw/b1 xrin_sw/b3 xrin_sw/b4 xrin_sw/b5 xrin_sw/b6 xrin_sw/b7
++ xrin_sw/b2 vss v2_rin_res
 Xxsh_h2 xdec/d_h2 xcc_sw/h2 xcc_sw/hb2 vdda vddd vss v2_lvlup
 Xxsh_h3 xdec/d_h3 xcc_sw/h3 xcc_sw/hb3 vdda vddd vss v2_lvlup
 Xxcore_fets xsh_en/out out tp_bias xsh_en/outb vdda vss v2_core_fets
