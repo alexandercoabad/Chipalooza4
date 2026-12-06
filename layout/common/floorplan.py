@@ -14,10 +14,10 @@ SIZE = {c: bbox(c) for c in ['v2_decoder', 'v2_lvlup', 'v2_lvlup_en', 'v2_core_f
 # rows from the bottom: (row name, [(instance, cell, rotation)]) ; rotation 'R90' turns the tall resistor cell on its side (pins then sit on the bottom edge)
 ROWS = [      # items: (instance, cell, rotation[, y offset inside the row (um)]); a row is as tall as its tallest item
     ('control decoder',  [('xdec', 'v2_decoder', 'R0')]),
-    ('level shifters',   [(f'xsh_s{k}', 'v2_lvlup', 'R0') for k in range(8)]),
+    ('level shifters',   [(f'xsh_s{k}', 'v2_lvlup', 'R0') for k in range(8)] + [('xsh_h1', 'v2_lvlup', 'R0'), ('xsh_h2', 'v2_lvlup', 'R0')]),
     ('core',             [('xcore_fets', 'v2_core_fets', 'R0')]),
     ('rin and cf switches', [('xrin_sw', 'v2_rin_sw', 'R0'), ('xrin_res', 'v2_rin_res', 'R0'), ('xcf_sw', 'v2_cf_sw', 'R0'), ('xsh_en', 'v2_lvlup_en', 'R0')]),
-    ('cc switches',      [('xcc_sw', 'v2_cc_sw', 'R0')] + [(n, 'v2_lvlup', 'R0', yo) for n, yo in (('xsh_h1', 0), ('xsh_h2', 0), ('xsh_h3', 0), ('xsh_l1', 26), ('xsh_l2', 26), ('xsh_l3', 26))]),
+    ('cc switches',      [('xcc_sw', 'v2_cc_sw', 'R0')] + [(n, 'v2_lvlup', 'R0') for n in ('xsh_h3', 'xsh_l1', 'xsh_l2', 'xsh_l3')]),
     ('capacitors',       [('xcc_caps', 'v2_cc_caps', 'R0'), ('xcf_caps', 'v2_cf_caps', 'R0')]),
 ]
 def dims(cell, rot):

@@ -52,8 +52,8 @@ xschem-sim: pdk xsky                    ## netlist the testbench with xschem (ne
 # where tools/setup_open_pdks.sh installed Magic and the Sky130A PDK (about 6 minutes; also needs apt: klayout netgen-lvs)
 OPENEDA ?= $(HOME)/openeda
 
-layout-floorplan:                        ## placed top cell (instances only) and floorplan pictures; run after layout-cells
-	cd layout/common && python3 floorplan.py && python3 plot_floorplan.py ../../render/img/top_floorplan.png
+layout-floorplan:                        ## placed and routed top cell (layout/top/v2_top_routed.gds); run after layout-cells
+	cd layout/common && python3 floorplan.py && python3 plot_floorplan.py ../../render/img/top_floorplan.png && python3 route_top.py
 
 layout-cells:                           ## all sub-block layouts: generate, Magic DRC, KLayout DRC, Netgen LVS + fault tests (about 30 min on 2 cores); needs tools/setup_open_pdks.sh
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/run_all.sh

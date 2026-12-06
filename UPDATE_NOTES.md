@@ -90,3 +90,11 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 - New `layout/common/floorplan.py`, `plot_floorplan.py`, `layout/top/` (placed GDS and `floorplan.json`), `render/img/top_floorplan.png`, `top_placed.png`: the blocks placed in rows, die 558 x 578 um. Placement only: no wiring yet.
 - `layout/README.md` has the new cells and a "Top cell, work in progress" section. The old `v2_cc_bank` and `v2_cf_bank` are unchanged.
 - Files to copy: everything in `upload_steps_1_2.zip` over the repository (same paths).
+
+## Update 9 (6 Dec 2026): routing of the top cell
+
+- New `layout/common/route_top.py`: pins of all blocks are mapped to the nets of the amplifier netlist and routed (metal3 escape columns plus a maze router on metal2/metal3/metal4). 64 multi-pin nets routed, 0 failed; KLayout DRC (sky130A_mr.drc) of the whole top: 0 violations.
+- `floorplan.py` changed: the six h/l level shifters now stand in single rows (no stacked pair), die 558 x 562 um.
+- New files: `layout/top/v2_top_routed.gds`, `route_summary.txt`, `nets.json`, `klayout_top.lyrdb`, `render/img/top_routed.png`; `top_floorplan.png` and `top_placed.png` are redrawn.
+- Not verified yet: flat LVS of the top against the amplifier netlist (next step).
+

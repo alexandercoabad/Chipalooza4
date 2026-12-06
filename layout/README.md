@@ -43,21 +43,21 @@ Click a cell name to see its picture (`render/img/`, made by `common/render.py` 
 
 - **The control block `v2_ctl`** (decoder plus 15 level shifters, 266 devices, flat): the router did not converge (1 unresolved conflict after 60 000 iterations, about 45 minutes, 977 um wide, no usable layout). Its parts
   (`v2_decoder`, `v2_lvlup`, `v2_lvlup_en`) are laid out individually; a version without the decoder (the 152 level-shifter devices) was started but not finished.
-- **Top cell, routing and flat LVS**: the blocks are placed (see "Top cell, work in progress" below) but not yet wired. Needed for `final/gds`, the slot size, flat LVS and parasitic extraction.
+- **Top cell, flat LVS**: the blocks are placed and wired (see "Top cell, work in progress" below), but there is no flat LVS yet. Needed for `final/gds`, the slot size, flat LVS and parasitic extraction.
 - **No parasitic extraction or post-layout simulation.**
 - **Cell shapes**: the row generator makes long strips (`v2_core_fets` 427 um, `v2_decoder` 424 um). The capacitor banks are split into a switch cell and a 2-D capacitor array (`v2_cc_sw` + `v2_cc_caps`, `v2_cf_sw` + `v2_cf_caps`, made by `common/gen_caps.py`); the old one-piece `v2_cc_bank` (1137 um strip) and `v2_cf_bank` stay as they were.
   The capacitors are not arranged for matching (no common centroid).
 - **The `v2_core` resistor Rf and the Rin resistors are separate cells** (`v2_rf`, `v2_rin_res`), and the Rin switches are `v2_rin_sw`; the core transistors are `v2_core_fets`. Reassembling them is part of the missing top cell.
 
-## Top cell, work in progress (step 2 of 5: floorplan)
+## Top cell, work in progress (step 3 of 5: routing)
 
-`common/floorplan.py` places the 24 instances of 16 distinct cells of the amplifier (decoder, 14 + 1 level shifters, core transistors, Rf, Rin switches and resistors, cc and cf switches and capacitor arrays) in rows and writes `top/v2_top_placed.gds` (instances only, no wiring) and `top/floorplan.json`;
-`common/plot_floorplan.py` draws [`render/img/top_floorplan.png`](../render/img/top_floorplan.png); the placed layout is [`render/img/top_placed.png`](../render/img/top_placed.png).
-Every block has its pins on the left edge, so each block has an escape margin on its left (14 to 40 um) and the rows have 30 um routing channels.
-
-- Die so far: **558 x 578 um = 0.323 mm2**, blocks cover 49 % of it. The capacitors alone are about 0.055 mm2 of capacitor area (111 pF); the rest is long single-row strips and routing room.
-- The size is **not** fitted to a slot: the Sky130 slot sizes are not published. The IHP template sizes (large 500 x 415 um = 0.21 mm2) are smaller than this floorplan.
-- Not done yet: block-to-block routing, power rails, I/O pins, flat LVS of the whole amplifier, DRC of the top cell.
+- `common/floorplan.py` places the 24 instances of 16 distinct cells (decoder, 14 + 1 level shifters, core transistors, Rf, Rin switches and resistors, cc and cf switches and capacitor arrays) in rows: [`render/img/top_floorplan.png`](../render/img/top_floorplan.png) (diagram), [`render/img/top_placed.png`](../render/img/top_placed.png) (placed layout, no wiring), `top/v2_top_placed.gds`.
+- `common/route_top.py` maps every pin label of every block to its net of `netlist/schematic/chipalooza_v2_amp.spice` and routes the nets between the blocks: [`render/img/top_routed.png`](../render/img/top_routed.png), `top/v2_top_routed.gds`, `top/route_summary.txt`, `top/nets.json`.
+  - Every pin leaves its block on its own metal3 column (the metal2 stub is extended; cap-array pins on metal4/metal5 and resistor pins on metal1 get the matching via stacks), then a maze router connects the terminals on a 0.9 um grid with metal2 (horizontal), metal3 (vertical) and metal4 (horizontal). Block outlines are obstacles. Signal wires are 0.3 um wide, vdda / vddd / vss 0.6 um.
+  - Result: **64 multi-pin nets routed, 0 failed** (198 pins, 73 nets; the 9 single-pin nets are the amplifier's own inputs and outputs), 21.9 mm of wire on the grid, 144 via2 and 136 via3.
+  - **KLayout DRC of the whole top (sky130A_mr.drc): 0 violations.** Magic DRC of the top was not run.
+- Size: the routed metal covers 542 x 562 um = 0.305 mm2 (blocks 49 %). The Sky130 slot sizes are not published; the IHP template sizes (large 500 x 415 um = 0.21 mm2) are smaller than this floorplan.
+- Not done yet: **flat LVS of the whole amplifier** (so the connectivity is checked only by the router's own bookkeeping so far), top-level pins at the die edge, supply rails sized for current (the supplies are 0.6 um wires, no rail or IR check), extraction and post-layout simulation.
 
 ## How the checks work, and their limits
 

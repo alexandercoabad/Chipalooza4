@@ -1,0 +1,14 @@
+nets routed 64, failed 0 []
+routed wire length 21904 um on the grid (+ escapes), vias2 144, vias3 136
+  vss                1308 um
+  vdda               1075 um
+  vddd                896 um
+  tp_bias             796 um
+  xctl_d_l3           718 um
+  xctl_d_l2           668 um
+  h2                  639 um
+  hb2                 635 um
+  out                 633 um
+  xctl_d_l1           619 um
+  h1                  597 um
+  xctl_d_h3           594 um
