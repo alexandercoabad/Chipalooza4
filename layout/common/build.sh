@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Build one leaf cell (Magic DRC runs on a flattened copy, so PDK-cell internals are judged in context, not as standalone pcells): generate (.mag) -> Magic DRC -> extraction (LVS netlist) -> GDS.  usage: layout/common/build.sh <cell>
-set -e; HERE="$(cd "$(dirname "$0")" && pwd)"; C=$1; cd "$HERE/../$C"
+set -e; HERE="$(cd "$(dirname "$0")" && pwd)"; C=$1; mkdir -p "$HERE/../$C"; cd "$HERE/../$C"
 export PDK=sky130A; : ${PDK_ROOT:=$HOME/openeda/pdk/share/pdk}; export PDK_ROOT
 MAGIC="magic -dnull -noconsole -rcfile $PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc"
 python3 -I "$HERE/gen_refs.py" $C > /dev/null
 rm -rf build; mkdir build
-case $C in *_res|v2_rf) python3 "$HERE/gen_res.py" $C | tail -3;; *) python3 "$HERE/gen_block.py" $C | tail -3;; esac
+case $C in *_res|v2_rf) python3 "$HERE/gen_res.py" $C | tail -3;; *_caps) python3 "$HERE/gen_caps.py" $C | tail -3;; *) python3 "$HERE/gen_block.py" $C | tail -3;; esac
 cat > build/drc.tcl <<T
 load $C
 select top cell

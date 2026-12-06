@@ -1,0 +1,12 @@
+Magic (flattened) DRC_COUNT: 0
+v2_cc_caps caps 51 rows 6 cols 10 size um 342.8 x 197.0
+v2_cc_caps KLayout items: 0
+v2_cc_caps negative netlists: 5
+v2_cc_caps lvs.out: MATCH
+negative test bulk detected
+negative test drop_dev detected
+negative test net_rename detected
+negative test passive_size detected
+negative test short detected
+lvs rc=0
+wcheck: OK 3 device groups

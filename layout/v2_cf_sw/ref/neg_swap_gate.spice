@@ -1,0 +1,9 @@
+* v2_cf_sw: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um
+.subckt v2_cf_sw out l1 l2 l3 lb1 lb2 lb3 vdda vss fm1 fm2 fm3
+Xxfb1_Xxn_0 fm1 out l1 vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxfb1_Xxp_0 fm1 lb1 out vdda sky130_fd_pr__pfet_g5v0d10v5 w=6.0 l=0.5 nf=1
+Xxfb2_Xxn_0 fm2 l2 out vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxfb2_Xxp_0 fm2 lb2 out vdda sky130_fd_pr__pfet_g5v0d10v5 w=6.0 l=0.5 nf=1
+Xxfb3_Xxn_0 fm3 l3 out vss sky130_fd_pr__nfet_g5v0d10v5 w=2.0 l=0.5 nf=1
+Xxfb3_Xxp_0 fm3 lb3 out vdda sky130_fd_pr__pfet_g5v0d10v5 w=6.0 l=0.5 nf=1
+.ends

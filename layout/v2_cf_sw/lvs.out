@@ -1,0 +1,33 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_99RJQ2 in circuit v2_cf_sw (0)(3 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 in circuit v2_cf_sw (0)(3 instances)
+
+Subcircuit summary:
+Circuit 1: v2_cf_sw                        |Circuit 2: v2_cf_sw                        
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (3)           |sky130_fd_pr__pfet_g5v0d10v5 (3)           
+sky130_fd_pr__nfet_g5v0d10v5 (3)           |sky130_fd_pr__nfet_g5v0d10v5 (3)           
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_cf_sw                        |Circuit 2: v2_cf_sw                        
+-------------------------------------------|-------------------------------------------
+l1                                         |l1                                         
+l2                                         |l2                                         
+l3                                         |l3                                         
+lb1                                        |lb1                                        
+lb2                                        |lb2                                        
+lb3                                        |lb3                                        
+out                                        |out                                        
+fm1                                        |fm1                                        
+fm2                                        |fm2                                        
+fm3                                        |fm3                                        
+vss                                        |vss                                        
+vdda                                       |vdda                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_cf_sw and v2_cf_sw are equivalent.
+Circuits match uniquely.

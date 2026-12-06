@@ -1,0 +1,30 @@
+* NGSPICE file created from v2_cf_caps.ext - technology: sky130A
+
+.subckt sky130_fd_pr__cap_mim_m3_1_9C79Z4 C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=25.81 w=25.81
+.ends
+
+.subckt sky130_fd_pr__cap_mim_m3_1_9NWF29 C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=22.36 w=22.36
+.ends
+
+.subckt sky130_fd_pr__cap_mim_m3_1_CUKE7C C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=29.81 w=29.81
+.ends
+
+.subckt v2_cf_caps fm1 fm2 fm3 g
+Xc_Cfb2_0 fm2 g sky130_fd_pr__cap_mim_m3_1_9C79Z4
+Xc_Cfb2_1 fm2 g sky130_fd_pr__cap_mim_m3_1_9C79Z4
+Xc_Cfb2_2 fm2 g sky130_fd_pr__cap_mim_m3_1_9C79Z4
+Xc_Cfb1 fm1 g sky130_fd_pr__cap_mim_m3_1_9NWF29
+Xc_Cfb3_0 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_1 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_2 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_3 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_4 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_5 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_6 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_7 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+Xc_Cfb3_8 fm3 g sky130_fd_pr__cap_mim_m3_1_CUKE7C
+.ends
+

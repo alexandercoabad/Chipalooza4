@@ -45,13 +45,18 @@ def fmt(kind, name, nets, model, ln, drop=()):
     w, l = float(g("w").group(1)), float(g("l").group(1)); k = max(1, math.ceil(w * l / MAXCAP - 1e-9)); ws = math.floor(math.sqrt(w * l / k) * 100) / 100   # the Sky130 MiM pcell is limited to 30 um: a bigger capacitor is k equal parallel unit capacitors of the same total area
     return [f'X{nm}{"_%d" % i if k > 1 else ""} {nets[0]} {nets[1]} {model} w={ws if k > 1 else w} l={ws if k > 1 else l}' for i in range(k)]
 def write(cell, S):
-    src = {'v2_core_fets': 'v2_core', 'v2_rf': 'v2_core', 'v2_rin_sw': 'v2_rin_bank', 'v2_rin_res': 'v2_rin_bank', 'v2_lvlsh': 'v2_ctl'}.get(cell, cell)
+    src = {'v2_core_fets': 'v2_core', 'v2_rf': 'v2_core', 'v2_rin_sw': 'v2_rin_bank', 'v2_rin_res': 'v2_rin_bank', 'v2_lvlsh': 'v2_ctl', 'v2_cc_sw': 'v2_cc_bank', 'v2_cc_caps': 'v2_cc_bank', 'v2_cf_sw': 'v2_cf_bank', 'v2_cf_caps': 'v2_cf_bank'}.get(cell, cell)
     ports = S[src][0]; devs = flat(S, src)
     if cell == 'v2_core_fets': devs = [d for d in devs if d[0] != 'res']
     if cell == 'v2_rf': devs = [d for d in devs if d[0] == 'res']; ports = ['out', 'g', 'vss']
     if cell == 'v2_lvlsh':          # the control block without its decoder: the decoder outputs d_* become inputs
         devs = [d for d in devs if not d[1].startswith('xdec_')]
         used = {n for d in devs for n in d[2]}; ports = [p for p in ports if p in used] + sorted(n for n in used if n.startswith('d_'))
+    if cell in ('v2_cc_sw', 'v2_cf_sw'):          # the bank without its capacitors: the nets that join switches and capacitors become ports
+        caps = [d for d in devs if d[0] == 'cap']; devs = [d for d in devs if d[0] != 'cap']; used = {n for d in devs for n in d[2]}
+        ports = [p for p in ports if p in used] + sorted(n for d in caps for n in d[2] if n in used and n not in ports)
+    if cell in ('v2_cc_caps', 'v2_cf_caps'):      # the capacitors alone: top-plate nets and the common bottom plate are ports
+        devs = [d for d in devs if d[0] == 'cap']; ports = sorted({d[2][0] for d in devs}) + sorted({d[2][1] for d in devs})
     if cell == 'v2_rin_sw': devs = [d for d in devs if d[0] != 'res']; ports = [p for p in ports if p != 'a'] + [f'b{i}' for i in range(8)]       # the resistors' switch-side ends become ports
     if cell == 'v2_rin_res': devs = [d for d in devs if d[0] == 'res']; ports = ['a'] + [f'b{i}' for i in range(8)] + ['vss']
     res = [f'* {cell}: flat reference netlist for LVS, generated from netlist/schematic/chipalooza_v2_amp.spice by layout/common/gen_refs.py (do not edit); wide MOSFETs are split into equal parallel instances of w <= 8 um',

@@ -1,0 +1,13 @@
+Magic (flattened) DRC_COUNT: 0
+conflicts 0 tracks 12 width um 279.8
+v2_cc_sw KLayout items: 0
+v2_cc_sw negative netlists: 6
+v2_cc_sw lvs.out: MATCH
+negative test bulk detected
+negative test drop_dev detected
+negative test net_rename detected
+negative test short detected
+negative test swap_gate detected
+negative test width detected
+lvs rc=0
+wcheck: OK 6 device groups

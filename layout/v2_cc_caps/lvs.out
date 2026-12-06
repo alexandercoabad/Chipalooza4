@@ -1,0 +1,28 @@
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_P8R4E7 in circuit v2_cc_caps (0)(17 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_UK44KD in circuit v2_cc_caps (0)(28 instances)
+Flattening unmatched subcell sky130_fd_pr__cap_mim_m3_1_VZDW3V in circuit v2_cc_caps (0)(6 instances)
+Class v2_cc_caps:  Merged 48 devices.
+Class v2_cc_caps:  Merged 48 devices.
+
+Subcircuit summary:
+Circuit 1: v2_cc_caps                      |Circuit 2: v2_cc_caps                      
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__cap_mim_m3_1 (3)             |sky130_fd_pr__cap_mim_m3_1 (3)             
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: v2_cc_caps                      |Circuit 2: v2_cc_caps                      
+-------------------------------------------|-------------------------------------------
+cm1                                        |cm1                                        
+cm3                                        |cm3                                        
+cm2                                        |cm2                                        
+a                                          |a                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes v2_cc_caps and v2_cc_caps are equivalent.
+Circuits match uniquely.
