@@ -83,3 +83,10 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 - Found: the Sky130 MiM pcell is limited to 30 um, so the 10/30/50 pF and 1/4/16 pF capacitors are arrays of unit capacitors (same total area within 0.1 %).
 - Not done (see `layout/README.md`): the control block `v2_ctl` as one cell (router did not converge), the top cell and all block-to-block routing, extraction and post-layout simulation, a compact floorplan (`v2_cc_bank` is 1137 um wide).
 - New `make layout-cells` and `tools/setup_open_pdks.sh` (from the dsm_adc entry). Not in CI (the PDK build takes about 6 minutes).
+
+## Update 8 (6 Dec 2026): 2-D capacitor arrays and a floorplan of the top cell
+
+- New `layout/common/gen_caps.py`: MiM capacitor arrays (rows of unit capacitors, via4 + metal5 for the top plates, metal4 bus and trunk for the bottom plates). New cells `v2_cc_caps` (51 caps, 343 x 197 um), `v2_cf_caps` (13 caps, 108 x 153 um) and the switch halves `v2_cc_sw`, `v2_cf_sw`; `gen_refs.py`, `build.sh`, `run_all.sh` know them. All four: Magic 0, KLayout 0, LVS match, every injected fault detected (5 of 5 and 6 of 6).
+- New `layout/common/floorplan.py`, `plot_floorplan.py`, `layout/top/` (placed GDS and `floorplan.json`), `render/img/top_floorplan.png`, `top_placed.png`: the blocks placed in rows, die 558 x 578 um. Placement only: no wiring yet.
+- `layout/README.md` has the new cells and a "Top cell, work in progress" section. The old `v2_cc_bank` and `v2_cf_bank` are unchanged.
+- Files to copy: everything in `upload_steps_1_2.zip` over the repository (same paths).

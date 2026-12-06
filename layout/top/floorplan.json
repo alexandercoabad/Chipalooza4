@@ -1,0 +1,248 @@
+{
+ "die": [
+  557.99,
+  578.1400000000001
+ ],
+ "blocks": [
+  {
+   "inst": "xdec",
+   "cell": "v2_decoder",
+   "rot": "R0",
+   "x": 40.0,
+   "y": 0.0,
+   "w": 424.02500000000003,
+   "h": 57.82,
+   "row": "control decoder"
+  },
+  {
+   "inst": "xsh_s0",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 14.0,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xsh_s1",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 60.94,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xsh_s2",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 107.88,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xsh_s3",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 154.82,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xsh_s4",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 201.76,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xsh_s5",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 248.7,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xsh_s6",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 295.64,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xsh_s7",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 342.58,
+   "y": 87.82,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "level shifters"
+  },
+  {
+   "inst": "xcore_fets",
+   "cell": "v2_core_fets",
+   "rot": "R0",
+   "x": 30.0,
+   "y": 139.55,
+   "w": 426.79,
+   "h": 29.03,
+   "row": "core"
+  },
+  {
+   "inst": "xrin_sw",
+   "cell": "v2_rin_sw",
+   "rot": "R0",
+   "x": 30.0,
+   "y": 198.58,
+   "w": 237.64000000000001,
+   "h": 42.33,
+   "row": "rin and cf switches"
+  },
+  {
+   "inst": "xrin_res",
+   "cell": "v2_rin_res",
+   "rot": "R0",
+   "x": 297.64,
+   "y": 198.58,
+   "w": 73.00999999999999,
+   "h": 74.75999999999999,
+   "row": "rin and cf switches"
+  },
+  {
+   "inst": "xcf_sw",
+   "cell": "v2_cf_sw",
+   "rot": "R0",
+   "x": 400.65,
+   "y": 198.58,
+   "w": 18.39,
+   "h": 23.830000000000002,
+   "row": "rin and cf switches"
+  },
+  {
+   "inst": "xsh_en",
+   "cell": "v2_lvlup_en",
+   "rot": "R0",
+   "x": 433.03999999999996,
+   "y": 198.58,
+   "w": 52.44,
+   "h": 29.73,
+   "row": "rin and cf switches"
+  },
+  {
+   "inst": "xcc_sw",
+   "cell": "v2_cc_sw",
+   "rot": "R0",
+   "x": 30.0,
+   "y": 303.34000000000003,
+   "w": 276.39,
+   "h": 31.830000000000002,
+   "row": "cc switches"
+  },
+  {
+   "inst": "xsh_h1",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 320.39,
+   "y": 303.34000000000003,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "cc switches"
+  },
+  {
+   "inst": "xsh_h2",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 367.33,
+   "y": 303.34000000000003,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "cc switches"
+  },
+  {
+   "inst": "xsh_h3",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 414.27,
+   "y": 303.34000000000003,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "cc switches"
+  },
+  {
+   "inst": "xsh_l1",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 320.39,
+   "y": 329.34000000000003,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "cc switches"
+  },
+  {
+   "inst": "xsh_l2",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 367.33,
+   "y": 329.34000000000003,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "cc switches"
+  },
+  {
+   "inst": "xsh_l3",
+   "cell": "v2_lvlup",
+   "rot": "R0",
+   "x": 414.27,
+   "y": 329.34000000000003,
+   "w": 32.94,
+   "h": 21.73,
+   "row": "cc switches"
+  },
+  {
+   "inst": "xcc_caps",
+   "cell": "v2_cc_caps",
+   "rot": "R0",
+   "x": 30.0,
+   "y": 381.07000000000005,
+   "w": 342.8,
+   "h": 197.07000000000002,
+   "row": "capacitors"
+  },
+  {
+   "inst": "xcf_caps",
+   "cell": "v2_cf_caps",
+   "rot": "R0",
+   "x": 402.8,
+   "y": 381.07000000000005,
+   "w": 107.91,
+   "h": 153.4,
+   "row": "capacitors"
+  },
+  {
+   "inst": "xcore_rf",
+   "cell": "v2_rf",
+   "rot": "R0",
+   "x": 535.71,
+   "y": 139.55,
+   "w": 7.28,
+   "h": 292.21,
+   "row": "feedback resistor"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Same method as `layout/` in the dsm_adc SMACD entry: the row/channel generator (
 (Magic `gencell`); one flat reference netlist per cell is the single source of truth (`common/gen_refs.py`, from `netlist/schematic/chipalooza_v2_amp.spice`); each cell is checked with Magic DRC,
 the official KLayout `sky130A_mr.drc` deck, Netgen LVS and fault-injected netlists that must fail LVS.
 
-## Status: 16 cells, all clean
+## Status: 20 cells, all clean
 
 Pictures of every cell are in [`../render/img/`](../render/img/); the cell names in the first column link to them.
 
@@ -25,6 +25,10 @@ and how many of the fault-injected netlists fail LVS.
 | [`v2_decoder`](../render/img/v2_decoder.png) | gain / HP / LP decoder (114 devices) | 427.4 | 0 | 0 | match | 6 of 6 |
 | [`v2_cf_bank`](../render/img/v2_cf_bank.png) | feedback-cap bank: 3 MiM + 3 switches | 237.8 | 0 | 0 | match | 7 of 7 |
 | [`v2_cc_bank`](../render/img/v2_cc_bank.png) | coupling-cap bank: 51 unit MiM + 3 switches | 1136.7 | 0 | 0 | match | 7 of 7 |
+| [`v2_cc_sw`](../render/img/v2_cc_sw.png) | coupling-cap bank switches only (no capacitors) | 276.4 | 0 | 0 | match | 6 of 6 |
+| [`v2_cc_caps`](../render/img/v2_cc_caps.png) | 51 unit MiM capacitors as a 2-D array, 342.8 x 197.1 um | 342.8 | 0 | 0 | match | 5 of 5 |
+| [`v2_cf_sw`](../render/img/v2_cf_sw.png) | feedback-cap bank switches only | 18.4 | 0 | 0 | match | 6 of 6 |
+| [`v2_cf_caps`](../render/img/v2_cf_caps.png) | 13 unit MiM capacitors as a 2-D array, 107.9 x 153.4 um | 107.9 | 0 | 0 | match | 5 of 5 |
 | [`v2_core_fets`](../render/img/v2_core_fets.png) | inverter core, all transistors (no Rf) | 430.2 | 0 | 0 | match | 6 of 6 |
 | [`v2_rin_sw`](../render/img/v2_rin_sw.png) | 8 Rin switches (no resistors) | 241.1 | 0 | 0 | match | 6 of 6 |
 | [`v2_rin_res`](../render/img/v2_rin_res.png) | 8 poly Rin resistors | n/a (fixed) | 0 | 0 | match | 5 of 5 |
@@ -39,11 +43,21 @@ Click a cell name to see its picture (`render/img/`, made by `common/render.py` 
 
 - **The control block `v2_ctl`** (decoder plus 15 level shifters, 266 devices, flat): the router did not converge (1 unresolved conflict after 60 000 iterations, about 45 minutes, 977 um wide, no usable layout). Its parts
   (`v2_decoder`, `v2_lvlup`, `v2_lvlup_en`) are laid out individually; a version without the decoder (the 152 level-shifter devices) was started but not finished.
-- **Top cell and block assembly**: no placement of the blocks next to each other and no routing between them. Needed for `final/gds`, the slot size, flat LVS and parasitic extraction.
+- **Top cell, routing and flat LVS**: the blocks are placed (see "Top cell, work in progress" below) but not yet wired. Needed for `final/gds`, the slot size, flat LVS and parasitic extraction.
 - **No parasitic extraction or post-layout simulation.**
-- **Cell shapes are not floorplanned**: the generator makes one or two long rows. `v2_cc_bank` is a 1137 um strip (51 unit capacitors in two rows); the 500 um slots of the large slot size cannot hold it as is.
-  MiM capacitors need a 2-D tiling in the generator.
+- **Cell shapes**: the row generator makes long strips (`v2_core_fets` 427 um, `v2_decoder` 424 um). The capacitor banks are split into a switch cell and a 2-D capacitor array (`v2_cc_sw` + `v2_cc_caps`, `v2_cf_sw` + `v2_cf_caps`, made by `common/gen_caps.py`); the old one-piece `v2_cc_bank` (1137 um strip) and `v2_cf_bank` stay as they were.
+  The capacitors are not arranged for matching (no common centroid).
 - **The `v2_core` resistor Rf and the Rin resistors are separate cells** (`v2_rf`, `v2_rin_res`), and the Rin switches are `v2_rin_sw`; the core transistors are `v2_core_fets`. Reassembling them is part of the missing top cell.
+
+## Top cell, work in progress (step 2 of 5: floorplan)
+
+`common/floorplan.py` places the 24 instances of 16 distinct cells of the amplifier (decoder, 14 + 1 level shifters, core transistors, Rf, Rin switches and resistors, cc and cf switches and capacitor arrays) in rows and writes `top/v2_top_placed.gds` (instances only, no wiring) and `top/floorplan.json`;
+`common/plot_floorplan.py` draws [`render/img/top_floorplan.png`](../render/img/top_floorplan.png); the placed layout is [`render/img/top_placed.png`](../render/img/top_placed.png).
+Every block has its pins on the left edge, so each block has an escape margin on its left (14 to 40 um) and the rows have 30 um routing channels.
+
+- Die so far: **558 x 578 um = 0.323 mm2**, blocks cover 49 % of it. The capacitors alone are about 0.055 mm2 of capacitor area (111 pF); the rest is long single-row strips and routing room.
+- The size is **not** fitted to a slot: the Sky130 slot sizes are not published. The IHP template sizes (large 500 x 415 um = 0.21 mm2) are smaller than this floorplan.
+- Not done yet: block-to-block routing, power rails, I/O pins, flat LVS of the whole amplifier, DRC of the top cell.
 
 ## How the checks work, and their limits
 
