@@ -1,10 +1,10 @@
 """Resistance of the routing per net, from the routed rectangles (layout/top/build/routes.json): every wire rectangle is a resistor along its centre line (sheet resistance x length / width),
 junctions are the rectangle end points, via centres and the pin points; each via cut is one resistor.  Effective resistance between all pin pairs of a net (Laplacian pseudo-inverse).
-Sheet resistance (sky130A typ.): met2 0.125, met3 0.047, met4 0.047 ohm/sq; via1 4.5, via2 3.41, via3 0.38, via4 0.38 ohm per cut.  Not included: the metal inside the blocks.
+Sheet resistance (sky130A typ.): met2 0.125, met3 0.047, met4 0.047 ohm/sq; via1 4.5, via2 3.41, via3 3.41, via4 0.38 ohm per cut (Magic sky130A.tech contact values).  Not included: the metal inside the blocks.
 usage: python3 wire_r.py  -> layout/top/pex/wire_r.txt"""
 import json, os, sys, collections, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.join(HERE, '..', 'top')
-SH = {'m2': 0.125, 'm3': 0.047, 'm4': 0.047}; VR = {'via1': (4.5, 'm1', 'm2'), 'via2': (3.41, 'm2', 'm3'), 'via3': (0.38, 'm3', 'm4'), 'via4': (0.38, 'm4', 'm5')}; U = 0.005     # um per magic unit
+SH = {'m2': 0.125, 'm3': 0.047, 'm4': 0.047}; VR = {'via1': (4.5, 'm1', 'm2'), 'via2': (3.41, 'm2', 'm3'), 'via3': (3.41, 'm3', 'm4'), 'via4': (0.38, 'm4', 'm5')}; U = 0.005     # um per magic unit
 R = json.load(open(os.path.join(TOP, 'build', 'routes.json'))); pins = json.load(open(os.path.join(TOP, 'pins.json')))
 def nets():
     s = set()

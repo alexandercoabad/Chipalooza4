@@ -9,7 +9,7 @@ import json, os, re, subprocess, sys, tempfile, collections, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); TOP = os.path.join(HERE, '..', 'top'); P = os.path.join(TOP, 'pex'); U = 0.005
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'v2', 'sim')); import mylib
 LIM = {'m2': 2.8, 'm3': 6.8, 'm4': 6.8}; VLIM = {'via1': 0.29, 'via2': 0.48, 'via3': 0.48, 'via4': 2.49}
-SH = {'m2': 0.125, 'm3': 0.047, 'm4': 0.047}; VR = {'via1': (4.5, 'm1', 'm2'), 'via2': (3.41, 'm2', 'm3'), 'via3': (0.38, 'm3', 'm4'), 'via4': (0.38, 'm4', 'm5')}
+SH = {'m2': 0.125, 'm3': 0.047, 'm4': 0.047}; VR = {'via1': (4.5, 'm1', 'm2'), 'via2': (3.41, 'm2', 'm3'), 'via3': (3.41, 'm3', 'm4'), 'via4': (0.38, 'm4', 'm5')}
 CASES = [(7, 3, 'tt', 27, 3.3, 1.8), (0, 3, 'tt', 27, 3.3, 1.8), (7, 3, 'ff', -40, 3.63, 1.98), (0, 3, 'ff', -40, 3.63, 1.98), (7, 3, 'tt', 110, 3.3, 1.8), (0, 3, 'tt', 110, 3.3, 1.8), (7, 3, 'ss', 110, 2.97, 1.62), (7, 3, 'ff', 110, 3.63, 1.98)]   # each with its own temperature: limit x 1 up to 100 C, x 0.5 above
 def currents(case):
     code, hp, corner, T, vdda, vddd = case; body = open(os.path.join(P, 'wrapped_pex_wr.spice')).read()
