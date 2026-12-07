@@ -90,16 +90,69 @@ code 0, ss 110 C, gain 11.11 dB: total 29.86 | Rin, selected branch 22.58, inver
       closed forms: sqrt(4kT Rin) = 22.58, Rf referred to the input sqrt(4kT Rin^2/Rf) = 11.09; ngspice: Rin 22.58, Rf 11.99
 
 C  switched banks against the external-capacitor mode (tt, 27 C)
-(the 10 pF and 50 pF coupling capacitors put the high-pass corner at or above 100 kHz, so the comparison is made at the frequency of peak gain and over the -3 dB band, not at 100 kHz)
+(the 10 pF, 30 pF and 50 pF coupling capacitors put the high-pass corner at or above 100 kHz, so the comparison is made at the frequency of peak gain and over the -3 dB band, not at 100 kHz)
 code | HP | LP | peak gain dB | at kHz | n@peak nV/rtHz (HP > 0) | n@100k | fL kHz | fH MHz | Vin over -3 dB band uVrms
 0 | 0 | 0 | 11.52 | - | - | 25.97 | 0.0 | 4.47 | 49.9
 0 | 1 | 0 | 11.50 | 1778 | 23.76 | 72.30 | 562.3 | 4.47 | 47.1
+0 | 2 | 0 | 11.51 | 1122 | 23.39 | 34.46 | 199.5 | 4.47 | 48.3
 0 | 3 | 0 | 11.51 | 891 | 23.38 | 29.35 | 125.9 | 4.47 | 48.5
-0 | 0 | 3 | 11.52 | - | - | 26.16 | 0.0 | 0.09 | 11.6
+3 | 0 | 0 | 17.55 | - | - | 18.54 | 0.0 | 2.24 | 24.7
+3 | 1 | 0 | 17.04 | 1585 | 16.00 | 69.86 | 891.3 | 2.82 | 22.2
+3 | 2 | 0 | 17.36 | 1000 | 15.57 | 29.20 | 354.8 | 2.51 | 22.8
+3 | 3 | 0 | 17.42 | 794 | 15.57 | 22.98 | 223.9 | 2.51 | 23.4
 7 | 0 | 0 | 25.67 | - | - | 13.20 | 0.0 | 0.89 | 12.0
 7 | 1 | 0 | 23.82 | 1585 | 9.82 | 68.58 | 1258.9 | 2.24 | 9.6
+7 | 2 | 0 | 24.96 | 1000 | 9.25 | 26.09 | 631.0 | 1.58 | 9.0
 7 | 3 | 0 | 25.19 | 794 | 9.27 | 18.90 | 446.7 | 1.26 | 8.4
+0 | 0 | 3 | 11.52 | - | - | 26.16 | 0.0 | 0.09 | 11.6
 7 | 0 | 3 | 25.67 | - | - | 13.22 | 0.0 | 0.10 | 8.0
+
+C2 input-referred noise versus on-chip coupling bank (tt, 27 C, 3.3 V, low-pass off; HP 0 = bank off, external-capacitor mode with 1 uF; HP 1/2/3 = 10/30/50 pF)
+code | bank | gain at 100 kHz dB | n@100k nV/rtHz | peak gain dB | at kHz | n@peak nV/rtHz | fL kHz | fH MHz
+0 | off | 11.52 | 25.97 | 11.52 | flat | = n@100k (flat band; the highest point of the flat top, 6 kHz, is in the flicker region: 48.2) | 0.0 | 4.47
+0 | 10 pF | -4.27 | 72.30 | 11.50 | 1778 | 23.76 | 562.3 | 4.47
+0 | 30 pF | 4.48 | 34.46 | 11.51 | 1122 | 23.39 | 199.5 | 4.47
+0 | 50 pF | 7.63 | 29.35 | 11.51 | 891 | 23.38 | 125.9 | 4.47
+3 | off | 17.54 | 18.54 | 17.55 | flat | = n@100k (flat band; the highest point of the flat top, 6 kHz, is in the flicker region: 42.7) | 0.0 | 2.24
+3 | 10 pF | -4.17 | 69.86 | 17.04 | 1585 | 16.00 | 891.3 | 2.82
+3 | 30 pF | 5.19 | 29.20 | 17.36 | 1000 | 15.57 | 354.8 | 2.51
+3 | 50 pF | 9.24 | 22.98 | 17.42 | 794 | 15.57 | 223.9 | 2.51
+7 | off | 25.62 | 13.20 | 25.67 | flat | = n@100k (flat band; the highest point of the flat top, 6 kHz, is in the flicker region: 38.0) | 0.0 | 0.89
+7 | 10 pF | -4.15 | 68.58 | 23.82 | 1585 | 9.82 | 1258.9 | 2.24
+7 | 30 pF | 5.41 | 26.09 | 24.96 | 1000 | 9.25 | 631.0 | 1.58
+7 | 50 pF | 9.83 | 18.90 | 25.19 | 794 | 9.27 | 446.7 | 1.26
+(bank off: external-capacitor mode, the response is flat from the audio band up to fH, so 100 kHz is an in-band point and the 'peak' of a flat top has no meaning; with a bank capacitor 100 kHz can lie on the high-pass slope, so the noise at the gain peak is the like-for-like comparison. The 100 kHz specification applies at the in-band point)
+
+C3 coupling banks at all 8 codes and all corners (low-pass off): worst case over the corners of the noise at 100 kHz and at the frequency of peak gain (nV/rtHz; limit 35 at 100 kHz)
+bank | code | worst n@100k (corner) | worst n@gain peak (corner) | gain at 100 kHz dB (typical)
+10 pF | 0 | 82.2 (ss 110 C 2.97 V) | 28.0 (ss 110 C) | -4.27
+10 pF | 1 | 81.0 (ss 110 C 2.97 V) | 24.6 (ss 110 C) | -4.22
+10 pF | 2 | 80.1 (ss 110 C 2.97 V) | 21.8 (ss 110 C) | -4.19
+10 pF | 3 | 79.4 (ss 110 C 2.97 V) | 19.3 (ss 110 C) | -4.17
+10 pF | 4 | 78.9 (ss 110 C 2.97 V) | 17.3 (ss 110 C) | -4.16
+10 pF | 5 | 78.5 (ss 110 C 2.97 V) | 15.5 (ss 110 C) | -4.15
+10 pF | 6 | 78.1 (ss 110 C 2.97 V) | 13.9 (ss 110 C) | -4.15
+10 pF | 7 | 77.9 (ss 110 C 2.97 V) | 12.6 (ss 110 C) | -4.15
+30 pF | 0 | 39.5 (ss 110 C 2.97 V) | 27.3 (ss 110 C) | 4.48
+30 pF | 1 | 37.0 (ss 110 C 2.97 V) | 23.9 (ss 110 C) | 4.81
+30 pF | 2 | 35.1 (ss 110 C 2.97 V) | 21.1 (ss 110 C) | 5.04
+30 pF | 3 | 33.5 (ss 110 C 2.97 V) | 18.6 (ss 110 C) | 5.19
+30 pF | 4 | 32.3 (ss 110 C 2.97 V) | 16.5 (ss 110 C) | 5.28
+30 pF | 5 | 31.3 (ss 110 C 2.97 V) | 14.7 (ss 110 C) | 5.35
+30 pF | 6 | 30.5 (ss 110 C 2.97 V) | 13.0 (ss 110 C) | 5.39
+30 pF | 7 | 29.9 (ss 110 C 2.97 V) | 11.6 (ss 110 C) | 5.41
+50 pF | 0 | 33.7 (ss 110 C 2.97 V) | 27.3 (ss 110 C) | 7.63
+50 pF | 1 | 30.8 (ss 110 C 2.97 V) | 24.0 (ss 110 C) | 8.35
+50 pF | 2 | 28.5 (ss 110 C 2.97 V) | 21.1 (ss 110 C) | 8.87
+50 pF | 3 | 26.5 (ss 110 C 2.97 V) | 18.7 (ss 110 C) | 9.24
+50 pF | 4 | 25.0 (ss 110 C 2.97 V) | 16.6 (ss 110 C) | 9.49
+50 pF | 5 | 23.7 (ss 110 C 2.97 V) | 14.8 (ss 110 C) | 9.65
+50 pF | 6 | 22.6 (ss 110 C 2.97 V) | 13.1 (ss 110 C) | 9.76
+50 pF | 7 | 21.8 (ss 110 C 2.97 V) | 11.8 (ss 110 C) | 9.83
+INFO  10 pF: noise at 100 kHz above 35 nV/rtHz in 72 of 72 runs (codes [0, 1, 2, 3, 4, 5, 6, 7], worst 82.2); noise at the gain peak 6.9 to 28.0, 0 runs above 35
+INFO  30 pF: noise at 100 kHz above 35 nV/rtHz in 9 of 72 runs (codes [0, 1, 2], worst 39.5); noise at the gain peak 6.6 to 27.3, 0 runs above 35
+INFO  50 pF: noise at 100 kHz above 35 nV/rtHz in 0 of 72 runs (worst 33.7); noise at the gain peak 6.6 to 27.3, 0 runs above 35
+(INFO lines do not enter the verdict below: 100 kHz lies below the high-pass corner of the on-chip settings, where the gain is low and the input-referred density is correspondingly high; whether the 100 kHz specification applies in the passband for those settings is not decided here)
 
 D  cross-check: decoder and level shifters replaced by ideal DC sources (tt, 27 C) against the real ones
 code | HP | n@peak real | n@peak ideal gates | n@100k real | n@100k ideal gates
@@ -113,5 +166,5 @@ PASS  sum of the contributions equals the ngspice total within 2 %
 PASS  Rin contribution equals sqrt(4kT Rin) within 3 %
 PASS  real decoder and level shifters change the noise by less than 1 % against ideal gate levels (worst 0.093 %)
 PASS  Rf contribution equals sqrt(4kT Rin^2/Rf) within 25 % (closed form assumes infinite loop gain; the deviation grows as the loop gain falls at the high codes)
-time 108 s
+time 335 s
 TOTAL: PASS

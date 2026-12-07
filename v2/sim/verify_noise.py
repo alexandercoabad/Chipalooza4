@@ -5,8 +5,8 @@ resistor (v2.IDEAL_RES, as in sims2.py); all transistors keep their thermal and 
      the integrated input-referred noise over 20 Hz to 20 kHz (audio) and over 10 kHz to 1 MHz, and the SNR of a 1 Vpp output over 20 Hz to 20 kHz
   B  who makes the noise: contribution of every device group to the input-referred density at 100 kHz (codes 0, 3, 7 at tt, code 0 at ss 110 C); the power sum must equal the total, and the
      resistor contributions are compared with the closed forms sqrt(4kT*Rin) and sqrt(4kT*Rin^2/Rf)
-  C  the switched capacitor banks: noise with the on-chip 10 pF / 50 pF coupling capacitors and the 16 pF feedback capacitor against the external-capacitor mode
-usage: python3 verify_noise.py [quick]       (about 5 minutes on 2 cores; 'quick' = tt corner only).  Writes ../../results/verify_noise.txt and .json"""
+  C  the switched capacitor banks (typical corner; C2 is the compact table; C3 repeats the three coupling banks at all 8 codes and 9 corners): noise with the on-chip 10 pF / 50 pF coupling capacitors and the 16 pF feedback capacitor against the external-capacitor mode
+usage: python3 verify_noise.py [quick]       (about 6 minutes on 2 cores; 'quick' = tt corner only).  Writes ../../results/verify_noise.txt and .json"""
 import sys, re, os, json, time, tempfile, subprocess, numpy as np
 from multiprocessing import Pool
 import mylib, v2, ctlint, verify_common as vc
@@ -101,15 +101,17 @@ if __name__ == '__main__':
     t0 = time.time(); os.chdir(os.path.dirname(os.path.abspath(__file__)))
     JA = [(k, 0, 0, c) for c in CORNERS for k in range(8)]
     JB = [(k, 0, 0, CORNERS[0]) for k in (0, 3, 7)] + ([] if 'quick' in sys.argv else [(0, 0, 0, CORNERS[1])])
+    JE = [(k, hp, 0, c) for c in (CORNERS[:1] if 'quick' in sys.argv else CORNERS) for hp in (1, 2, 3) for k in range(8)]
     JD = [(k, hp, 0, CORNERS[0], 'ideal') for k, hp in ((0, 0), (7, 0), (0, 3), (7, 3))]
-    JC = [(k, hp, lp, CORNERS[0]) for k in (0, 7) for hp, lp in ((0, 0), (1, 0), (3, 0), (0, 3))]
+    JC = [(k, hp, lp, CORNERS[0]) for k in (0, 3, 7) for hp, lp in ((0, 0), (1, 0), (2, 0), (3, 0))] + [(k, 0, 3, CORNERS[0]) for k in (0, 7)]
     with Pool(2) as p:
         A = p.map(spectrum, JA); print('A done', round(time.time() - t0), flush=True)
         B = p.map(contrib, JB); print('B done', round(time.time() - t0), flush=True)
         C = p.map(spectrum, JC); print('C done', round(time.time() - t0), flush=True)
         D = p.map(spectrum, JD)
-    MA = [dict(a=r['a'], **metrics(r)) for r in A]; MC = [dict(a=r['a'], **metrics(r)) for r in C]; MD = [dict(a=r['a'], **metrics(r)) for r in D]; GB = [dict(a=r['a'], **groups(r)) for r in B]
-    json.dump(dict(A=MA, B=GB, C=MC, D=MD), open('../../results/verify_noise.json', 'w'), indent=0, default=float)
+        E = p.map(spectrum, JE); print('E done', round(time.time() - t0), flush=True)
+    MA = [dict(a=r['a'], **metrics(r)) for r in A]; MC = [dict(a=r['a'], **metrics(r)) for r in C]; MD = [dict(a=r['a'], **metrics(r)) for r in D]; ME = [dict(a=r['a'], **metrics(r)) for r in E]; GB = [dict(a=r['a'], **groups(r)) for r in B]
+    json.dump(dict(A=MA, B=GB, C=MC, D=MD, E=ME), open('../../results/verify_noise.json', 'w'), indent=0, default=float)
     out = ["Noise of the complete v2 amplifier, ngspice .noise, real controls and switches, ideal resistors, 100 kohm / 20 pF load, external-capacitor mode (1 uF), 10 Hz to 100 MHz.", ""]
     out.append("A  input-referred noise, all codes, 9 corners (nV/rtHz; spec target 13 to 26, limit 35 at 100 kHz)")
     out.append("corner | code | gain@100k dB | n@100k | n@10k | n@1k | 1/f corner Hz | fH -3dB MHz | Vin 20Hz-20kHz uV | Vin 10k-1MHz uV | Vout total uVrms | SNR(1 Vpp out, 20Hz-20kHz) dB")
@@ -127,10 +129,28 @@ if __name__ == '__main__':
         out.append(f"code {code}, {c[0]} {c[1]} C, gain {20*np.log10(r['gain']):.2f} dB: total {r['total']:.2f} | " + ", ".join(f"{k} {v:.2f}" for k, v in sorted(r['parts'].items(), key=lambda t: -t[1])) + f" | sum/total {r['sum_check']:.4f}")
         out.append(f"      closed forms: sqrt(4kT Rin) = {ra:.2f}, Rf referred to the input sqrt(4kT Rin^2/Rf) = {rb:.2f}; ngspice: Rin {r['parts'].get('Rin, selected branch', np.nan):.2f}, Rf {r['parts'].get('Rf', np.nan):.2f}")
     out += ["", "C  switched banks against the external-capacitor mode (tt, 27 C)"]
-    out.append("(the 10 pF and 50 pF coupling capacitors put the high-pass corner at or above 100 kHz, so the comparison is made at the frequency of peak gain and over the -3 dB band, not at 100 kHz)")
+    out.append("(the 10 pF, 30 pF and 50 pF coupling capacitors put the high-pass corner at or above 100 kHz, so the comparison is made at the frequency of peak gain and over the -3 dB band, not at 100 kHz)")
     out.append("code | HP | LP | peak gain dB | at kHz | n@peak nV/rtHz (HP > 0) | n@100k | fL kHz | fH MHz | Vin over -3 dB band uVrms")
     for m in MC:
         a = m['a']; out.append(f"{a[0]} | {a[1]} | {a[2]} | {m['gpk']:.2f} | {('%.0f' % (m['fpk'] / 1e3)) if a[1] else '-'} | {('%.2f' % m['npk']) if a[1] else '-'} | {m['n100k']:.2f} | {m['fL']/1e3:.1f} | {m['fH']/1e6:.2f} | {m['vin_band_uV']:.1f}")
+    out += ["", "C2 input-referred noise versus on-chip coupling bank (tt, 27 C, 3.3 V, low-pass off; HP 0 = bank off, external-capacitor mode with 1 uF; HP 1/2/3 = 10/30/50 pF)",
+            "code | bank | gain at 100 kHz dB | n@100k nV/rtHz | peak gain dB | at kHz | n@peak nV/rtHz | fL kHz | fH MHz"]
+    BANK = {0: 'off', 1: '10 pF', 2: '30 pF', 3: '50 pF'}
+    for m in sorted([x for x in MC if x['a'][2] == 0], key=lambda x: (x['a'][0], x['a'][1])):
+        a = m['a']
+        if a[1] == 0: out.append(f"{a[0]} | {BANK[a[1]]} | {m['g100k']:.2f} | {m['n100k']:.2f} | {m['gpk']:.2f} | flat | = n@100k (flat band; the highest point of the flat top, {m['fpk']/1e3:.0f} kHz, is in the flicker region: {m['npk']:.1f}) | {m['fL']/1e3:.1f} | {m['fH']/1e6:.2f}")
+        else: out.append(f"{a[0]} | {BANK[a[1]]} | {m['g100k']:.2f} | {m['n100k']:.2f} | {m['gpk']:.2f} | {m['fpk']/1e3:.0f} | {m['npk']:.2f} | {m['fL']/1e3:.1f} | {m['fH']/1e6:.2f}")
+    out.append("(bank off: external-capacitor mode, the response is flat from the audio band up to fH, so 100 kHz is an in-band point and the 'peak' of a flat top has no meaning; with a bank capacitor 100 kHz can lie on the high-pass slope, so the noise at the gain peak is the like-for-like comparison. The 100 kHz specification applies at the in-band point)")
+    out += ["", "C3 coupling banks at all 8 codes and all corners (low-pass off): worst case over the corners of the noise at 100 kHz and at the frequency of peak gain (nV/rtHz; limit 35 at 100 kHz)",
+            "bank | code | worst n@100k (corner) | worst n@gain peak (corner) | gain at 100 kHz dB (typical)"]
+    for hp in (1, 2, 3):
+        for k in range(8):
+            S = [m for m in ME if m['a'][1] == hp and m['a'][0] == k]; w = max(S, key=lambda m: m['n100k']); wp = max(S, key=lambda m: m['npk']); t = next(m for m in S if m['a'][3] == CORNERS[0])
+            out.append(f"{BANK[hp]} | {k} | {w['n100k']:.1f} ({w['a'][3][0]} {w['a'][3][1]} C {w['a'][3][2]} V) | {wp['npk']:.1f} ({wp['a'][3][0]} {wp['a'][3][1]} C) | {t['g100k']:.2f}")
+    for hp in (1, 2, 3):
+        S = [m for m in ME if m['a'][1] == hp]; over = [m for m in S if m['n100k'] > LIMIT]
+        out.append(f"INFO  {BANK[hp]}: noise at 100 kHz above {LIMIT:.0f} nV/rtHz in {len(over)} of {len(S)} runs" + (f" (codes {sorted({m['a'][0] for m in over})}, worst {max(m['n100k'] for m in S):.1f})" if over else f" (worst {max(m['n100k'] for m in S):.1f})") + f"; noise at the gain peak {min(m['npk'] for m in S):.1f} to {max(m['npk'] for m in S):.1f}, {sum(1 for m in S if m['npk'] > LIMIT)} runs above {LIMIT:.0f}")
+    out.append("(INFO lines do not enter the verdict below: 100 kHz lies below the high-pass corner of the on-chip settings, where the gain is low and the input-referred density is correspondingly high; whether the 100 kHz specification applies in the passband for those settings is not decided here)")
     out += ["", "D  cross-check: decoder and level shifters replaced by ideal DC sources (tt, 27 C) against the real ones"]
     out.append("code | HP | n@peak real | n@peak ideal gates | n@100k real | n@100k ideal gates")
     dmax = 0

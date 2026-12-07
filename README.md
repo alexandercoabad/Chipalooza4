@@ -60,7 +60,7 @@ All checks below are schematic-level (ngspice, Sky130 models); the layout, DRC, 
 | Code staircase 0 -> 7 -> 0 with the real decoder, 800 kHz sine, 3 corners | pass: amplitude within 0.10 dB of the AC gain in every segment; settles within 1 cycle (1.2 us) of a code change; V(g) disturbance < 40 mV | `results/verify_transient.txt` |
 | Monte Carlo of local mismatch of all thick-oxide devices, 50 samples, tt | pass: gain sigma 0.002 / 0.005 / 0.005 dB (codes 0 / 3 / 7), bias sigma 0.6 mV | `results/verify_mc.txt` |
 | Capacitive load 1 fF to 2.2 nF on the output (100 kohm resistive load kept), codes 0 and 7, 3 corners | stable at every load: no peaking above 0.19 dB, step overshoot at most 9.5 %, THD at 1 Vpp at most -48.6 dB, enable settling at most 7.1 us. Bandwidth falls with CL (output resistance about 8 kohm): code 7 loses 0.2 dB at 100 kHz with 47 pF and 1.0 dB (tt) to 1.8 dB (ss, 110 C) with 100 pF | `results/verify_cload.txt` |
-| Noise of the full amplifier (real controls), input-referred, 8 codes at 9 corners | pass: 10.9 to 29.9 nV/√Hz at 100 kHz against the 35 nV/√Hz limit (worst: code 0, ss, 110 °C, 2.97 V); at tt 26.0 (code 0) to 13.2 (code 7). Flicker corner 13 to 32 kHz: 66 to 112 nV/√Hz at 1 kHz and 5.5 to 9.7 µVrms from 20 Hz to 20 kHz (a 1 Vpp output is 69 to 82 dB above that, unweighted). Code 0, tt: Rin 20.0, inverter NMOS 12.1, Rf 10.2, inverter PMOS 4.1, selected switch 2.5 nV/√Hz; the Rin term equals √(4kT·Rin) exactly. Post-layout (extracted C; wire resistance estimated): at most +1.3 % in external-capacitor mode | `results/verify_noise.txt`, `.json`; `layout/top/pex/pex_noise_results.txt` |
+| Noise of the full amplifier (real controls), input-referred, 8 codes at 9 corners | pass: 10.9 to 29.9 nV/√Hz at 100 kHz against the 35 nV/√Hz limit (worst: code 0, ss, 110 °C, 2.97 V); at tt 26.0 (code 0) to 13.2 (code 7). Flicker corner 13 to 32 kHz: 66 to 112 nV/√Hz at 1 kHz and 5.5 to 9.7 µVrms from 20 Hz to 20 kHz (a 1 Vpp output is 69 to 82 dB above that, unweighted). Code 0, tt: Rin 20.0, inverter NMOS 12.1, Rf 10.2, inverter PMOS 4.1, selected switch 2.5 nV/√Hz; the Rin term equals √(4kT·Rin) exactly. Post-layout (extracted C; wire resistance estimated): at most +1.3 % in external-capacitor mode. With the on-chip coupling bank the 100 kHz figure is not met with 10 pF (72 of 72 corner and code runs above 35 nV/√Hz) or with 30 pF at codes 0 to 2 at the hot corners (9 of 72, worst 39.5); it is met with 50 pF (worst 33.7). In the passband of each bank setting the noise is at most 28.0 nV/√Hz. Tables in the Noise note below | `results/verify_noise.txt`, `.json`; `layout/top/pex/pex_noise_results.txt` |
 | PVT with ideal controls (480 runs): gain, step, input impedance, bias, upper corner | gain error -1.58/+0.86 dB, step 1.70 to 2.18 dB (monotonic), Zin 4.94 to 29.42 kohm | `results/pvt_summary.txt` |
 | THD (worst -45.8 dB at 1 Vpp, limit -40 dB), settling after enable (worst 9.8 µs, limit 50 µs), load, R/C corners, upper corner | pass; re-run with the 16/48 um switches on codes 6 and 7 | `results/gaps_*.json`, `results/fh_results.txt`, `results/plots/` |
 
@@ -76,7 +76,42 @@ Notes on `verify_corners.py` (all 13 rows pass):
   (1) The ngspice poly-resistor model has no thermal noise, so the noise runs use ideal resistors (as `sims2.py` does); the resistors' process spread is not in the corner table (a ±15 % change of Rin changes √(4kT·Rin) by about ±7 %, and the 100 kHz margin at the worst corner is 15 %).
   (2) ngspice's `.noise` returns a wrong result (output noise 50 dB too low, while the AC gain of the same netlist is right) when the cross-coupled level-shifter latches are in the netlist; `.options rshunt=1e9` fixes it, and replacing the decoder and shifters by ideal gate levels changes the noise by at most 0.09 %.
   (3) The 100 kHz point is above the flicker corner (13 to 32 kHz), but in the audio band the flicker noise dominates (66 to 112 nV/√Hz at 1 kHz).
-  (4) With the on-chip **10 pF** coupling capacitor, 100 kHz is on the high-pass slope (gain about −4 dB at 100 kHz), so the input-referred noise at 100 kHz is 68 to 72 nV/√Hz, above the 35 nV/√Hz limit; in its own passband (1.3 to 2.2 MHz) it is 9.8 nV/√Hz, and post-layout parasitic capacitance raises that by 19 % (9.8 to 11.6 nV/√Hz). With 50 pF it is 18.9 to 29.4 nV/√Hz at 100 kHz. The noise specification is therefore verified in external-capacitor mode and with the 50 pF bank, and it should be stated that way.
+  (4) **Coupling bank: the 100 kHz noise figure is not met with 10 pF at any code or corner, and not with 30 pF at codes 0 to 2 at the hot corners.** With an on-chip coupling capacitor, 100 kHz lies on the high-pass slope (or, for 10 pF, deep in the stopband: the corner is 0.56 to 1.41 MHz and the gain at 100 kHz is about −4 dB), and input-referred noise is output noise divided by gain, so the density at 100 kHz is higher than in external-capacitor mode. No design with a corner above 100 kHz can avoid this. The proposal specifies both an on-chip corner up to 1.5 MHz and the noise at 100 kHz, so the two lines conflict for the on-chip settings; this repository does not reinterpret the specification, it reports both numbers. Over all 8 codes and 9 corners (`verify_noise.py`, section C3; low-pass off):
+  - **10 pF:** above 35 nV/√Hz at 100 kHz in 72 of 72 runs (68.6 to 72.3 at the typical corner, up to 82.2 at ss, 110 °C, 2.97 V).
+  - **30 pF:** above 35 nV/√Hz in 9 of 72 runs (codes 0, 1 and 2 at the hot corners, worst 39.5 at code 0, ss, 110 °C); 34.5 (code 0), 29.2 (code 3) and 26.1 (code 7) at the typical corner, so at code 0 the typical corner is only 1.5 % inside the limit.
+  - **50 pF:** 0 of 72 runs above 35 nV/√Hz, worst 33.7 (code 0, ss, 110 °C).
+  - **At the frequency of peak gain (the passband of each setting):** 6.9 to 28.0 nV/√Hz for 10 pF and 6.6 to 27.3 nV/√Hz for 30 and 50 pF, none above 35 (the target range of 13 to 26 nV/√Hz is exceeded slightly, by up to 2 nV/√Hz, at the hot corners at the lowest codes).
+  The noise specification at 100 kHz is therefore verified in external-capacitor mode and with the 50 pF bank, and is not met with 10 pF, nor with 30 pF at codes 0 to 2 at the hot corners. Whether the 100 kHz specification applies in the passband for the on-chip settings is a question for the challenge organizer and is not assumed here. Typical-corner table (tt, 27 °C, 3.3 V, low-pass off; section C2):
+
+  | Code (gain) | Coupling bank | Gain at 100 kHz (dB) | Noise at 100 kHz (nV/√Hz) | Gain peak (dB) at (kHz) | Noise at gain peak (nV/√Hz) |
+  |---|---|---|---|---|---|
+  | 0 (11.5 dB) | off (external capacitor mode) | 11.52 | 25.97 | flat band | same as at 100 kHz |
+  | 0 | 10 pF | −4.27 | 72.30 | 11.50 at 1778 | 23.76 |
+  | 0 | 30 pF | 4.48 | 34.46 | 11.51 at 1122 | 23.39 |
+  | 0 | 50 pF | 7.63 | 29.35 | 11.51 at 891 | 23.38 |
+  | 3 (17.5 dB) | off | 17.54 | 18.54 | flat band | same as at 100 kHz |
+  | 3 | 10 pF | −4.17 | 69.86 | 17.04 at 1585 | 16.00 |
+  | 3 | 30 pF | 5.19 | 29.20 | 17.36 at 1000 | 15.57 |
+  | 3 | 50 pF | 9.24 | 22.98 | 17.42 at 794 | 15.57 |
+  | 7 (25.5 dB) | off | 25.62 | 13.20 | flat band | same as at 100 kHz |
+  | 7 | 10 pF | −4.15 | 68.58 | 23.82 at 1585 | 9.82 |
+  | 7 | 30 pF | 5.41 | 26.09 | 24.96 at 1000 | 9.25 |
+  | 7 | 50 pF | 9.83 | 18.90 | 25.19 at 794 | 9.27 |
+
+  "Off" is the external-capacitor mode (1 µF on CEXT): the response is flat from the audio band to the upper corner, so 100 kHz is an in-band point; the highest point of that flat top (6 kHz) is in the flicker-noise region (38 to 48 nV/√Hz) and says nothing about the band, so it is not used.
+
+  Worst case over the 9 corners, per code (nV/√Hz; the worst corner is ss, 110 °C, 2.97 V for every entry; limit 35 at 100 kHz; section C3):
+
+  | Code | 10 pF: at 100 kHz / at gain peak | 30 pF: at 100 kHz / at gain peak | 50 pF: at 100 kHz / at gain peak |
+  |---|---|---|---|
+  | 0 | 82.2 / 28.0 | 39.5 / 27.3 | 33.7 / 27.3 |
+  | 1 | 81.0 / 24.6 | 37.0 / 23.9 | 30.8 / 24.0 |
+  | 2 | 80.1 / 21.8 | 35.1 / 21.1 | 28.5 / 21.1 |
+  | 3 | 79.4 / 19.3 | 33.5 / 18.6 | 26.5 / 18.7 |
+  | 4 | 78.9 / 17.3 | 32.3 / 16.5 | 25.0 / 16.6 |
+  | 5 | 78.5 / 15.5 | 31.3 / 14.7 | 23.7 / 14.8 |
+  | 6 | 78.1 / 13.9 | 30.5 / 13.0 | 22.6 / 13.1 |
+  | 7 | 77.9 / 12.6 | 29.9 / 11.6 | 21.8 / 11.8 |
   (5) These are Sky130 model results; no measurement.
 
 **Independent reproduction (GitHub Actions, ubuntu-24.04, ngspice 42, pinned Sky130 models, commit aebea1e).**
@@ -113,7 +148,7 @@ cd v2/sim && python3 smoke_test.py      # expects about 25.5 dB
 | `make_plots.py` | Summary plots written to `results/plots/` (gain vs frequency and vs code, high-pass and upper corners, noise, enable settling); simulates what it needs, about 3 minutes on 2 cores, then reuses `plot_cache.pkl` (`--fresh` to re-simulate) |
 | `verify_corners.py`, `verify_transient.py`, `verify_mc.py`, `verify_cload.py`, `verify_noise.py`, `verify_common.py`, `mismatch.py` | Spec-table check of the full amplifier with real controls over 9 corners; code-staircase transient; mismatch Monte Carlo (`mismatch.py` is the per-instance mismatch injector of the dsm_adc repository); outputs `results/verify_*.txt` |
 | `run_rest.py`, `rerun30.py`, `rerun50.py`, `rerun100.py` | Re-runs for coupling-capacitor bank changes (the bank is `HPC` in `v2.py`; the current bank is 10/30/50 pF) |
-| `verify_noise.py` | Noise of the full amplifier with real controls (ngspice `.noise`, ideal resistors): input-referred density for all codes at 9 corners, integrated noise, flicker corner, contribution of every device group with closed-form checks, bank modes, cross-check against ideal gate levels (about 2 minutes); output `results/verify_noise.txt` and `.json` |
+| `verify_noise.py` | Noise of the full amplifier with real controls (ngspice `.noise`, ideal resistors): input-referred density for all codes at 9 corners, integrated noise, flicker corner, contribution of every device group with closed-form checks, bank modes, coupling-bank comparison (off, 10, 30, 50 pF at codes 0, 3, 7, section C2; all codes and corners, section C3), cross-check against ideal gate levels (about 6 minutes); output `results/verify_noise.txt` and `.json` |
 | `psrr.py` | Supply rejection: supply-to-output gain and PSRR vs frequency for codes 0, 3, 7 at 6 corners; output in `results/psrr.txt` |
 | `ctl.py` | Control decoder (1.8 V logic: GAIN[2:0] to 8 one-hot branch selects, HP[1:0] and LP[1:0] to 3 one-hot capacitor selects) and 15 thick-oxide 1.8 V to 3.3 V level shifters with true and complement outputs, transistor level |
 | `ctlsim.py` | DC truth table of all 15 control patterns, logic levels, static supply currents and input-to-output delay over process, supply and temperature; output in `results/ctl_corners.txt` |

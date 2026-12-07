@@ -35,7 +35,7 @@ verify-transient: pdk                   ## code staircase with the real decoder,
 verify-cload: pdk                       ## capacitive load 1 fF to 2.2 nF: peaking, step overshoot, THD, enable settling, 3 corners -> results/verify_cload.txt
 	cd v2/sim && python3 verify_cload.py
 
-verify-noise: pdk                      ## noise of the full amplifier: 8 codes x 9 corners, contributions, banks (about 2 minutes) -> results/verify_noise.txt
+verify-noise: pdk                      ## noise of the full amplifier: 8 codes x 9 corners, contributions, banks (about 6 minutes) -> results/verify_noise.txt
 	cd v2/sim && python3 verify_noise.py
 
 verify-mc: pdk                          ## Monte Carlo of local mismatch (50 samples) -> results/verify_mc.txt

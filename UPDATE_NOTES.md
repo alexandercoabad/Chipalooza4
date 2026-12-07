@@ -139,3 +139,14 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 | `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Noise and supply-rejection bullets |
 | `docs/Amplifier_Project_Documentation.docx`, `.pdf` | Noise results; post-layout noise no longer listed as open |
 | Note | CI run #19 predates `verify-noise`; run the `verify` job again after pushing to get its evidence |
+
+# Update 7: noise versus coupling bank (30 pF run added, corner runs, spec conflict stated)
+
+| File | Change |
+|---|---|
+| `v2/sim/verify_noise.py` | Bank section C2: off, 10, 30, 50 pF at codes 0, 3, 7 (was off, 10, 50 pF at codes 0 and 7), compact table. New section C3: the three coupling banks at all 8 codes and 9 corners (worst noise at 100 kHz and at the gain peak). Now about 6 minutes (was about 2) |
+| `Makefile` | `verify-noise` runtime comment |
+| `results/verify_noise.txt/.json` | Re-run (335 s, TOTAL: PASS); sections A, B, D unchanged. C3 lines are INFO and do not enter the verdict |
+| `README.md`, `docs/Amplifier_Project_Documentation.docx/.pdf`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Noise-versus-bank tables (typical corner and worst case per code) and the statement below |
+
+Result: the noise at 100 kHz with the on-chip coupling bank is above the 35 nV/rtHz limit in 72 of 72 runs with 10 pF (worst 82.2), in 9 of 72 runs with 30 pF (codes 0 to 2 at the hot corners, worst 39.5) and in none with 50 pF (worst 33.7); at the gain peak it is 6.6 to 28.0 nV/rtHz for all three. With a corner above 100 kHz the gain at 100 kHz is low and the input-referred density is correspondingly high; the proposal specifies both an on-chip corner up to 1.5 MHz and the noise at 100 kHz, so the two lines conflict for the on-chip settings. The repository reports both numbers and does not reinterpret the specification; whether the noise limit applies in the passband for the on-chip settings is a question for the challenge organizer. `docs/Chipalooza_Challenge4_proposal.docx` (the submitted proposal) is not changed.
