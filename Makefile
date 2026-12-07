@@ -61,10 +61,10 @@ layout-floorplan:                        ## placed and routed top cell (layout/t
 layout-top:                              ## final top GDS, Magic + KLayout DRC, LVS with fault tests (about 30 s); run after layout-floorplan
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/top_build.sh
 
-layout-pex: pdk                          ## parasitic extraction of the top and AC simulation next to the schematic -> layout/top/pex/pex_results.txt and pex_tran_results.txt (about 4 minutes + 30 minutes for the transient)
+layout-pex: pdk                          ## parasitic extraction of the top (C, and the routing's wire R as series resistors) and AC simulation next to the schematic -> layout/top/pex/pex_results.txt and pex_tran_results.txt (about 4 minutes + 30 minutes for the transient)
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/pex.sh && python3 layout/common/pex_run.py && python3 layout/common/pex_tran.py
 
-layout-pex-noise: pdk                    ## post-layout noise: schematic / layout / layout + extracted C, needs layout-pex first (about 1 minute) -> layout/top/pex/pex_noise_results.txt
+layout-pex-noise: pdk                    ## post-layout noise: schematic / layout / layout + extracted C / + wire R, needs layout-pex first (about 1 minute) -> layout/top/pex/pex_noise_results.txt
 	python3 layout/common/pex_noise.py
 
 layout-cells:                           ## all sub-block layouts: generate, Magic DRC, KLayout DRC, Netgen LVS + fault tests (about 30 min on 2 cores); needs tools/setup_open_pdks.sh

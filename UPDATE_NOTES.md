@@ -150,3 +150,17 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 | `README.md`, `docs/Amplifier_Project_Documentation.docx/.pdf`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Noise-versus-bank tables (typical corner and worst case per code) and the statement below |
 
 Result: the noise at 100 kHz with the on-chip coupling bank is above the 35 nV/rtHz limit in 72 of 72 runs with 10 pF (worst 82.2), in 9 of 72 runs with 30 pF (codes 0 to 2 at the hot corners, worst 39.5) and in none with 50 pF (worst 33.7); at the gain peak it is 6.6 to 28.0 nV/rtHz for all three. With a corner above 100 kHz the gain at 100 kHz is low and the input-referred density is correspondingly high; the proposal specifies both an on-chip corner up to 1.5 MHz and the noise at 100 kHz, so the two lines conflict for the on-chip settings. The repository reports both numbers and does not reinterpret the specification; whether the noise limit applies in the passband for the on-chip settings is a question for the challenge organizer. `docs/Chipalooza_Challenge4_proposal.docx` (the submitted proposal) is not changed.
+
+## Update 18 (7 Dec 2026): wire resistance in the post-layout netlist
+
+| File | Change |
+|---|---|
+| `layout/common/pex.sh` | Also writes a hierarchical extraction with C (`chipalooza_v2_amp_hier.spice`), then runs `wire_r.py` and `wire_netlist.py` |
+| `layout/common/wire_r.py` | Also writes `top/pex/pin_r.json` (resistance from the first pin of each net to every pin) |
+| `layout/common/wire_netlist.py` | New: series resistors (118, 9.9 kohm in total) at the block pins -> `wrapped_pex_wr.spice`; `wrapped_pex_r0.spice` is the same netlist with R x 0.001 (check against the flat C netlist: peak within 0.03 dB) |
+| `layout/common/pex_tb.py` | Repeats a run with `.nodeset v(tp_bias)` if ngspice settles on a non-biased operating point (3 runs of the wire-R netlist) |
+| `layout/common/pex_run.py`, `pex_noise.py` | Fourth netlist "layout + C + wire R"; pex_noise adds 3 hot-corner on-chip-bank configurations (50 pF code 0 and 7, 30 pF code 0 at ss 110 C) |
+| `layout/top/pex/pex_results.txt`, `pex_noise_results.txt`, `pin_r.json`, `wrapped_pex_wr.spice`, `wrapped_pex_r0.spice`, `chipalooza_v2_amp_hier.spice` | New or re-run |
+| `README.md`, `layout/README.md`, `Makefile` | Text updated (wire resistance is in the netlist; noise numbers) |
+
+Result: with the wire resistance the peak gain is lower by 0.2 to 2.0 dB against the schematic (0.1 to 0.5 dB more than with C only), fL from -19 % to +3 %, fH by 4 to 28 %. Noise at 100 kHz in external-capacitor mode +0.5 to +1.1 %. In the passband of the on-chip banks +3.8 to +8.6 % (50 pF), +23 % (10 pF, code 7), at most 29.3 nV/rtHz at the hot corner. **At 100 kHz with the 50 pF bank, code 0, ss 110 C, 2.97 V the density is 34.6 nV/rtHz post-layout (limit 35, margin 1.1 %; schematic 33.7).** The documentation docx and the email to the organizer quote "3 to 19 %" and "about 4 % margin": both are superseded by this update.

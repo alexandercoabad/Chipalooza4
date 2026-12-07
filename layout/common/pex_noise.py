@@ -8,9 +8,10 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..', '..'); P = os.path.join(R, 'layout', 'top', 'pex'); TOP = 'chipalooza_v2_amp'
 SIM = os.path.join(R, 'v2', 'sim'); os.chdir(SIM); sys.path.insert(0, SIM)
 import mylib, verify_noise as vn
-NET = [('schematic', os.path.join(R, 'netlist', 'schematic', TOP + '.spice')), ('layout, no parasitics', os.path.join(P, TOP + '_nopar.spice')), ('layout + parasitic C', os.path.join(P, 'wrapped_pex.spice'))]
+NET = [('schematic', os.path.join(R, 'netlist', 'schematic', TOP + '.spice')), ('layout, no parasitics', os.path.join(P, TOP + '_nopar.spice')), ('layout + parasitic C', os.path.join(P, 'wrapped_pex.spice')), ('layout + C + wire R', os.path.join(P, 'wrapped_pex_wr.spice'))]
 CFG = [(0, 0, 'tt', 27, 3.3, 1.8), (3, 0, 'tt', 27, 3.3, 1.8), (7, 0, 'tt', 27, 3.3, 1.8), (0, 0, 'ss', 110, 2.97, 1.62),      # external-capacitor mode (HP = 0), CEXT = 1 uF
-       (0, 3, 'tt', 27, 3.3, 1.8), (7, 3, 'tt', 27, 3.3, 1.8), (7, 1, 'tt', 27, 3.3, 1.8)]               # on-chip coupling bank 50 pF / 10 pF
+       (0, 3, 'tt', 27, 3.3, 1.8), (7, 3, 'tt', 27, 3.3, 1.8), (7, 1, 'tt', 27, 3.3, 1.8),
+       (0, 3, 'ss', 110, 2.97, 1.62), (0, 2, 'ss', 110, 2.97, 1.62), (7, 3, 'ss', 110, 2.97, 1.62)]               # on-chip coupling bank 50 pF / 10 pF
 KB = 1.380649e-23
 def ideal_resistors(body):
     def rep(m): return f"R{m.group(1)} {m.group(2)} {m.group(3)} {2000.0 * float(m.group(5)) / 5.73:.6g}"
@@ -43,11 +44,16 @@ if __name__ == '__main__':
     t0 = time.time(); jobs = [(n, f, c) for c in CFG for n, f in NET]
     with Pool(2) as p: res = p.map(run, jobs)
     wr = wire_r(); out = ["Post-layout noise (test bench of pex_tb.py, external-capacitor mode, ideal resistors replacing the poly-resistor models, rshunt 1e9, real decoder and level shifters)",
-                          "layout + parasitic C = Magic extraction of the final top (C to substrate and coupling C); wire resistance NOT extracted, estimated below", "",
+                          "layout + parasitic C = Magic extraction of the final top (C to substrate and coupling C); layout + C + wire R = the same with the routing's wire resistance as series resistors at the block pins (wire_netlist.py; metal inside the blocks not included); the estimate of the earlier version is kept below for comparison", "",
                           "config (code, HP, corner, T, VDD_A, VDD_D) | netlist | peak gain dB | n@100k nV/rtHz | n@peak (at kHz) | n@1k | Vin 20 Hz-20 kHz uV | Vin over -3 dB band uV | fL kHz | fH MHz   (HP = 0: the gain is flat from 10 Hz, no meaningful peak; HP > 0: 100 kHz is on the high-pass slope)"]
     for r in res:
         out.append(f"{r['cfg']} | {r['name']} | {r['gpk']:.2f} | {r['n100k']:.2f} | {('%.2f (%.0f kHz)' % (r['npk'], r['fpk'] / 1e3)) if r['cfg'][1] else '-'} | {r['n1k']:.2f} | {r['vin_audio_uV']:.2f} | {r['vin_band_uV']:.2f} | {r['fL']/1e3:.1f} | {r['fH']/1e6:.2f}")
-    out += ["", "wire resistance estimate: thermal noise of the series resistance of CEXT (HP = 0) and the selected input branch added in quadrature at the input"]
+    out += ["", "wire resistance: netlist result (layout + C + wire R) against the schematic, and the earlier estimate (thermal noise of the series resistance of CEXT and the selected input branch added in quadrature at the input)"]
+    wn = 0
+    for c in CFG:
+        row = {r['name']: r for r in res if r['cfg'] == c}; k = 'n100k' if c[1] == 0 else 'npk'; d = row['layout + C + wire R'][k] / row['schematic'][k] - 1; wn = max(wn, d)
+        out.append(f"{c}: layout + C + wire R {row['layout + C + wire R'][k]:.2f} nV/rtHz = {d*100:+.1f} % against the schematic ({row['schematic'][k]:.2f}); gain peak {row['layout + C + wire R']['gpk']:.2f} dB against {row['schematic']['gpk']:.2f} (compared at {'100 kHz' if c[1] == 0 else 'the gain peak'})")
+    out += [f"worst, netlist with wire R: {wn*100:+.1f} %", "", "earlier estimate: thermal noise of the series resistance of CEXT (HP = 0) and the selected input branch added in quadrature at the input"]
     worst = 0
     for c in CFG:
         row = {r['name']: r for r in res if r['cfg'] == c}; s = row['layout + parasitic C']; rw = (wr.get('cext', 0) if c[1] == 0 else 0) + wr.get(f'xrin_b{c[0]}', 0)

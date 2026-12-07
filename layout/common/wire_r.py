@@ -10,7 +10,7 @@ def nets():
     s = set()
     for v in R.values(): s |= {r[4] for r in v}
     return s
-out = []; worst = []; sup = []
+out = []; worst = []; sup = []; PR = {}
 for net in sorted(nets()):
     P = [p for p in pins if p['net'] == net]
     if len(P) < 2: continue
@@ -57,6 +57,7 @@ for net in sorted(nets()):
     reff = max(Pi[i, i] + Pi[j, j] - 2 * Pi[i, j] for i in pn for j in pn)
     ln = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for l, a, b, w in segs) * U
     worst.append((reff, net, len(P), ln))
+    PR[net] = [dict(inst=p_['inst'], local=p_['local'], R=float(Pi[pn[0], pn[0]] + Pi[pn[i], pn[i]] - 2 * Pi[pn[0], pn[i]])) for i, p_ in enumerate(P)]      # resistance from the first pin (where the port label sits) to each pin
     if net in ('vdda', 'vss'):                                                                      # supply: resistance from the port (first pin, where the top-cell label sits) to every pin
         for i, p_ in enumerate(P): sup.append((net, p_['inst'], Pi[pn[0], pn[0]] + Pi[pn[i], pn[i]] - 2 * Pi[pn[0], pn[i]]))
 worst.sort(reverse=True)
@@ -66,4 +67,5 @@ out += ['', f"supply: resistance from the port to the pins of each block, and th
 for net, inst, r in sorted(sup, key=lambda t: -t[2])[:8]: out.append(f"  {net:5s} -> {inst:12s} {r:6.1f} ohm  {r*IDD*1e3:5.1f} mV")
 for net, inst, r in sup:
     if inst.startswith('xcore'): out.append(f"  {net:5s} -> {inst:12s} {r:6.1f} ohm  {r*IDD*1e3:5.1f} mV   (core)")
+json.dump(PR, open(os.path.join(TOP, 'pex', 'pin_r.json'), 'w'), indent=1)
 open(os.path.join(TOP, 'pex', 'wire_r.txt'), 'w').write('\n'.join(out) + '\n'); print('\n'.join(out[:3]), '\n'.join(out[-22:]))
