@@ -140,7 +140,7 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 | `docs/Amplifier_Project_Documentation.docx`, `.pdf` | Noise results; post-layout noise no longer listed as open |
 | Note | CI run #19 predates `verify-noise`; run the `verify` job again after pushing to get its evidence |
 
-# Update 7: noise versus coupling bank (30 pF run added, corner runs, spec conflict stated)
+## Update 17 (7 Dec 2026): noise versus coupling bank (30 pF run added, corner runs, spec conflict stated)
 
 | File | Change |
 |---|---|
