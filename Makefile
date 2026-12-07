@@ -7,10 +7,10 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: layout-floorplan layout-top layout-pex layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
+.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
-verify: reproduce verify-corners verify-transient verify-mc verify-cload   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
+verify: reproduce verify-corners verify-transient verify-mc verify-cload verify-noise   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
 
 pdk:                                    ## fetch the pinned Sky130 device models
 	@test -d $(PDK_DIR)/.git || (mkdir -p $(dir $(PDK_DIR)) && git clone -q https://github.com/google/skywater-pdk-libs-sky130_fd_pr $(PDK_DIR))
@@ -34,6 +34,9 @@ verify-transient: pdk                   ## code staircase with the real decoder,
 
 verify-cload: pdk                       ## capacitive load 1 fF to 2.2 nF: peaking, step overshoot, THD, enable settling, 3 corners -> results/verify_cload.txt
 	cd v2/sim && python3 verify_cload.py
+
+verify-noise: pdk                      ## noise of the full amplifier: 8 codes x 9 corners, contributions, banks (about 2 minutes) -> results/verify_noise.txt
+	cd v2/sim && python3 verify_noise.py
 
 verify-mc: pdk                          ## Monte Carlo of local mismatch (50 samples) -> results/verify_mc.txt
 	cd v2/sim && python3 verify_mc.py 50
@@ -60,6 +63,9 @@ layout-top:                              ## final top GDS, Magic + KLayout DRC, 
 
 layout-pex: pdk                          ## parasitic extraction of the top and AC simulation next to the schematic -> layout/top/pex/pex_results.txt and pex_tran_results.txt (about 4 minutes + 30 minutes for the transient)
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/pex.sh && python3 layout/common/pex_run.py && python3 layout/common/pex_tran.py
+
+layout-pex-noise: pdk                    ## post-layout noise: schematic / layout / layout + extracted C, needs layout-pex first (about 1 minute) -> layout/top/pex/pex_noise_results.txt
+	python3 layout/common/pex_noise.py
 
 layout-cells:                           ## all sub-block layouts: generate, Magic DRC, KLayout DRC, Netgen LVS + fault tests (about 30 min on 2 cores); needs tools/setup_open_pdks.sh
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/run_all.sh

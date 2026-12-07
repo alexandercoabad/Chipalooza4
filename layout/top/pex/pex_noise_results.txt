@@ -1,0 +1,37 @@
+Post-layout noise (test bench of pex_tb.py, external-capacitor mode, ideal resistors replacing the poly-resistor models, rshunt 1e9, real decoder and level shifters)
+layout + parasitic C = Magic extraction of the final top (C to substrate and coupling C); wire resistance NOT extracted, estimated below
+
+config (code, HP, corner, T, VDD_A, VDD_D) | netlist | peak gain dB | n@100k nV/rtHz | n@peak (at kHz) | n@1k | Vin 20 Hz-20 kHz uV | Vin over -3 dB band uV | fL kHz | fH MHz   (HP = 0: the gain is flat from 10 Hz, no meaningful peak; HP > 0: 100 kHz is on the high-pass slope)
+(0, 0, 'tt', 27, 3.3, 1.8) | schematic | 11.52 | 25.97 | - | 99.01 | 8.54 | 49.90 | 0.0 | 4.47
+(0, 0, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 11.52 | 25.99 | - | 99.36 | 8.57 | 49.92 | 0.0 | 4.47
+(0, 0, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 11.56 | 25.99 | - | 99.36 | 8.57 | 50.01 | 0.0 | 4.47
+(3, 0, 'tt', 27, 3.3, 1.8) | schematic | 17.55 | 18.54 | - | 87.47 | 7.38 | 24.69 | 0.0 | 2.24
+(3, 0, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 17.55 | 18.56 | - | 87.75 | 7.40 | 24.70 | 0.0 | 2.24
+(3, 0, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 17.55 | 18.56 | - | 87.75 | 7.40 | 24.71 | 0.0 | 2.24
+(7, 0, 'tt', 27, 3.3, 1.8) | schematic | 25.67 | 13.20 | - | 80.48 | 6.68 | 11.99 | 0.0 | 0.89
+(7, 0, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 25.67 | 13.23 | - | 80.72 | 6.69 | 12.01 | 0.0 | 0.89
+(7, 0, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 25.67 | 13.23 | - | 80.72 | 6.69 | 12.01 | 0.0 | 0.89
+(0, 0, 'ss', 110, 2.97, 1.62) | schematic | 11.11 | 29.86 | - | 112.41 | 9.71 | 46.38 | 0.0 | 2.82
+(0, 0, 'ss', 110, 2.97, 1.62) | layout, no parasitics | 11.11 | 29.90 | - | 113.04 | 9.76 | 46.42 | 0.0 | 2.82
+(0, 0, 'ss', 110, 2.97, 1.62) | layout + parasitic C | 11.11 | 29.90 | - | 113.04 | 9.76 | 46.49 | 0.0 | 2.82
+(0, 3, 'tt', 27, 3.3, 1.8) | schematic | 11.51 | 29.34 | 23.38 (891 kHz) | 2799.98 | 2306.96 | 48.52 | 125.9 | 4.47
+(0, 3, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 11.50 | 29.40 | 23.44 (891 kHz) | 2830.77 | 2335.20 | 48.65 | 125.9 | 4.47
+(0, 3, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 11.37 | 29.86 | 23.99 (1413 kHz) | 2691.48 | 2222.95 | 47.38 | 125.9 | 3.98
+(7, 3, 'tt', 27, 3.3, 1.8) | schematic | 25.18 | 18.88 | 9.27 (794 kHz) | 2796.69 | 2305.41 | 8.38 | 446.7 | 1.26
+(7, 3, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 25.16 | 18.87 | 9.29 (794 kHz) | 2819.68 | 2327.98 | 8.40 | 446.7 | 1.26
+(7, 3, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 24.86 | 18.77 | 9.72 (708 kHz) | 2680.87 | 2216.06 | 8.97 | 398.1 | 1.26
+(7, 1, 'tt', 27, 3.3, 1.8) | schematic | 23.83 | 68.28 | 9.81 (1585 kHz) | 13939.68 | 11106.86 | 9.59 | 1258.9 | 2.24
+(7, 1, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 23.78 | 68.05 | 9.91 (1585 kHz) | 14082.29 | 11228.59 | 8.51 | 1258.9 | 2.00
+(7, 1, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 22.30 | 65.15 | 11.63 (1413 kHz) | 13304.82 | 10678.79 | 11.59 | 1000.0 | 2.00
+
+wire resistance estimate: thermal noise of the series resistance of CEXT (HP = 0) and the selected input branch added in quadrature at the input
+(0, 0, 'tt', 27, 3.3, 1.8): Rw = 309 ohm -> 2.26 nV/rtHz; layout + C + wire R estimate 26.09 nV/rtHz = +0.5 % against the schematic (25.97); layout + C alone +0.1 % (compared at 100 kHz)
+(3, 0, 'tt', 27, 3.3, 1.8): Rw = 236 ohm -> 1.98 nV/rtHz; layout + C + wire R estimate 18.67 nV/rtHz = +0.7 % against the schematic (18.54); layout + C alone +0.1 % (compared at 100 kHz)
+(7, 0, 'tt', 27, 3.3, 1.8): Rw = 248 ohm -> 2.03 nV/rtHz; layout + C + wire R estimate 13.38 nV/rtHz = +1.3 % against the schematic (13.20); layout + C alone +0.2 % (compared at 100 kHz)
+(0, 0, 'ss', 110, 2.97, 1.62): Rw = 309 ohm -> 2.56 nV/rtHz; layout + C + wire R estimate 30.01 nV/rtHz = +0.5 % against the schematic (29.86); layout + C alone +0.1 % (compared at 100 kHz)
+(0, 3, 'tt', 27, 3.3, 1.8): Rw = 144 ohm -> 1.54 nV/rtHz; layout + C + wire R estimate 24.04 nV/rtHz = +2.8 % against the schematic (23.38); layout + C alone +2.6 % (compared at the gain peak)
+(7, 3, 'tt', 27, 3.3, 1.8): Rw = 83 ohm -> 1.17 nV/rtHz; layout + C + wire R estimate 9.79 nV/rtHz = +5.6 % against the schematic (9.27); layout + C alone +4.8 % (compared at the gain peak)
+(7, 1, 'tt', 27, 3.3, 1.8): Rw = 83 ohm -> 1.17 nV/rtHz; layout + C + wire R estimate 11.69 nV/rtHz = +19.1 % against the schematic (9.81); layout + C alone +18.5 % (compared at the gain peak)
+
+worst: layout + parasitic C + wire R estimate against the schematic +19.1 %
+time 30 s

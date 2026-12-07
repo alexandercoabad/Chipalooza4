@@ -126,3 +126,16 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 ## Update 15 (7 Dec 2026): antenna check, wire resistance, supply drop
 
 - `top_build.sh` runs Magic `antennacheck` on the flat top (0 violations, 100 gate nets). New `layout/common/wire_r.py` and `layout/top/pex/wire_r.txt`: effective resistance of each routed net (worst 256 ohm, supplies to the core 29 / 34 ohm = 14 / 17 mV at 0.487 mA). Electromigration is only compared by current per width (0.8 mA/um on the 0.6 um rails): not a formal check.
+
+## Update 16 (7 Dec 2026): noise
+
+| File | Change |
+|---|---|
+| `v2/sim/verify_noise.py` | New: `.noise` analysis of the full amplifier with the real decoder, level shifters and switched banks (ideal resistors, `.options rshunt=1e9`): input-referred density for 8 codes at 9 corners, 1/f corner, integrated noise 20 Hz to 20 kHz and 10 kHz to 1 MHz, contribution of each device group at 100 kHz (power sum equals the total; Rin equals sqrt(4kT Rin)), bank modes (10/50 pF, 16 pF), cross-check with ideal gate levels (about 2 minutes) |
+| `results/verify_noise.txt`, `.json` | Results: 10.9 to 29.9 nV/rtHz at 100 kHz (limit 35), flicker corner 13 to 32 kHz, 5.5 to 9.7 uVrms from 20 Hz to 20 kHz; with the on-chip 10 pF coupling capacitor the 100 kHz point is on the high-pass slope and reads 68 to 72 nV/rtHz (9.8 nV/rtHz in its own band) |
+| `layout/common/pex_noise.py`, `layout/top/pex/pex_noise_results.txt` | New: noise of the schematic, layout and layout + extracted C netlists; +0.1 to 0.2 % at 100 kHz in external-capacitor mode (+0.5 to +1.3 % with the estimated wire-resistance noise) |
+| `Makefile`, `.github/workflows/ci.yaml` | `make verify-noise` (part of `make verify`, and of the on-demand CI `verify` job), `make layout-pex-noise` |
+| `README.md`, `layout/README.md` | Noise row and notes (including the 10 pF caveat), `verify_noise.py` in the script table, "post-layout noise" removed from the not-done lists |
+| `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Noise and supply-rejection bullets |
+| `docs/Amplifier_Project_Documentation.docx`, `.pdf` | Noise results; post-layout noise no longer listed as open |
+| Note | CI run #19 predates `verify-noise`; run the `verify` job again after pushing to get its evidence |

@@ -1,0 +1,117 @@
+Noise of the complete v2 amplifier, ngspice .noise, real controls and switches, ideal resistors, 100 kohm / 20 pF load, external-capacitor mode (1 uF), 10 Hz to 100 MHz.
+
+A  input-referred noise, all codes, 9 corners (nV/rtHz; spec target 13 to 26, limit 35 at 100 kHz)
+corner | code | gain@100k dB | n@100k | n@10k | n@1k | 1/f corner Hz | fH -3dB MHz | Vin 20Hz-20kHz uV | Vin 10k-1MHz uV | Vout total uVrms | SNR(1 Vpp out, 20Hz-20kHz) dB
+tt 27 C 3.3 V | 0 | 11.52 | 25.97 | 41.44 | 98.99 | 14125 | 4.47 | 8.54 | 24.2 | 212 | 80.8
+tt 27 C 3.3 V | 1 | 13.53 | 23.03 | 38.54 | 94.24 | 15849 | 3.55 | 8.06 | 21.2 | 214 | 79.3
+tt 27 C 3.3 V | 2 | 15.53 | 20.59 | 36.21 | 90.46 | 17783 | 2.82 | 7.68 | 18.7 | 217 | 77.8
+tt 27 C 3.3 V | 3 | 17.54 | 18.54 | 34.34 | 87.46 | 22387 | 2.24 | 7.38 | 16.6 | 221 | 76.1
+tt 27 C 3.3 V | 4 | 19.56 | 16.82 | 32.83 | 85.07 | 25119 | 1.78 | 7.14 | 14.8 | 226 | 74.4
+tt 27 C 3.3 V | 5 | 21.57 | 15.38 | 31.63 | 83.17 | 25119 | 1.41 | 6.95 | 13.2 | 233 | 72.7
+tt 27 C 3.3 V | 6 | 23.59 | 14.21 | 30.68 | 81.67 | 28184 | 1.12 | 6.80 | 11.9 | 245 | 70.9
+tt 27 C 3.3 V | 7 | 25.62 | 13.20 | 29.91 | 80.47 | 31623 | 0.89 | 6.67 | 10.8 | 261 | 69.1
+ss 110 C 2.97 V | 0 | 11.11 | 29.86 | 47.26 | 112.39 | 14125 | 2.82 | 9.71 | 27.9 | 190 | 80.1
+ss 110 C 2.97 V | 1 | 13.02 | 26.55 | 43.97 | 107.01 | 15849 | 2.24 | 9.17 | 24.6 | 192 | 78.7
+ss 110 C 2.97 V | 2 | 14.91 | 23.80 | 41.33 | 102.75 | 17783 | 1.78 | 8.74 | 21.7 | 195 | 77.3
+ss 110 C 2.97 V | 3 | 16.78 | 21.51 | 39.21 | 99.35 | 19953 | 1.41 | 8.40 | 19.4 | 199 | 75.7
+ss 110 C 2.97 V | 4 | 18.61 | 19.58 | 37.52 | 96.65 | 22387 | 1.12 | 8.13 | 17.3 | 203 | 74.2
+ss 110 C 2.97 V | 5 | 20.40 | 17.98 | 36.15 | 94.51 | 25119 | 1.00 | 7.91 | 15.6 | 210 | 72.7
+ss 110 C 2.97 V | 6 | 22.48 | 16.47 | 34.91 | 92.53 | 28184 | 0.79 | 7.71 | 14.0 | 223 | 70.9
+ss 110 C 2.97 V | 7 | 24.23 | 15.34 | 34.04 | 91.17 | 31623 | 0.63 | 7.57 | 12.7 | 237 | 69.3
+ff -40 C 3.63 V | 0 | 11.73 | 22.29 | 34.64 | 81.48 | 12589 | 7.94 | 7.07 | 20.9 | 232 | 82.3
+ff -40 C 3.63 V | 1 | 13.78 | 19.69 | 32.10 | 77.51 | 15849 | 6.31 | 6.66 | 18.3 | 235 | 80.7
+ff -40 C 3.63 V | 2 | 15.85 | 17.52 | 30.07 | 74.35 | 17783 | 5.01 | 6.34 | 16.0 | 238 | 79.1
+ff -40 C 3.63 V | 3 | 17.94 | 15.68 | 28.43 | 71.84 | 19953 | 3.55 | 6.08 | 14.1 | 241 | 77.4
+ff -40 C 3.63 V | 4 | 20.06 | 14.14 | 27.11 | 69.84 | 22387 | 2.82 | 5.87 | 12.5 | 245 | 75.6
+ff -40 C 3.63 V | 5 | 22.20 | 12.83 | 26.05 | 68.26 | 25119 | 2.24 | 5.71 | 11.1 | 250 | 73.8
+ff -40 C 3.63 V | 6 | 24.21 | 11.85 | 25.28 | 67.09 | 28184 | 1.78 | 5.59 | 10.0 | 258 | 72.0
+ff -40 C 3.63 V | 7 | 26.41 | 10.93 | 24.60 | 66.09 | 31623 | 1.41 | 5.48 | 9.0 | 270 | 70.1
+ss -40 C 2.97 V | 0 | 11.39 | 23.53 | 38.72 | 93.98 | 15849 | 3.98 | 8.06 | 21.8 | 171 | 81.5
+ss -40 C 2.97 V | 1 | 13.36 | 20.96 | 36.12 | 89.53 | 17783 | 3.16 | 7.63 | 19.2 | 174 | 80.0
+ss -40 C 2.97 V | 2 | 15.32 | 18.83 | 34.04 | 86.01 | 19953 | 2.24 | 7.28 | 17.0 | 177 | 78.4
+ss -40 C 2.97 V | 3 | 17.28 | 17.05 | 32.38 | 83.20 | 22387 | 1.78 | 7.00 | 15.1 | 181 | 76.8
+ss -40 C 2.97 V | 4 | 19.22 | 15.56 | 31.04 | 80.98 | 25119 | 1.58 | 6.78 | 13.6 | 186 | 75.2
+ss -40 C 2.97 V | 5 | 21.15 | 14.32 | 29.97 | 79.20 | 28184 | 1.26 | 6.61 | 12.2 | 194 | 73.5
+ss -40 C 2.97 V | 6 | 23.32 | 13.23 | 29.05 | 77.64 | 31623 | 1.00 | 6.45 | 11.0 | 207 | 71.6
+ss -40 C 2.97 V | 7 | 25.27 | 12.37 | 28.36 | 76.52 | 31623 | 0.79 | 6.34 | 10.0 | 223 | 69.9
+ff 110 C 3.63 V | 0 | 11.45 | 28.81 | 44.58 | 104.62 | 12589 | 5.01 | 9.08 | 27.1 | 242 | 80.4
+ff 110 C 3.63 V | 1 | 13.45 | 25.48 | 41.33 | 99.51 | 15849 | 3.98 | 8.56 | 23.7 | 244 | 78.9
+ff 110 C 3.63 V | 2 | 15.44 | 22.70 | 38.72 | 95.46 | 17783 | 3.16 | 8.14 | 20.8 | 246 | 77.3
+ff 110 C 3.63 V | 3 | 17.43 | 20.36 | 36.61 | 92.24 | 19953 | 2.51 | 7.81 | 18.4 | 249 | 75.7
+ff 110 C 3.63 V | 4 | 19.43 | 18.39 | 34.92 | 89.68 | 22387 | 2.00 | 7.55 | 16.3 | 253 | 74.1
+ff 110 C 3.63 V | 5 | 21.42 | 16.73 | 33.56 | 87.64 | 25119 | 1.58 | 7.34 | 14.5 | 259 | 72.4
+ff 110 C 3.63 V | 6 | 23.31 | 15.41 | 32.53 | 86.09 | 28184 | 1.26 | 7.18 | 13.1 | 267 | 70.7
+ff 110 C 3.63 V | 7 | 25.27 | 14.24 | 31.66 | 84.80 | 31623 | 1.00 | 7.04 | 11.8 | 280 | 69.0
+sf 110 C 2.97 V | 0 | 11.28 | 29.22 | 45.27 | 106.36 | 12589 | 3.16 | 9.23 | 27.4 | 197 | 80.4
+sf 110 C 2.97 V | 1 | 13.23 | 25.89 | 42.00 | 101.19 | 15849 | 2.51 | 8.70 | 24.1 | 199 | 79.0
+sf 110 C 2.97 V | 2 | 15.18 | 23.11 | 39.38 | 97.10 | 17783 | 2.00 | 8.28 | 21.2 | 202 | 77.5
+sf 110 C 2.97 V | 3 | 17.10 | 20.78 | 37.27 | 93.84 | 19953 | 1.58 | 7.95 | 18.8 | 205 | 75.9
+sf 110 C 2.97 V | 4 | 19.01 | 18.83 | 35.58 | 91.24 | 22387 | 1.26 | 7.68 | 16.7 | 209 | 74.3
+sf 110 C 2.97 V | 5 | 20.90 | 17.18 | 34.22 | 89.18 | 25119 | 1.00 | 7.47 | 15.0 | 216 | 72.7
+sf 110 C 2.97 V | 6 | 22.86 | 15.79 | 33.10 | 87.47 | 28184 | 0.79 | 7.30 | 13.5 | 227 | 71.0
+sf 110 C 2.97 V | 7 | 24.71 | 14.63 | 32.23 | 86.17 | 31623 | 0.63 | 7.16 | 12.2 | 241 | 69.3
+fs -40 C 3.63 V | 0 | 11.68 | 22.65 | 35.89 | 85.37 | 14125 | 7.08 | 7.38 | 21.2 | 225 | 81.9
+fs -40 C 3.63 V | 1 | 13.73 | 20.06 | 33.34 | 81.25 | 15849 | 5.62 | 6.96 | 18.5 | 228 | 80.4
+fs -40 C 3.63 V | 2 | 15.78 | 17.90 | 31.29 | 77.98 | 17783 | 4.47 | 6.63 | 16.3 | 231 | 78.8
+fs -40 C 3.63 V | 3 | 17.86 | 16.09 | 29.65 | 75.37 | 19953 | 3.55 | 6.36 | 14.4 | 235 | 77.1
+fs -40 C 3.63 V | 4 | 19.95 | 14.57 | 28.33 | 73.30 | 22387 | 2.51 | 6.15 | 12.8 | 239 | 75.3
+fs -40 C 3.63 V | 5 | 22.06 | 13.29 | 27.27 | 71.66 | 25119 | 2.00 | 5.99 | 11.4 | 246 | 73.5
+fs -40 C 3.63 V | 6 | 24.10 | 12.28 | 26.47 | 70.42 | 28184 | 1.58 | 5.86 | 10.3 | 255 | 71.7
+fs -40 C 3.63 V | 7 | 26.26 | 11.38 | 25.79 | 69.37 | 31623 | 1.26 | 5.75 | 9.3 | 269 | 69.8
+sf -40 C 3.63 V | 0 | 11.71 | 22.54 | 35.95 | 85.82 | 14125 | 6.31 | 7.41 | 21.0 | 215 | 81.9
+sf -40 C 3.63 V | 1 | 13.76 | 19.94 | 33.39 | 81.68 | 15849 | 5.01 | 6.99 | 18.4 | 218 | 80.4
+sf -40 C 3.63 V | 2 | 15.82 | 17.77 | 31.34 | 78.39 | 17783 | 3.98 | 6.66 | 16.1 | 221 | 78.7
+sf -40 C 3.63 V | 3 | 17.90 | 15.94 | 29.69 | 75.78 | 22387 | 3.16 | 6.39 | 14.2 | 225 | 77.0
+sf -40 C 3.63 V | 4 | 20.00 | 14.40 | 28.37 | 73.70 | 25119 | 2.51 | 6.18 | 12.6 | 229 | 75.2
+sf -40 C 3.63 V | 5 | 22.14 | 13.11 | 27.31 | 72.04 | 28184 | 2.00 | 6.01 | 11.2 | 235 | 73.4
+sf -40 C 3.63 V | 6 | 24.16 | 12.17 | 26.55 | 70.82 | 28184 | 1.58 | 5.89 | 10.2 | 246 | 71.6
+sf -40 C 3.63 V | 7 | 26.34 | 11.26 | 25.87 | 69.77 | 31623 | 1.12 | 5.78 | 9.1 | 260 | 69.7
+fs 110 C 2.97 V | 0 | 11.27 | 29.37 | 45.91 | 108.41 | 14125 | 3.55 | 9.39 | 27.5 | 206 | 80.3
+fs 110 C 2.97 V | 1 | 13.22 | 26.05 | 42.64 | 103.18 | 15849 | 2.82 | 8.86 | 24.2 | 208 | 78.8
+fs 110 C 2.97 V | 2 | 15.16 | 23.29 | 40.01 | 99.02 | 17783 | 2.00 | 8.44 | 21.3 | 210 | 77.3
+fs 110 C 2.97 V | 3 | 17.09 | 20.97 | 37.90 | 95.72 | 19953 | 1.78 | 8.10 | 18.9 | 214 | 75.8
+fs 110 C 2.97 V | 4 | 18.99 | 19.03 | 36.21 | 93.09 | 22387 | 1.41 | 7.83 | 16.9 | 218 | 74.2
+fs 110 C 2.97 V | 5 | 20.87 | 17.40 | 34.85 | 91.00 | 25119 | 1.12 | 7.62 | 15.1 | 225 | 72.6
+fs 110 C 2.97 V | 6 | 22.87 | 15.98 | 33.71 | 89.23 | 28184 | 0.89 | 7.44 | 13.6 | 236 | 70.8
+fs 110 C 2.97 V | 7 | 24.72 | 14.83 | 32.83 | 87.91 | 31623 | 0.71 | 7.30 | 12.3 | 250 | 69.2
+
+n@100k range 10.93 (code 7, ff -40 C) to 29.86 nV/rtHz (code 0, ss 110 C 2.97 V)
+tt, 27 C by code (n@100k): 26.0, 23.0, 20.6, 18.5, 16.8, 15.4, 14.2, 13.2 nV/rtHz for codes 0..7
+worst 1/f corner 31623 Hz; worst integrated input-referred noise 20 Hz-20 kHz 9.71 uVrms; lowest SNR for 1 Vpp output over 20 Hz-20 kHz 69.0 dB
+
+B  contributions to the input-referred density at 100 kHz (nV/rtHz); power sum / total from ngspice in the last column
+code 0, tt 27 C, gain 11.52 dB: total 25.97 | Rin, selected branch 19.99, inverter NMOS 12.14, Rf 10.23, inverter PMOS 4.05, gain switch, selected 2.53, enable header, footer, pull-down 0.39, load resistor 0.21, Cc / Cf bank switches 0.01, decoder and level shifters 0.00, gain switches, others 0.00, Rin, other branches 0.00 | sum/total 1.0004
+      closed forms: sqrt(4kT Rin) = 19.99, Rf referred to the input sqrt(4kT Rin^2/Rf) = 9.81; ngspice: Rin 19.99, Rf 10.23
+code 3, tt 27 C, gain 17.54 dB: total 18.54 | Rin, selected branch 13.51, inverter NMOS 10.87, Rf 4.88, inverter PMOS 3.63, gain switch, selected 2.53, enable header, footer, pull-down 0.35, load resistor 0.19, Cc / Cf bank switches 0.00, decoder and level shifters 0.00, gain switches, others 0.00, Rin, other branches 0.00 | sum/total 1.0006
+      closed forms: sqrt(4kT Rin) = 13.51, Rf referred to the input sqrt(4kT Rin^2/Rf) = 4.48; ngspice: Rin 13.51, Rf 4.88
+code 7, tt 27 C, gain 25.62 dB: total 13.20 | inverter NMOS 10.09, Rin, selected branch 7.44, inverter PMOS 3.37, gain switch, selected 1.79, Rf 1.64, enable header, footer, pull-down 0.33, load resistor 0.18, decoder and level shifters 0.00, Cc / Cf bank switches 0.00, gain switches, others 0.00, Rin, other branches 0.00 | sum/total 1.0009
+      closed forms: sqrt(4kT Rin) = 7.44, Rf referred to the input sqrt(4kT Rin^2/Rf) = 1.36; ngspice: Rin 7.44, Rf 1.64
+code 0, ss 110 C, gain 11.11 dB: total 29.86 | Rin, selected branch 22.58, inverter NMOS 14.04, Rf 11.99, inverter PMOS 4.61, gain switch, selected 4.34, enable header, footer, pull-down 0.63, load resistor 0.39, Cc / Cf bank switches 0.08, decoder and level shifters 0.01, gain switches, others 0.00, Rin, other branches 0.00 | sum/total 1.0000
+      closed forms: sqrt(4kT Rin) = 22.58, Rf referred to the input sqrt(4kT Rin^2/Rf) = 11.09; ngspice: Rin 22.58, Rf 11.99
+
+C  switched banks against the external-capacitor mode (tt, 27 C)
+(the 10 pF and 50 pF coupling capacitors put the high-pass corner at or above 100 kHz, so the comparison is made at the frequency of peak gain and over the -3 dB band, not at 100 kHz)
+code | HP | LP | peak gain dB | at kHz | n@peak nV/rtHz (HP > 0) | n@100k | fL kHz | fH MHz | Vin over -3 dB band uVrms
+0 | 0 | 0 | 11.52 | - | - | 25.97 | 0.0 | 4.47 | 49.9
+0 | 1 | 0 | 11.50 | 1778 | 23.76 | 72.30 | 562.3 | 4.47 | 47.1
+0 | 3 | 0 | 11.51 | 891 | 23.38 | 29.35 | 125.9 | 4.47 | 48.5
+0 | 0 | 3 | 11.52 | - | - | 26.16 | 0.0 | 0.09 | 11.6
+7 | 0 | 0 | 25.67 | - | - | 13.20 | 0.0 | 0.89 | 12.0
+7 | 1 | 0 | 23.82 | 1585 | 9.82 | 68.58 | 1258.9 | 2.24 | 9.6
+7 | 3 | 0 | 25.19 | 794 | 9.27 | 18.90 | 446.7 | 1.26 | 8.4
+7 | 0 | 3 | 25.67 | - | - | 13.22 | 0.0 | 0.10 | 8.0
+
+D  cross-check: decoder and level shifters replaced by ideal DC sources (tt, 27 C) against the real ones
+code | HP | n@peak real | n@peak ideal gates | n@100k real | n@100k ideal gates
+0 | 0 | 48.204 | 48.159 | 25.966 | 25.959
+7 | 0 | 38.045 | 38.019 | 13.202 | 13.196
+0 | 3 | 23.378 | 23.376 | 29.345 | 29.329
+7 | 3 | 9.274 | 9.273 | 18.898 | 18.888
+
+PASS  input-referred noise at 100 kHz <= 35 nV/rtHz at every code and corner (worst 29.86)
+PASS  sum of the contributions equals the ngspice total within 2 %
+PASS  Rin contribution equals sqrt(4kT Rin) within 3 %
+PASS  real decoder and level shifters change the noise by less than 1 % against ideal gate levels (worst 0.093 %)
+PASS  Rf contribution equals sqrt(4kT Rin^2/Rf) within 25 % (closed form assumes infinite loop gain; the deviation grows as the loop gain falls at the high codes)
+time 108 s
+TOTAL: PASS
