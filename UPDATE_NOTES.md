@@ -118,3 +118,7 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 ## Update 13 (7 Dec 2026): post-layout parasitic simulation
 
 - New `layout/common/pex.sh`, `pex_tb.py`, `pex_run.py`, Makefile target `layout-pex`; results in `layout/top/pex/` (`pex_results.txt`, extracted netlists). Schematic, layout without parasitics and layout with extracted parasitic C compared in 17 configurations; the schematic reproduces the xschem result (25.06 dB, 0.41 / 1.40 MHz). Layout + C: peak gain -0.2 to -0.3 dB (-1.5 dB for the 10 pF coupling bank), corners shift by up to 16 % (fL) and 24 % (fH), all within the specification table. Wire resistance not extracted.
+
+## Update 14 (7 Dec 2026): post-layout transient
+
+- New `layout/common/pex_tran.py`, `layout/top/pex/pex_tran_results.txt`: code staircase 0 -> 7 -> 0 with the layout + extracted parasitic C: all codes reached, amplitude 0.19 to 0.42 dB below the schematic, bias within +-41 mV, steady supply current 0.487 mA, peak current at a code change 1.74 mA (schematic 0.98 mA). The test takes about 30 minutes (three 300 us runs).
