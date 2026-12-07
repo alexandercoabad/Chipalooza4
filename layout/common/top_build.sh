@@ -47,6 +47,17 @@ $MAGIC drc.tcl < /dev/null > drc.log 2>&1; grep -h "DRC_COUNT\|RULE" drc.log | s
 $MAGIC gds.tcl < /dev/null > gds.log 2>&1
 klayout -b -r $PDK_ROOT/sky130A/libs.tech/klayout/drc/sky130A_mr.drc -rd input=$D.gds -rd topcell=$D -rd report=klayout_$D.lyrdb -rd feol=true -rd beol=true -rd offgrid=true -rd thr=4 > klayout.log 2>&1
 echo "KLayout sky130A_mr.drc of the Magic-written GDS: $(grep -c '<item>' klayout_$D.lyrdb) items"
+cat > ant.tcl <<'T'
+load chipalooza_v2_amp
+select top cell
+flatten -nolabels chipalooza_v2_flat
+load chipalooza_v2_flat
+select top cell
+extract all
+antennacheck
+quit -noprompt
+T
+$MAGIC ant.tcl < /dev/null > ant.log 2>&1; echo "Magic antennacheck (flat top): $(grep -ci 'violation' ant.log) violation lines, $(grep -o '[0-9]* gates analyzed' ant.log)" | tee ant.txt
 cp $D.gds klayout_$D.lyrdb $T/
 lvs() {   # $1 = tag, $2 = reference netlist
   $MAGIC ext.tcl < /dev/null > ext_$1.log 2>&1; cp ${D}_ext.spice ext_$1.spice
@@ -64,5 +75,5 @@ for ft in open:in open:out open:vdda open:xcc_cm2 open:xcf_fm3 short:in:out shor
 # connectivity check instead: capm - via3 - metal4 - via4 - metal5; the 64 plates must form 4 top-plate nets (cc: cm1..cm3, cf: common top)
 echo "GDS connectivity (KLayout): $(python3 -I "$HERE/gds_conn.py" $D.gds)" | tee -a lvs.log
 cp good.mag $D.mag; $MAGIC ext.tcl < /dev/null > ext.log 2>&1
-cp ${D}_ext.spice $L/$D/${D}_ext.spice; cp lvs_good.out $L/$D/lvs.out; cp lvs_good.out.wcheck $L/$D/lvs.out.wcheck; cp lvs.log $L/$D/lvs.log; cp drc.log $T/magic_drc.log
+cp ${D}_ext.spice $L/$D/${D}_ext.spice; cp lvs_good.out $L/$D/lvs.out; cp lvs_good.out.wcheck $L/$D/lvs.out.wcheck; cp lvs.log $L/$D/lvs.log; cp drc.log $T/magic_drc.log; cp ant.txt $T/magic_antenna.txt
 exit $rc

@@ -1,0 +1,1 @@
+Magic antennacheck (flat top): 0 violation lines, 100 gates analyzed

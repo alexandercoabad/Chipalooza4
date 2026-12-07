@@ -122,3 +122,7 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 ## Update 14 (7 Dec 2026): post-layout transient
 
 - New `layout/common/pex_tran.py`, `layout/top/pex/pex_tran_results.txt`: code staircase 0 -> 7 -> 0 with the layout + extracted parasitic C: all codes reached, amplitude 0.19 to 0.42 dB below the schematic, bias within +-41 mV, steady supply current 0.487 mA, peak current at a code change 1.74 mA (schematic 0.98 mA). The test takes about 30 minutes (three 300 us runs).
+
+## Update 15 (7 Dec 2026): antenna check, wire resistance, supply drop
+
+- `top_build.sh` runs Magic `antennacheck` on the flat top (0 violations, 100 gate nets). New `layout/common/wire_r.py` and `layout/top/pex/wire_r.txt`: effective resistance of each routed net (worst 256 ohm, supplies to the core 29 / 34 ohm = 14 / 17 mV at 0.487 mA). Electromigration is only compared by current per width (0.8 mA/um on the 0.6 um rails): not a formal check.
