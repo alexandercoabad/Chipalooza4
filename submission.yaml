@@ -27,13 +27,13 @@ long-description: |
   a switched feedback-capacitor bank (1, 4, 16 pF) for the low-pass corner, an external coupling-capacitor pin (CEXT), and a power-down enable.
   Controls: GAIN[2:0], HP[1:0], LP[1:0], EN, driven at 1.8 V and level-shifted on chip to 3.3 V.
 
-  Status: schematic and pre-layout simulation. See README.md for the verification table (spec table over 9 PVT corners with the real controls,
+  Status: schematic and layout done (top cell DRC clean, LVS match, post-layout AC and transient simulation with extracted capacitance, see layout/README.md). See README.md for the verification table (spec table over 9 PVT corners with the real controls,
   code staircase, mismatch Monte Carlo, capacitive load) and docs/ for the proposal and review summary. Test plan: docs/ (proposal, section on testing).
 
   Known limitation: supply rejection is weak (PSRR 2.8 to 4.8 dB, 100 Hz to 10 MHz, all codes and corners, simulated with an ideal supply), as usual for a
   single-stage self-biased inverter. The amplifier needs a clean or regulated VDD_A. It is not one of the verified specification rows; see README.md.
 
-# Deliverables of the layout stage; these files do not exist yet (no layout), each glob must match exactly one file when they do.
+# Deliverables of the layout stage: the GDS exists (final/gds/chipalooza_v2_amp.gds, a copy of layout/top/chipalooza_v2_amp.gds); LEF and header do not exist yet.
 gds-path: final/gds/*.gds
 lef-path: final/lef/*.lef
 header-path: final/vh/*.vh

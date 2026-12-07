@@ -44,10 +44,10 @@ Click a cell name to see its picture (`render/img/`, made by `common/render.py` 
 - **The control block `v2_ctl`** (decoder plus 15 level shifters, 266 devices, flat): the router did not converge (1 unresolved conflict after 60 000 iterations, about 45 minutes, 977 um wide, no usable layout). Its parts
   (`v2_decoder`, `v2_lvlup`, `v2_lvlup_en`) are laid out individually; a version without the decoder (the 152 level-shifter devices) was started but not finished.
 - **Top cell LVS is from Magic's extraction of the `.mag` files, not from the GDS**: Magic cannot connect a MiM capacitor from a GDS (the via3 cuts inside `capm` are read as plain vias), so a flat GDS read-back gives 64 unconnected top plates. The GDS gets an independent KLayout connectivity check instead (`common/gds_conn.py`: the 64 plates form 4 top-plate nets). The block `.mag` files refer to PDK-cell children in `layout/<cell>/build/`, which is gitignored: the GDS files are the deliverable, and `run_all.sh` rebuilds the children (same seed, identical GDS).
-- **No parasitic extraction or post-layout simulation.**
+- **Post-layout simulation has the extracted capacitance only**, not the wire resistance (estimated separately, see below); no post-layout noise run.
 - **Cell shapes**: the row generator makes long strips (`v2_core_fets` 427 um, `v2_decoder` 424 um). The capacitor banks are split into a switch cell and a 2-D capacitor array (`v2_cc_sw` + `v2_cc_caps`, `v2_cf_sw` + `v2_cf_caps`, made by `common/gen_caps.py`); the old one-piece `v2_cc_bank` (1137 um strip) and `v2_cf_bank` stay as they were.
   The capacitors are not arranged for matching (no common centroid).
-- **The `v2_core` resistor Rf and the Rin resistors are separate cells** (`v2_rf`, `v2_rin_res`), and the Rin switches are `v2_rin_sw`; the core transistors are `v2_core_fets`. Reassembling them is part of the missing top cell.
+- **The `v2_core` resistor Rf and the Rin resistors are separate cells** (`v2_rf`, `v2_rin_res`), and the Rin switches are `v2_rin_sw`; the core transistors are `v2_core_fets`. They are reassembled in the top cell.
 
 ## Top cell (placed, routed and checked)
 

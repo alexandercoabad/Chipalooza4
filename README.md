@@ -5,7 +5,7 @@
 Self-biased CMOS inverter amplifier with a switched input-resistor bank (8 gain codes),
 a switched on-chip coupling-capacitor bank (off / 10 / 30 / 50 pF, external capacitor on CEXT),
 a switched feedback-capacitor bank (0 / 1 / 4 / 16 pF) and an enable. 3.3 V analog supply.
-The proposal and the schematic review summary are in `docs/`. Status: schematic stage; all v2 results are pre-layout schematic simulation.
+The proposal and the schematic review summary are in `docs/`. Status: schematic and layout done. The v2 results below are schematic simulations; the top-cell layout (0.24 mm2, Sky130A) is DRC clean (Magic and KLayout), matches the schematic in LVS (17 injected faults detected) and has been simulated with extracted parasitic capacitance (AC and transient): see `layout/README.md`.
 
 **Note on the proposal document.** `docs/Chipalooza_Challenge4_proposal.docx` is the document as submitted for the proposal review and is deliberately not updated. Where its numbers differ from the results in this repository (gain step, gain error, upper corner at the top code, power-down current), the repository and `docs/Chipalooza_4_Schematic_Review_Summary.docx` are current; the differences are listed in the summary's "Changes since the proposal" section.
 
@@ -22,12 +22,13 @@ The proposal and the schematic review summary are in `docs/`. Status: schematic 
 | `netlist/schematic/` | `chipalooza_v2_amp.spice`, the xschem SPICE netlist of the top cell (made by `make schematic-netlist`; the input of the LVS at the layout stage) |
 | `scripts/` | `gen_v2_xschem.py` (generates the schematics), `check_v2_xschem.py` (compares them with the simulated netlist), `run_xschem_sim.py` (netlists the testbench with xschem and simulates it) |
 | `submission.yaml` | Submission description of the template; slot size is TBD (Sky130 slot sizes not published) |
-| `layout/` | Sub-block layouts (Magic, Sky130A): 16 cells (switches, 1.8 V logic, level shifters, decoder, core transistors, Rin and Rf resistors, both cap banks), all Magic and KLayout DRC clean with Netgen LVS match and fault tests detected (`make layout-cells`). Not yet: the control block as one cell, the top cell, extraction. See `layout/README.md`. |
+| `layout/` | Sub-block layouts (Magic, Sky130A): 20 cells (switches, 1.8 V logic, level shifters, decoder, core transistors, Rin and Rf resistors, 1-D and 2-D capacitor banks), all Magic and KLayout DRC clean with Netgen LVS match and fault tests detected (`make layout-cells`); the top cell `layout/top/chipalooza_v2_amp.gds` (floorplan, router, Magic-written GDS; `make layout-floorplan layout-top`); parasitic extraction and post-layout AC and transient simulation (`make layout-pex`). Method, results and open points: `layout/README.md`. |
 | `tools/` | `setup_open_pdks.sh`: builds Magic and the Sky130A PDK from pinned commits (from the dsm_adc entry) |
-| `final/`, `floorplan/`, `verification/{drc,lvs}/`, `netlist/{layout,pex}/`, `render/img/` | Template folders for the layout stage, empty so far (no layout yet) |
+| `final/gds/` | Copy of the final top GDS (`chipalooza_v2_amp.gds`). No LEF or header (`final/lef`, `final/vh`) yet |
+| `floorplan/`, `verification/{drc,lvs}/`, `netlist/{layout,pex}/`, `render/img/` | Template folders; the top-cell results are in `layout/top/` (DRC, LVS, `pex/`) and the pictures in `render/img/top_*.png` |
 | `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` and `xschem` (`make xschem-sim`, the xschem netlist simulated in ngspice) on every push and `verify` on demand |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
-| `docs/` | `Chipalooza_Challenge4_proposal.docx` (proposal as submitted, not updated) and `Chipalooza_4_Schematic_Review_Summary.docx` (summary for the schematic design review, current numbers) |
+| `docs/` | `Chipalooza_Challenge4_proposal.docx` (proposal as submitted, not updated) and `Chipalooza_4_Schematic_Review_Summary.docx` (summary for the schematic design review, current numbers) and `Amplifier_Project_Documentation.docx` (project documentation: architecture, results, layout, post-layout simulation, limitations) |
 
 **Template.** The folder layout follows the IHP example template of rule 18 (`simi1505/sg13cmos5l_chipalooza_analog_project`) where there is something to put in it:
 `schematic/xschem`, `testbenches/xschem`, `netlist/`, `scripts/`, `final/`, `layout/`, `floorplan/`, `verification/`, `render/` and `submission.yaml`. That template is specific to
@@ -45,9 +46,9 @@ Code = `ui_in[1:0]`. From the schematic: 00 = no parallel resistor (300 kohm fee
 Measured by an independent tester at 100 kHz, 20 mVpp in: 637, 222, 151, 340 mV for codes 0 to 3
 (30.1, 20.9, 17.6, 24.6 dB), which follows the order of the effective feedback resistances.
 
-## Verification status (pre-layout)
+## Verification status (schematic level; layout checks in `layout/README.md`)
 
-All checks below are schematic-level (ngspice, Sky130 models); there is no layout, DRC, LVS or post-layout simulation yet. `make reproduce` runs the quick ones, `make verify` everything.
+All checks below are schematic-level (ngspice, Sky130 models); the layout, DRC, LVS and post-layout simulation results are in `layout/README.md` and `layout/top/`. `make reproduce` runs the quick ones, `make verify` everything.
 
 | Check | Result | Where |
 |---|---|---|
@@ -75,7 +76,7 @@ Notes on `verify_corners.py` (all 13 rows pass):
 - Run #19 (manual, `make verify`): `verify` passed in 10 min 20 s, 13/13 spec rows, code staircase, Monte Carlo and capacitive-load sweep; its `verify_*` result files are identical to the committed `results/verify_*` (text identical, JSON within 2e-15 relative): https://github.com/alexandercoabad/Chipalooza4/actions/runs/47323477712
 - Copies of both run summaries are in `docs/ci/` (`run_18_reproduce_xschem.pdf`, `run_19_verify.pdf`). GitHub deletes run logs and artifacts after about 90 days; the committed `results/` files are the lasting record.
 
-Not covered, and not claimed: resistor and capacitor mismatch (the ngspice poly-resistor and MiM models carry no local mismatch), 1.8 V-device mismatch, supply sequencing, ESD, layout parasitics.
+Not covered, and not claimed: resistor and capacitor mismatch (the ngspice poly-resistor and MiM models carry no local mismatch), 1.8 V-device mismatch, supply sequencing, ESD, wire resistance in the post-layout netlist (parasitic capacitance only), post-layout noise.
 
 ## Requirements
 
@@ -137,4 +138,4 @@ The 1.8 V controls are decoded in the 1.8 V domain and shifted to the 3.3 V anal
 - Over 53 process, supply and temperature conditions all 15 control patterns give correct levels (within 1 % of VDD_A of the rails). Input-to-output delay 0.76 to 2.84 ns (decoder devices 0.25 um, branch switches of codes 6 and 7 at 16/48 um).
 - Static supply current: VDD_A at most 96 nA. With the decoder devices at 0.25 um the VDD_D current with EN = 0 is at most 9.0 nA over the 53 conditions (`results/ctl_corners.txt`; 0.1 nA typical at 27 C, 3.3 nA at ff 110 C) and 7.8 nA in the spec-table corners (`results/verify_corners.txt`); at most 12.1 nA over all patterns. The power-down limit in the proposal (1 uA) therefore holds for VDD_A and VDD_D in every simulated condition. The 0.15 um version gave up to 7.6 uA at fs 110 C (`results/ctl_leak_study.txt`).
 - With the real controls and switched capacitor banks the gain is at most 0.17 dB below the ideal-control netlist and the corner frequencies are within one grid step. The Cc switches must sit between the input and the capacitor: on the capacitor-to-virtual-ground side, a 4/12 µm switch cost 1.5 dB at the top code (its on-resistance adds to the 3 kΩ branch) and a large one cost 0.5 dB at 10 pF (off-switch junction capacitance on the virtual ground).
-- Not done: layout, LVS, post-layout simulation, large-signal (THD) effect of the switches, supply sequencing, ESD. Area is not extracted (rough estimate in the review notes).
+- Layout, LVS and post-layout simulation of the whole amplifier were done later (`layout/README.md`). Not done: large-signal (THD) effect of the switches, supply sequencing, ESD. Area is not extracted (rough estimate in the review notes).
