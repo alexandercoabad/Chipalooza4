@@ -7,7 +7,7 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: layout-floorplan layout-top layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
+.PHONY: layout-floorplan layout-top layout-pex layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
@@ -57,6 +57,9 @@ layout-floorplan:                        ## placed and routed top cell (layout/t
 
 layout-top:                              ## final top GDS, Magic + KLayout DRC, LVS with fault tests (about 30 s); run after layout-floorplan
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/top_build.sh
+
+layout-pex: pdk                          ## parasitic extraction of the top and AC simulation next to the schematic -> layout/top/pex/pex_results.txt (about 4 minutes)
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/pex.sh && python3 layout/common/pex_run.py
 
 layout-cells:                           ## all sub-block layouts: generate, Magic DRC, KLayout DRC, Netgen LVS + fault tests (about 30 min on 2 cores); needs tools/setup_open_pdks.sh
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/run_all.sh

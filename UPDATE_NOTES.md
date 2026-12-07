@@ -114,3 +114,7 @@ Not re-run: the xschem netlist simulation (`run_xschem_sim.py`; xschem is not av
 ## Update 12 (7 Dec 2026): feedback resistor moved left
 
 - `floorplan.py`: the tall Rf column now sits 5 um (`RF_X`) from the nearest block instead of 25 um right of the widest row. Die 549 -> 529 um wide (0.248 -> 0.239 mm2; GDS 518 x 454 um = 0.235 mm2). Same checks as Update 11: DRC 0 / 0, LVS match, 17/17 negative tests, 4 top-plate nets.
+
+## Update 13 (7 Dec 2026): post-layout parasitic simulation
+
+- New `layout/common/pex.sh`, `pex_tb.py`, `pex_run.py`, Makefile target `layout-pex`; results in `layout/top/pex/` (`pex_results.txt`, extracted netlists). Schematic, layout without parasitics and layout with extracted parasitic C compared in 17 configurations; the schematic reproduces the xschem result (25.06 dB, 0.41 / 1.40 MHz). Layout + C: peak gain -0.2 to -0.3 dB (-1.5 dB for the 10 pF coupling bank), corners shift by up to 16 % (fL) and 24 % (fH), all within the specification table. Wire resistance not extracted.
