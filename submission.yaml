@@ -30,6 +30,8 @@ long-description: |
   Status: schematic and layout done (top cell DRC clean, LVS match, post-layout AC and transient simulation with extracted capacitance, see layout/README.md). See README.md for the verification table (spec table over 9 PVT corners with the real controls,
   code staircase, mismatch Monte Carlo, capacitive load) and docs/ for the proposal and review summary. Test plan: docs/ (proposal, section on testing).
 
+  Noise specification: the 35 nV/sqrt(Hz) limit is unchanged. As confirmed by the challenge organizer (Tim Edwards, 7 Dec 2026), for the on-chip coupling settings (10, 30, 50 pF) it is evaluated at the frequency of peak gain; for the external-capacitor mode at 100 kHz. Results: external-capacitor mode 10.9 to 29.9 nV/sqrt(Hz) at 100 kHz; on-chip banks at most 28.0 (schematic) and 29.4 (post-layout) nV/sqrt(Hz) at the gain peak. See README.md (Noise note).
+
   Known limitation: supply rejection is weak (PSRR 2.8 to 4.8 dB, 100 Hz to 10 MHz, all codes and corners, simulated with an ideal supply), as usual for a
   single-stage self-biased inverter. The amplifier needs a clean or regulated VDD_A. It is not one of the verified specification rows; see README.md.
 
