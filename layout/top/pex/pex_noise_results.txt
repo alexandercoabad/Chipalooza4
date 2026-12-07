@@ -5,68 +5,68 @@ config (code, HP, corner, T, VDD_A, VDD_D) | netlist | peak gain dB | n@100k nV/
 (0, 0, 'tt', 27, 3.3, 1.8) | schematic | 11.52 | 25.97 | - | 99.01 | 8.54 | 49.90 | 0.0 | 4.47
 (0, 0, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 11.52 | 25.99 | - | 99.36 | 8.57 | 49.92 | 0.0 | 4.47
 (0, 0, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 11.56 | 25.99 | - | 99.36 | 8.57 | 50.01 | 0.0 | 4.47
-(0, 0, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 11.52 | 26.10 | - | 99.66 | 8.60 | 47.59 | 0.0 | 3.98
+(0, 0, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 11.50 | 26.10 | - | 99.46 | 8.58 | 47.60 | 0.0 | 3.98
 (3, 0, 'tt', 27, 3.3, 1.8) | schematic | 17.55 | 18.54 | - | 87.47 | 7.38 | 24.69 | 0.0 | 2.24
 (3, 0, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 17.55 | 18.56 | - | 87.75 | 7.40 | 24.70 | 0.0 | 2.24
 (3, 0, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 17.55 | 18.56 | - | 87.75 | 7.40 | 24.71 | 0.0 | 2.24
-(3, 0, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 17.48 | 18.65 | - | 88.00 | 7.43 | 24.85 | 0.0 | 2.24
+(3, 0, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 17.46 | 18.65 | - | 87.84 | 7.41 | 24.86 | 0.0 | 2.24
 (7, 0, 'tt', 27, 3.3, 1.8) | schematic | 25.67 | 13.20 | - | 80.48 | 6.68 | 11.99 | 0.0 | 0.89
 (7, 0, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 25.67 | 13.23 | - | 80.72 | 6.69 | 12.01 | 0.0 | 0.89
 (7, 0, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 25.67 | 13.23 | - | 80.72 | 6.69 | 12.01 | 0.0 | 0.89
-(7, 0, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 25.44 | 13.35 | - | 80.98 | 6.72 | 12.12 | 0.0 | 0.89
+(7, 0, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 25.39 | 13.35 | - | 80.83 | 6.71 | 12.12 | 0.0 | 0.89
 (0, 0, 'ss', 110, 2.97, 1.62) | schematic | 11.11 | 29.86 | - | 112.41 | 9.71 | 46.38 | 0.0 | 2.82
 (0, 0, 'ss', 110, 2.97, 1.62) | layout, no parasitics | 11.11 | 29.90 | - | 113.04 | 9.76 | 46.42 | 0.0 | 2.82
 (0, 0, 'ss', 110, 2.97, 1.62) | layout + parasitic C | 11.11 | 29.90 | - | 113.04 | 9.76 | 46.49 | 0.0 | 2.82
-(0, 0, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 11.07 | 30.02 | - | 113.14 | 9.77 | 46.70 | 0.0 | 2.82
+(0, 0, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 11.06 | 30.01 | - | 112.95 | 9.76 | 46.71 | 0.0 | 2.82
 (0, 3, 'tt', 27, 3.3, 1.8) | schematic | 11.51 | 29.34 | 23.38 (891 kHz) | 2799.98 | 2306.96 | 48.52 | 125.9 | 4.47
 (0, 3, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 11.50 | 29.40 | 23.44 (891 kHz) | 2830.77 | 2335.20 | 48.65 | 125.9 | 4.47
 (0, 3, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 11.37 | 29.86 | 23.99 (1413 kHz) | 2691.48 | 2222.95 | 47.38 | 125.9 | 3.98
-(0, 3, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 11.26 | 30.10 | 24.26 (1413 kHz) | 2691.13 | 2222.92 | 48.05 | 112.2 | 3.98
+(0, 3, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 11.25 | 30.10 | 24.27 (1413 kHz) | 2686.34 | 2217.98 | 48.06 | 112.2 | 3.98
 (7, 3, 'tt', 27, 3.3, 1.8) | schematic | 25.18 | 18.88 | 9.27 (794 kHz) | 2796.69 | 2305.41 | 8.38 | 446.7 | 1.26
 (7, 3, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 25.16 | 18.87 | 9.29 (794 kHz) | 2819.68 | 2327.98 | 8.40 | 446.7 | 1.26
 (7, 3, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 24.86 | 18.77 | 9.72 (708 kHz) | 2680.87 | 2216.06 | 8.97 | 398.1 | 1.26
-(7, 3, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 24.35 | 18.98 | 10.07 (708 kHz) | 2679.95 | 2215.66 | 9.29 | 398.1 | 1.26
+(7, 3, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 24.31 | 18.98 | 10.09 (708 kHz) | 2675.19 | 2210.74 | 9.31 | 398.1 | 1.26
 (7, 1, 'tt', 27, 3.3, 1.8) | schematic | 23.83 | 68.28 | 9.81 (1585 kHz) | 13939.68 | 11106.86 | 9.59 | 1258.9 | 2.24
 (7, 1, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 23.78 | 68.05 | 9.91 (1585 kHz) | 14082.29 | 11228.59 | 8.51 | 1258.9 | 2.00
 (7, 1, 'tt', 27, 3.3, 1.8) | layout + parasitic C | 22.30 | 65.15 | 11.63 (1413 kHz) | 13304.82 | 10678.79 | 11.59 | 1000.0 | 2.00
-(7, 1, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 21.81 | 65.20 | 12.07 (1413 kHz) | 13300.33 | 10689.65 | 10.76 | 1000.0 | 1.78
+(7, 1, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 21.74 | 65.19 | 12.09 (1413 kHz) | 13276.68 | 10665.90 | 10.79 | 1000.0 | 1.78
 (0, 3, 'ss', 110, 2.97, 1.62) | schematic | 11.03 | 33.72 | 27.32 (631 kHz) | 3147.65 | 2052.46 | 44.71 | 112.2 | 2.82
 (0, 3, 'ss', 110, 2.97, 1.62) | layout, no parasitics | 11.02 | 33.82 | 27.40 (631 kHz) | 3176.95 | 2218.43 | 44.85 | 112.2 | 2.82
 (0, 3, 'ss', 110, 2.97, 1.62) | layout + parasitic C | 10.83 | 34.35 | 28.14 (708 kHz) | 3024.23 | 2098.04 | 46.25 | 112.2 | 2.82
-(0, 3, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 10.72 | 34.62 | 28.45 (708 kHz) | 3017.53 | 2121.20 | 46.77 | 112.2 | 2.82
+(0, 3, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 10.71 | 34.62 | 28.45 (708 kHz) | 3012.83 | 2117.07 | 46.78 | 112.2 | 2.82
 (0, 2, 'ss', 110, 2.97, 1.62) | schematic | 11.00 | 39.45 | 27.34 (794 kHz) | 5219.38 | 2765.55 | 44.12 | 199.5 | 2.82
 (0, 2, 'ss', 110, 2.97, 1.62) | layout, no parasitics | 10.98 | 39.55 | 27.48 (794 kHz) | 5259.09 | 3059.44 | 44.33 | 199.5 | 2.82
 (0, 2, 'ss', 110, 2.97, 1.62) | layout + parasitic C | 10.61 | 40.14 | 28.99 (794 kHz) | 5005.77 | 2890.04 | 47.06 | 177.8 | 2.82
-(0, 2, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 10.50 | 40.41 | 29.34 (794 kHz) | 4993.51 | 2944.47 | 47.66 | 177.8 | 2.82
+(0, 2, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 10.49 | 40.41 | 29.35 (794 kHz) | 4985.73 | 2938.75 | 47.67 | 177.8 | 2.82
 (7, 3, 'ss', 110, 2.97, 1.62) | schematic | 23.66 | 21.78 | 11.77 (562 kHz) | 3143.16 | 2051.06 | 9.33 | 354.8 | 1.00
 (7, 3, 'ss', 110, 2.97, 1.62) | layout, no parasitics | 23.65 | 21.78 | 11.79 (562 kHz) | 3163.48 | 2211.48 | 9.35 | 354.8 | 1.00
 (7, 3, 'ss', 110, 2.97, 1.62) | layout + parasitic C | 23.38 | 21.69 | 12.13 (562 kHz) | 3011.45 | 2091.45 | 9.97 | 316.2 | 1.00
-(7, 3, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 22.94 | 21.92 | 12.50 (562 kHz) | 3004.02 | 2114.18 | 10.28 | 316.2 | 1.00
+(7, 3, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 22.90 | 21.92 | 12.52 (562 kHz) | 2999.34 | 2110.06 | 9.53 | 316.2 | 0.89
 
 wire resistance: netlist result (layout + C + wire R) against the schematic, and the earlier estimate (thermal noise of the series resistance of CEXT and the selected input branch added in quadrature at the input)
-(0, 0, 'tt', 27, 3.3, 1.8): layout + C + wire R 26.10 nV/rtHz = +0.5 % against the schematic (25.97); gain peak 11.52 dB against 11.52 (compared at 100 kHz)
-(3, 0, 'tt', 27, 3.3, 1.8): layout + C + wire R 18.65 nV/rtHz = +0.6 % against the schematic (18.54); gain peak 17.48 dB against 17.55 (compared at 100 kHz)
-(7, 0, 'tt', 27, 3.3, 1.8): layout + C + wire R 13.35 nV/rtHz = +1.1 % against the schematic (13.20); gain peak 25.44 dB against 25.67 (compared at 100 kHz)
-(0, 0, 'ss', 110, 2.97, 1.62): layout + C + wire R 30.02 nV/rtHz = +0.5 % against the schematic (29.86); gain peak 11.07 dB against 11.11 (compared at 100 kHz)
-(0, 3, 'tt', 27, 3.3, 1.8): layout + C + wire R 24.26 nV/rtHz = +3.8 % against the schematic (23.38); gain peak 11.26 dB against 11.51 (compared at the gain peak)
-(7, 3, 'tt', 27, 3.3, 1.8): layout + C + wire R 10.07 nV/rtHz = +8.6 % against the schematic (9.27); gain peak 24.35 dB against 25.18 (compared at the gain peak)
-(7, 1, 'tt', 27, 3.3, 1.8): layout + C + wire R 12.07 nV/rtHz = +23.0 % against the schematic (9.81); gain peak 21.81 dB against 23.83 (compared at the gain peak)
-(0, 3, 'ss', 110, 2.97, 1.62): layout + C + wire R 28.45 nV/rtHz = +4.1 % against the schematic (27.32); gain peak 10.72 dB against 11.03 (compared at the gain peak)
-(0, 2, 'ss', 110, 2.97, 1.62): layout + C + wire R 29.34 nV/rtHz = +7.3 % against the schematic (27.34); gain peak 10.50 dB against 11.00 (compared at the gain peak)
-(7, 3, 'ss', 110, 2.97, 1.62): layout + C + wire R 12.50 nV/rtHz = +6.2 % against the schematic (11.77); gain peak 22.94 dB against 23.66 (compared at the gain peak)
-worst, netlist with wire R: +23.0 %
+(0, 0, 'tt', 27, 3.3, 1.8): layout + C + wire R 26.10 nV/rtHz = +0.5 % against the schematic (25.97); gain peak 11.50 dB against 11.52 (compared at 100 kHz)
+(3, 0, 'tt', 27, 3.3, 1.8): layout + C + wire R 18.65 nV/rtHz = +0.6 % against the schematic (18.54); gain peak 17.46 dB against 17.55 (compared at 100 kHz)
+(7, 0, 'tt', 27, 3.3, 1.8): layout + C + wire R 13.35 nV/rtHz = +1.1 % against the schematic (13.20); gain peak 25.39 dB against 25.67 (compared at 100 kHz)
+(0, 0, 'ss', 110, 2.97, 1.62): layout + C + wire R 30.01 nV/rtHz = +0.5 % against the schematic (29.86); gain peak 11.06 dB against 11.11 (compared at 100 kHz)
+(0, 3, 'tt', 27, 3.3, 1.8): layout + C + wire R 24.27 nV/rtHz = +3.8 % against the schematic (23.38); gain peak 11.25 dB against 11.51 (compared at the gain peak)
+(7, 3, 'tt', 27, 3.3, 1.8): layout + C + wire R 10.09 nV/rtHz = +8.8 % against the schematic (9.27); gain peak 24.31 dB against 25.18 (compared at the gain peak)
+(7, 1, 'tt', 27, 3.3, 1.8): layout + C + wire R 12.09 nV/rtHz = +23.2 % against the schematic (9.81); gain peak 21.74 dB against 23.83 (compared at the gain peak)
+(0, 3, 'ss', 110, 2.97, 1.62): layout + C + wire R 28.45 nV/rtHz = +4.2 % against the schematic (27.32); gain peak 10.71 dB against 11.03 (compared at the gain peak)
+(0, 2, 'ss', 110, 2.97, 1.62): layout + C + wire R 29.35 nV/rtHz = +7.3 % against the schematic (27.34); gain peak 10.49 dB against 11.00 (compared at the gain peak)
+(7, 3, 'ss', 110, 2.97, 1.62): layout + C + wire R 12.52 nV/rtHz = +6.4 % against the schematic (11.77); gain peak 22.90 dB against 23.66 (compared at the gain peak)
+worst, netlist with wire R: +23.2 %
 
 earlier estimate: thermal noise of the series resistance of CEXT (HP = 0) and the selected input branch added in quadrature at the input
 (0, 0, 'tt', 27, 3.3, 1.8): Rw = 309 ohm -> 2.26 nV/rtHz; layout + C + wire R estimate 26.09 nV/rtHz = +0.5 % against the schematic (25.97); layout + C alone +0.1 % (compared at 100 kHz)
-(3, 0, 'tt', 27, 3.3, 1.8): Rw = 236 ohm -> 1.98 nV/rtHz; layout + C + wire R estimate 18.67 nV/rtHz = +0.7 % against the schematic (18.54); layout + C alone +0.1 % (compared at 100 kHz)
-(7, 0, 'tt', 27, 3.3, 1.8): Rw = 248 ohm -> 2.03 nV/rtHz; layout + C + wire R estimate 13.38 nV/rtHz = +1.3 % against the schematic (13.20); layout + C alone +0.2 % (compared at 100 kHz)
+(3, 0, 'tt', 27, 3.3, 1.8): Rw = 248 ohm -> 2.03 nV/rtHz; layout + C + wire R estimate 18.67 nV/rtHz = +0.7 % against the schematic (18.54); layout + C alone +0.1 % (compared at 100 kHz)
+(7, 0, 'tt', 27, 3.3, 1.8): Rw = 259 ohm -> 2.07 nV/rtHz; layout + C + wire R estimate 13.39 nV/rtHz = +1.4 % against the schematic (13.20); layout + C alone +0.2 % (compared at 100 kHz)
 (0, 0, 'ss', 110, 2.97, 1.62): Rw = 309 ohm -> 2.56 nV/rtHz; layout + C + wire R estimate 30.01 nV/rtHz = +0.5 % against the schematic (29.86); layout + C alone +0.1 % (compared at 100 kHz)
 (0, 3, 'tt', 27, 3.3, 1.8): Rw = 144 ohm -> 1.54 nV/rtHz; layout + C + wire R estimate 24.04 nV/rtHz = +2.8 % against the schematic (23.38); layout + C alone +2.6 % (compared at the gain peak)
-(7, 3, 'tt', 27, 3.3, 1.8): Rw = 83 ohm -> 1.17 nV/rtHz; layout + C + wire R estimate 9.79 nV/rtHz = +5.6 % against the schematic (9.27); layout + C alone +4.8 % (compared at the gain peak)
-(7, 1, 'tt', 27, 3.3, 1.8): Rw = 83 ohm -> 1.17 nV/rtHz; layout + C + wire R estimate 11.69 nV/rtHz = +19.1 % against the schematic (9.81); layout + C alone +18.5 % (compared at the gain peak)
+(7, 3, 'tt', 27, 3.3, 1.8): Rw = 94 ohm -> 1.25 nV/rtHz; layout + C + wire R estimate 9.80 nV/rtHz = +5.7 % against the schematic (9.27); layout + C alone +4.8 % (compared at the gain peak)
+(7, 1, 'tt', 27, 3.3, 1.8): Rw = 94 ohm -> 1.25 nV/rtHz; layout + C + wire R estimate 11.69 nV/rtHz = +19.2 % against the schematic (9.81); layout + C alone +18.5 % (compared at the gain peak)
 (0, 3, 'ss', 110, 2.97, 1.62): Rw = 144 ohm -> 1.75 nV/rtHz; layout + C + wire R estimate 28.19 nV/rtHz = +3.2 % against the schematic (27.32); layout + C alone +3.0 % (compared at the gain peak)
 (0, 2, 'ss', 110, 2.97, 1.62): Rw = 144 ohm -> 1.75 nV/rtHz; layout + C + wire R estimate 29.04 nV/rtHz = +6.2 % against the schematic (27.34); layout + C alone +6.0 % (compared at the gain peak)
-(7, 3, 'ss', 110, 2.97, 1.62): Rw = 83 ohm -> 1.32 nV/rtHz; layout + C + wire R estimate 12.20 nV/rtHz = +3.7 % against the schematic (11.77); layout + C alone +3.1 % (compared at the gain peak)
+(7, 3, 'ss', 110, 2.97, 1.62): Rw = 94 ohm -> 1.41 nV/rtHz; layout + C + wire R estimate 12.21 nV/rtHz = +3.8 % against the schematic (11.77); layout + C alone +3.1 % (compared at the gain peak)
 
-worst: layout + parasitic C + wire R estimate against the schematic +19.1 %
-time 45 s
+worst: layout + parasitic C + wire R estimate against the schematic +19.2 %
+time 52 s

@@ -1,78 +1,78 @@
 net                    pins  wire um   worst pin-to-pin R (ohm)
 h2                       2      645     255.6
 out                      3      670     247.2
-xctl_d_l2                2      648     220.9
-xctl_d_l1                2      601     206.4
+xctl_d_l2                2      648     227.2
+xctl_d_l1                2      601     211.9
+h1                       2      528     208.7
+vss                     29     2265     198.0
 xctl_d_h3                2      531     193.5
-h1                       2      528     190.2
 enb33                    2      432     184.1
 vddd                    16     1044     181.4
 xctl_d_h2                2      413     177.9
 xrin_b6                  2      466     176.7
+vdda                    19     1487     169.6
 xrin_b4                  2      430     165.7
-cext                     2      389     165.0
+cext                     2      389     164.9
 xrin_b2                  2      414     159.6
-vss                     29     2265     155.7
 h3                       2      357     153.3
-vdda                    19     1487     145.7
+tp_bias                  4      743     152.2
 xctl_d_s7                2      351     145.2
 xrin_b0                  2      352     144.0
 sb6                      2      362     139.3
-tp_bias                  4      743     132.9
-xctl_d_l3                2      705     125.9
+xctl_d_l3                2      705     132.2
+hb2                      2      649     129.0
 s5                       2      331     122.8
-hb2                      2      649     110.4
+hb1                      2      611     122.6
+sb7                      2      486     106.5
 sb4                      2      293     105.6
 xctl_d_s5                2      246     104.8
-hb1                      2      611     104.0
-sb7                      2      486     101.0
+xrin_b7                  2      497      94.4
 sb3                      2      238      91.4
+xrin_b5                  2      459      89.1
 xctl_d_s4                2      204      86.2
 s3                       2      244      85.1
-xrin_b7                  2      497      82.8
-xrin_b5                  2      459      77.0
-en33                     2      442      76.2
-s7                       2      430      71.7
-xrin_b3                  2      425      71.5
-xctl_d_h1                2      417      70.6
-hb3                      2      371      65.5
-xrin_b1                  2      360      62.0
-s6                       2      349      60.9
+xrin_b3                  2      425      83.6
+en33                     2      442      82.3
+s7                       2      430      77.6
+hb3                      2      371      77.3
+xctl_d_h1                2      417      76.6
+xrin_b1                  2      360      73.9
+sb5                      2      322      68.7
+s6                       2      349      66.6
+xctl_d_s6                2      319      61.3
 xctl_d_s2                2      170      58.7
-sb5                      2      322      56.4
-xctl_d_s6                2      319      55.5
-s4                       2      253      45.6
+s4                       2      253      51.8
 sb1                      2      130      43.4
-xcf_fm3                  2      194      42.0
+xcf_fm2                  2      167      42.6
+xctl_d_s3                2      197      41.9
+xcf_fm3                  2      194      41.9
+xcf_fm1                  2      142      41.8
+sb2                      2      192      41.3
+s2                       2      167      38.3
+l3                       2      161      37.8
 l2                       2      119      36.7
-xcf_fm2                  2      167      36.4
-xcf_fm1                  2      142      35.8
-xctl_d_s3                2      197      35.8
-sb2                      2      192      34.8
-s2                       2      167      32.0
-l3                       2      161      31.7
+lb3                      2      145      36.0
+s1                       2      134      32.5
+lb1                      2      118      31.6
+l1                       2      121      31.3
 sb0                      2      118      31.1
-lb3                      2      145      29.9
 xctl_d_s0                2       76      29.2
-s1                       2      134      26.1
+lb2                      2      103      29.1
+xctl_d_s1                2       92      26.3
 xcc_cm3                  2      151      25.7
-lb1                      2      118      25.4
-l1                       2      121      25.1
-lb2                      2      103      23.1
 xcc_cm2                  2       80      22.5
-xctl_d_s1                2       92      20.0
 s0                       2       97      19.6
 xcc_cm1                  2       48      10.0
 
 supply: resistance from the port to the pins of each block, and the drop at the steady current of 0.487 mA if all of it flowed through that path (the core takes most of it):
-  vdda  -> xsh_h3        124.0 ohm   60.4 mV
-  vdda  -> xsh_l1        114.6 ohm   55.8 mV
-  vdda  -> xsh_l3        103.9 ohm   50.6 mV
-  vss   -> xsh_h3         98.5 ohm   48.0 mV
-  vdda  -> xsh_l2         98.1 ohm   47.8 mV
-  vss   -> xsh_l1         88.8 ohm   43.2 mV
-  vss   -> xsh_l3         88.2 ohm   42.9 mV
-  vss   -> xsh_en         86.1 ohm   41.9 mV
-  vdda  -> xcore_fets     29.1 ohm   14.2 mV   (core)
-  vss   -> xcore_fets     33.9 ohm   16.5 mV   (core)
-  vss   -> xcore_rf       80.0 ohm   38.9 mV   (core)
+  vdda  -> xsh_h3        147.9 ohm   72.0 mV
+  vdda  -> xsh_l1        138.5 ohm   67.5 mV
+  vdda  -> xsh_l3        127.8 ohm   62.2 mV
+  vdda  -> xsh_l2        122.0 ohm   59.4 mV
+  vss   -> xsh_h3        116.8 ohm   56.9 mV
+  vss   -> xsh_l3        112.5 ohm   54.8 mV
+  vdda  -> xcf_sw        109.5 ohm   53.3 mV
+  vss   -> xsh_l2        109.0 ohm   53.1 mV
+  vdda  -> xcore_fets     35.1 ohm   17.1 mV   (core)
+  vss   -> xcore_fets     46.2 ohm   22.5 mV   (core)
+  vss   -> xcore_rf      104.4 ohm   50.8 mV   (core)

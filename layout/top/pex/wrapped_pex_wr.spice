@@ -1938,147 +1938,147 @@ C1 g vss 0.86348f
 
 .subckt chipalooza_v2_amp in cext out tp_bias vdda vddd vss gain[0] gain[1] gain[2] hp[0] hp[1] lp[0] lp[1] en
 Xxcc_caps cext__xcc_caps_a xcc_sw/cm1__xcc_caps_cm1 xcc_sw/cm2__xcc_caps_cm2 xcc_sw/cm3__xcc_caps_cm3 vss v2_cc_caps
-Rw_xcc_caps_a cext cext__xcc_caps_a 156.175
+Rw_xcc_caps_a cext cext__xcc_caps_a 156.325
 Rw_xcc_caps_cm1 xcc_sw/cm1 xcc_sw/cm1__xcc_caps_cm1 9.9994
 Rw_xcc_caps_cm2 xcc_sw/cm2 xcc_sw/cm2__xcc_caps_cm2 22.5316
 Rw_xcc_caps_cm3 xcc_sw/cm3 xcc_sw/cm3__xcc_caps_cm3 25.6919
 Xxrin_sw xsh_s4/out__xrin_sw_s4 xrin_sw/b2 xrin_sw/b7 xsh_s2/out__xrin_sw_s2 xsh_s6/out__xrin_sw_s6 xrin_sw/b3 xrin_sw/b5 xsh_s1/outb__xrin_sw_sb1 xsh_s1/out__xrin_sw_s1 xsh_s0/out__xrin_sw_s0 xsh_s6/outb__xrin_sw_sb6 xrin_sw/b0 tp_bias__xrin_sw_g xrin_sw/b6 xsh_s5/outb__xrin_sw_sb5 xrin_sw/b4 xsh_s2/outb__xrin_sw_sb2 xsh_s3/outb__xrin_sw_sb3 xsh_s5/out__xrin_sw_s5 xsh_s3/out__xrin_sw_s3 vdda__xrin_sw_vdda xsh_s4/outb__xrin_sw_sb4 xsh_s7/out__xrin_sw_s7 xsh_s0/outb__xrin_sw_sb0 xrin_sw/b1 xsh_s7/outb__xrin_sw_sb7 vss__xrin_sw_vss v2_rin_sw
-Rw_xrin_sw_s4 xsh_s4/out xsh_s4/out__xrin_sw_s4 45.5827
-Rw_xrin_sw_s2 xsh_s2/out xsh_s2/out__xrin_sw_s2 32.0496
-Rw_xrin_sw_s6 xsh_s6/out xsh_s6/out__xrin_sw_s6 60.8783
+Rw_xrin_sw_s4 xsh_s4/out xsh_s4/out__xrin_sw_s4 51.8339
+Rw_xrin_sw_s2 xsh_s2/out xsh_s2/out__xrin_sw_s2 38.309
+Rw_xrin_sw_s6 xsh_s6/out xsh_s6/out__xrin_sw_s6 66.5596
 Rw_xrin_sw_sb1 xsh_s1/outb xsh_s1/outb__xrin_sw_sb1 43.4322
-Rw_xrin_sw_s1 xsh_s1/out xsh_s1/out__xrin_sw_s1 26.1483
+Rw_xrin_sw_s1 xsh_s1/out xsh_s1/out__xrin_sw_s1 32.5179
 Rw_xrin_sw_s0 xsh_s0/out xsh_s0/out__xrin_sw_s0 19.5707
 Rw_xrin_sw_sb6 xsh_s6/outb xsh_s6/outb__xrin_sw_sb6 139.266
-Rw_xrin_sw_g tp_bias tp_bias__xrin_sw_g 33.8758
-Rw_xrin_sw_sb5 xsh_s5/outb xsh_s5/outb__xrin_sw_sb5 56.4306
-Rw_xrin_sw_sb2 xsh_s2/outb xsh_s2/outb__xrin_sw_sb2 34.805
+Rw_xrin_sw_g tp_bias tp_bias__xrin_sw_g 40.2621
+Rw_xrin_sw_sb5 xsh_s5/outb xsh_s5/outb__xrin_sw_sb5 68.6612
+Rw_xrin_sw_sb2 xsh_s2/outb xsh_s2/outb__xrin_sw_sb2 41.2928
 Rw_xrin_sw_sb3 xsh_s3/outb xsh_s3/outb__xrin_sw_sb3 91.4117
 Rw_xrin_sw_s5 xsh_s5/out xsh_s5/out__xrin_sw_s5 122.755
 Rw_xrin_sw_s3 xsh_s3/out xsh_s3/out__xrin_sw_s3 85.0608
-Rw_xrin_sw_vdda vdda vdda__xrin_sw_vdda 26.5376
+Rw_xrin_sw_vdda vdda vdda__xrin_sw_vdda 32.6028
 Rw_xrin_sw_sb4 xsh_s4/outb xsh_s4/outb__xrin_sw_sb4 105.622
-Rw_xrin_sw_s7 xsh_s7/out xsh_s7/out__xrin_sw_s7 71.6704
+Rw_xrin_sw_s7 xsh_s7/out xsh_s7/out__xrin_sw_s7 77.5546
 Rw_xrin_sw_sb0 xsh_s0/outb xsh_s0/outb__xrin_sw_sb0 31.1498
-Rw_xrin_sw_sb7 xsh_s7/outb xsh_s7/outb__xrin_sw_sb7 101.046
-Rw_xrin_sw_vss vss vss__xrin_sw_vss 25.5772
+Rw_xrin_sw_sb7 xsh_s7/outb xsh_s7/outb__xrin_sw_sb7 106.474
+Rw_xrin_sw_vss vss vss__xrin_sw_vss 37.842
 Xxcf_caps xcf_sw/fm1__xcf_caps_fm1 xcf_sw/fm2__xcf_caps_fm2 xcf_sw/fm3__xcf_caps_fm3 tp_bias__xcf_caps_g vss v2_cf_caps
-Rw_xcf_caps_fm1 xcf_sw/fm1 xcf_sw/fm1__xcf_caps_fm1 35.8015
-Rw_xcf_caps_fm2 xcf_sw/fm2 xcf_sw/fm2__xcf_caps_fm2 36.4278
-Rw_xcf_caps_fm3 xcf_sw/fm3 xcf_sw/fm3__xcf_caps_fm3 42.0085
-Rw_xcf_caps_g tp_bias tp_bias__xcf_caps_g 101.513
+Rw_xcf_caps_fm1 xcf_sw/fm1 xcf_sw/fm1__xcf_caps_fm1 41.8271
+Rw_xcf_caps_fm2 xcf_sw/fm2 xcf_sw/fm2__xcf_caps_fm2 42.5986
+Rw_xcf_caps_fm3 xcf_sw/fm3 xcf_sw/fm3__xcf_caps_fm3 41.889
+Rw_xcf_caps_g tp_bias tp_bias__xcf_caps_g 120.742
 Xxdec xdec/d_l3 xdec/d_l1 xdec/d_s2 lp[0] lp[1] xdec/d_l2 xdec/d_s3 xdec/d_h1 gain[1] xdec/d_s6 xdec/d_s1 gain[0] xdec/d_s0 xdec/d_s7 hp[1] hp[0] xdec/d_s4 xdec/d_s5 xdec/d_h3 gain[2] xdec/d_h2 vddd vss v2_decoder
 Xxsh_s0 xdec/d_s0__xsh_s0_inp xsh_s0/out xsh_s0/outb vdda vddd__xsh_s0_vddd vss__xsh_s0_vss v2_lvlup
 Rw_xsh_s0_inp xdec/d_s0 xdec/d_s0__xsh_s0_inp 29.1881
 Rw_xsh_s0_vddd vddd vddd__xsh_s0_vddd 33.162
-Rw_xsh_s0_vss vss vss__xsh_s0_vss 20.7583
+Rw_xsh_s0_vss vss vss__xsh_s0_vss 26.8824
 Xxsh_s1 xdec/d_s1__xsh_s1_inp xsh_s1/out xsh_s1/outb vdda__xsh_s1_vdda vddd__xsh_s1_vddd vss__xsh_s1_vss v2_lvlup
-Rw_xsh_s1_inp xdec/d_s1 xdec/d_s1__xsh_s1_inp 19.9575
-Rw_xsh_s1_vdda vdda vdda__xsh_s1_vdda 47.2998
+Rw_xsh_s1_inp xdec/d_s1 xdec/d_s1__xsh_s1_inp 26.2779
+Rw_xsh_s1_vdda vdda vdda__xsh_s1_vdda 59.2107
 Rw_xsh_s1_vddd vddd vddd__xsh_s1_vddd 42.5184
-Rw_xsh_s1_vss vss vss__xsh_s1_vss 22.803
+Rw_xsh_s1_vss vss vss__xsh_s1_vss 28.9132
 Xxsh_s3 xdec/d_s3__xsh_s3_inp xsh_s3/out xsh_s3/outb vdda__xsh_s3_vdda vddd__xsh_s3_vddd vss__xsh_s3_vss v2_lvlup
-Rw_xsh_s3_inp xdec/d_s3 xdec/d_s3__xsh_s3_inp 35.7883
-Rw_xsh_s3_vdda vdda vdda__xsh_s3_vdda 48.6974
+Rw_xsh_s3_inp xdec/d_s3 xdec/d_s3__xsh_s3_inp 41.8901
+Rw_xsh_s3_vdda vdda vdda__xsh_s3_vdda 60.5585
 Rw_xsh_s3_vddd vddd vddd__xsh_s3_vddd 61.6087
-Rw_xsh_s3_vss vss vss__xsh_s3_vss 44.3611
+Rw_xsh_s3_vss vss vss__xsh_s3_vss 56.6046
 Xxsh_s2 xdec/d_s2__xsh_s2_inp xsh_s2/out xsh_s2/outb vdda__xsh_s2_vdda vddd__xsh_s2_vddd vss__xsh_s2_vss v2_lvlup
 Rw_xsh_s2_inp xdec/d_s2 xdec/d_s2__xsh_s2_inp 58.6815
-Rw_xsh_s2_vdda vdda vdda__xsh_s2_vdda 45.0618
+Rw_xsh_s2_vdda vdda vdda__xsh_s2_vdda 56.9627
 Rw_xsh_s2_vddd vddd vddd__xsh_s2_vddd 52.0673
-Rw_xsh_s2_vss vss vss__xsh_s2_vss 39.1969
+Rw_xsh_s2_vss vss vss__xsh_s2_vss 45.3365
 Xxsh_en en xsh_en/out__xsh_en_out xsh_en/outb__xsh_en_outb vdda__xsh_en_vdda vddd__xsh_en_vddd vss__xsh_en_vss v2_lvlup_en
-Rw_xsh_en_out xsh_en/out xsh_en/out__xsh_en_out 76.173
+Rw_xsh_en_out xsh_en/out xsh_en/out__xsh_en_out 82.2733
 Rw_xsh_en_outb xsh_en/outb xsh_en/outb__xsh_en_outb 184.078
-Rw_xsh_en_vdda vdda vdda__xsh_en_vdda 83.1878
+Rw_xsh_en_vdda vdda vdda__xsh_en_vdda 107.128
 Rw_xsh_en_vddd vddd vddd__xsh_en_vddd 147.369
-Rw_xsh_en_vss vss vss__xsh_en_vss 86.0738
+Rw_xsh_en_vss vss vss__xsh_en_vss 104.292
 Xxsh_s4 xdec/d_s4__xsh_s4_inp xsh_s4/out xsh_s4/outb vdda__xsh_s4_vdda vddd__xsh_s4_vddd vss__xsh_s4_vss v2_lvlup
 Rw_xsh_s4_inp xdec/d_s4 xdec/d_s4__xsh_s4_inp 86.2121
-Rw_xsh_s4_vdda vdda vdda__xsh_s4_vdda 52.3288
+Rw_xsh_s4_vdda vdda vdda__xsh_s4_vdda 64.157
 Rw_xsh_s4_vddd vddd vddd__xsh_s4_vddd 71.1563
-Rw_xsh_s4_vss vss vss__xsh_s4_vss 47.9091
+Rw_xsh_s4_vss vss vss__xsh_s4_vss 60.1603
 Xxsh_s5 xdec/d_s5__xsh_s5_inp xsh_s5/out xsh_s5/outb vdda__xsh_s5_vdda vddd__xsh_s5_vddd vss__xsh_s5_vss v2_lvlup
 Rw_xsh_s5_inp xdec/d_s5 xdec/d_s5__xsh_s5_inp 104.833
-Rw_xsh_s5_vdda vdda vdda__xsh_s5_vdda 55.9521
+Rw_xsh_s5_vdda vdda vdda__xsh_s5_vdda 67.7552
 Rw_xsh_s5_vddd vddd vddd__xsh_s5_vddd 80.6928
-Rw_xsh_s5_vss vss vss__xsh_s5_vss 51.4505
+Rw_xsh_s5_vss vss vss__xsh_s5_vss 63.7001
 Xxsh_s6 xdec/d_s6__xsh_s6_inp xsh_s6/out xsh_s6/outb vdda__xsh_s6_vdda vddd__xsh_s6_vddd vss__xsh_s6_vss v2_lvlup
-Rw_xsh_s6_inp xdec/d_s6 xdec/d_s6__xsh_s6_inp 55.497
-Rw_xsh_s6_vdda vdda vdda__xsh_s6_vdda 59.5068
+Rw_xsh_s6_inp xdec/d_s6 xdec/d_s6__xsh_s6_inp 61.3327
+Rw_xsh_s6_vdda vdda vdda__xsh_s6_vdda 71.3361
 Rw_xsh_s6_vddd vddd vddd__xsh_s6_vddd 90.0319
-Rw_xsh_s6_vss vss vss__xsh_s6_vss 54.9275
+Rw_xsh_s6_vss vss vss__xsh_s6_vss 67.164
 Xxcc_sw xcc_sw/h1__xcc_sw_h1 xcc_sw/cm3 xcc_sw/h3 xcc_sw/h2__xcc_sw_h2 xcc_sw/cm1 xcc_sw/cm2 in xcc_sw/hb2__xcc_sw_hb2 vdda__xcc_sw_vdda xcc_sw/hb1__xcc_sw_hb1 xcc_sw/hb3 vss__xcc_sw_vss v2_cc_sw
-Rw_xcc_sw_h1 xcc_sw/h1 xcc_sw/h1__xcc_sw_h1 190.157
+Rw_xcc_sw_h1 xcc_sw/h1 xcc_sw/h1__xcc_sw_h1 208.724
 Rw_xcc_sw_h2 xcc_sw/h2 xcc_sw/h2__xcc_sw_h2 255.568
-Rw_xcc_sw_hb2 xcc_sw/hb2 xcc_sw/hb2__xcc_sw_hb2 110.411
-Rw_xcc_sw_vdda vdda vdda__xcc_sw_vdda 34.1746
-Rw_xcc_sw_hb1 xcc_sw/hb1 xcc_sw/hb1__xcc_sw_hb1 104.002
-Rw_xcc_sw_vss vss vss__xcc_sw_vss 49.7024
+Rw_xcc_sw_hb2 xcc_sw/hb2 xcc_sw/hb2__xcc_sw_hb2 128.97
+Rw_xcc_sw_vdda vdda vdda__xcc_sw_vdda 40.2119
+Rw_xcc_sw_hb1 xcc_sw/hb1 xcc_sw/hb1__xcc_sw_hb1 122.553
+Rw_xcc_sw_vss vss vss__xcc_sw_vss 68.0032
 Xxcf_sw xcf_sw/l1 xcf_sw/l2 xcf_sw/l3 xcf_sw/fm1 xcf_sw/fm2 xcf_sw/fm3 out__xcf_sw_out xcf_sw/lb1 xcf_sw/lb2 xcf_sw/lb3 vdda__xcf_sw_vdda vss__xcf_sw_vss v2_cf_sw
 Rw_xcf_sw_out out out__xcf_sw_out 169.294
-Rw_xcf_sw_vdda vdda vdda__xcf_sw_vdda 85.5919
-Rw_xcf_sw_vss vss vss__xcf_sw_vss 77.3269
+Rw_xcf_sw_vdda vdda vdda__xcf_sw_vdda 109.526
+Rw_xcf_sw_vss vss vss__xcf_sw_vss 95.5478
 Xxsh_s7 xdec/d_s7__xsh_s7_inp xsh_s7/out xsh_s7/outb vdda__xsh_s7_vdda vddd__xsh_s7_vddd vss__xsh_s7_vss v2_lvlup
 Rw_xsh_s7_inp xdec/d_s7 xdec/d_s7__xsh_s7_inp 145.238
-Rw_xsh_s7_vdda vdda vdda__xsh_s7_vdda 63.8791
+Rw_xsh_s7_vdda vdda vdda__xsh_s7_vdda 81.7979
 Rw_xsh_s7_vddd vddd vddd__xsh_s7_vddd 99.5419
-Rw_xsh_s7_vss vss vss__xsh_s7_vss 58.4671
+Rw_xsh_s7_vss vss vss__xsh_s7_vss 70.703
 Xxsh_l1 xdec/d_l1__xsh_l1_inp xcf_sw/l1__xsh_l1_out xcf_sw/lb1__xsh_l1_outb vdda__xsh_l1_vdda vddd__xsh_l1_vddd vss__xsh_l1_vss v2_lvlup
-Rw_xsh_l1_inp xdec/d_l1 xdec/d_l1__xsh_l1_inp 206.415
-Rw_xsh_l1_out xcf_sw/l1 xcf_sw/l1__xsh_l1_out 25.1472
-Rw_xsh_l1_outb xcf_sw/lb1 xcf_sw/lb1__xsh_l1_outb 25.3623
-Rw_xsh_l1_vdda vdda vdda__xsh_l1_vdda 114.634
+Rw_xsh_l1_inp xdec/d_l1 xdec/d_l1__xsh_l1_inp 211.859
+Rw_xsh_l1_out xcf_sw/l1 xcf_sw/l1__xsh_l1_out 31.3392
+Rw_xsh_l1_outb xcf_sw/lb1 xcf_sw/lb1__xsh_l1_outb 31.5705
+Rw_xsh_l1_vdda vdda vdda__xsh_l1_vdda 138.532
 Rw_xsh_l1_vddd vddd vddd__xsh_l1_vddd 172.053
-Rw_xsh_l1_vss vss vss__xsh_l1_vss 88.7988
+Rw_xsh_l1_vss vss vss__xsh_l1_vss 107.025
 Xxsh_l2 xdec/d_l2__xsh_l2_inp xcf_sw/l2__xsh_l2_out xcf_sw/lb2__xsh_l2_outb vdda__xsh_l2_vdda vddd__xsh_l2_vddd vss__xsh_l2_vss v2_lvlup
-Rw_xsh_l2_inp xdec/d_l2 xdec/d_l2__xsh_l2_inp 220.931
+Rw_xsh_l2_inp xdec/d_l2 xdec/d_l2__xsh_l2_inp 227.244
 Rw_xsh_l2_out xcf_sw/l2 xcf_sw/l2__xsh_l2_out 36.6659
-Rw_xsh_l2_outb xcf_sw/lb2 xcf_sw/lb2__xsh_l2_outb 23.144
-Rw_xsh_l2_vdda vdda vdda__xsh_l2_vdda 98.1157
+Rw_xsh_l2_outb xcf_sw/lb2 xcf_sw/lb2__xsh_l2_outb 29.1293
+Rw_xsh_l2_vdda vdda vdda__xsh_l2_vdda 122.016
 Rw_xsh_l2_vddd vddd vddd__xsh_l2_vddd 162.668
-Rw_xsh_l2_vss vss vss__xsh_l2_vss 84.712
+Rw_xsh_l2_vss vss vss__xsh_l2_vss 109.011
 Xxsh_l3 xdec/d_l3__xsh_l3_inp xcf_sw/l3__xsh_l3_out xcf_sw/lb3__xsh_l3_outb vdda__xsh_l3_vdda vddd__xsh_l3_vddd vss__xsh_l3_vss v2_lvlup
-Rw_xsh_l3_inp xdec/d_l3 xdec/d_l3__xsh_l3_inp 125.898
-Rw_xsh_l3_out xcf_sw/l3 xcf_sw/l3__xsh_l3_out 31.6984
-Rw_xsh_l3_outb xcf_sw/lb3 xcf_sw/lb3__xsh_l3_outb 29.9228
-Rw_xsh_l3_vdda vdda vdda__xsh_l3_vdda 103.905
+Rw_xsh_l3_inp xdec/d_l3 xdec/d_l3__xsh_l3_inp 132.215
+Rw_xsh_l3_out xcf_sw/l3 xcf_sw/l3__xsh_l3_out 37.7669
+Rw_xsh_l3_outb xcf_sw/lb3 xcf_sw/lb3__xsh_l3_outb 36.0463
+Rw_xsh_l3_vdda vdda vdda__xsh_l3_vdda 127.817
 Rw_xsh_l3_vddd vddd vddd__xsh_l3_vddd 166.987
-Rw_xsh_l3_vss vss vss__xsh_l3_vss 88.1689
+Rw_xsh_l3_vss vss vss__xsh_l3_vss 112.465
 Xxsh_h1 xdec/d_h1__xsh_h1_inp xcc_sw/h1 xcc_sw/hb1 vdda__xsh_h1_vdda vddd__xsh_h1_vddd vss__xsh_h1_vss v2_lvlup
-Rw_xsh_h1_inp xdec/d_h1 xdec/d_h1__xsh_h1_inp 70.6145
-Rw_xsh_h1_vdda vdda vdda__xsh_h1_vdda 67.4845
+Rw_xsh_h1_inp xdec/d_h1 xdec/d_h1__xsh_h1_inp 76.5835
+Rw_xsh_h1_vdda vdda vdda__xsh_h1_vdda 85.3747
 Rw_xsh_h1_vddd vddd vddd__xsh_h1_vddd 109.05
-Rw_xsh_h1_vss vss vss__xsh_h1_vss 62.0017
+Rw_xsh_h1_vss vss vss__xsh_h1_vss 74.2532
 Xxrin_res cext xrin_sw/b0__xrin_res_b0 xrin_sw/b1__xrin_res_b1 xrin_sw/b3__xrin_res_b3 xrin_sw/b4__xrin_res_b4 xrin_sw/b5__xrin_res_b5 xrin_sw/b6__xrin_res_b6 xrin_sw/b7__xrin_res_b7 xrin_sw/b2__xrin_res_b2 vss__xrin_res_vss v2_rin_res
 Rw_xrin_res_b0 xrin_sw/b0 xrin_sw/b0__xrin_res_b0 144.05
-Rw_xrin_res_b1 xrin_sw/b1 xrin_sw/b1__xrin_res_b1 61.9862
-Rw_xrin_res_b3 xrin_sw/b3 xrin_sw/b3__xrin_res_b3 71.5393
+Rw_xrin_res_b1 xrin_sw/b1 xrin_sw/b1__xrin_res_b1 73.94
+Rw_xrin_res_b3 xrin_sw/b3 xrin_sw/b3__xrin_res_b3 83.6035
 Rw_xrin_res_b4 xrin_sw/b4 xrin_sw/b4__xrin_res_b4 165.669
-Rw_xrin_res_b5 xrin_sw/b5 xrin_sw/b5__xrin_res_b5 76.9763
+Rw_xrin_res_b5 xrin_sw/b5 xrin_sw/b5__xrin_res_b5 89.0999
 Rw_xrin_res_b6 xrin_sw/b6 xrin_sw/b6__xrin_res_b6 176.661
-Rw_xrin_res_b7 xrin_sw/b7 xrin_sw/b7__xrin_res_b7 82.792
+Rw_xrin_res_b7 xrin_sw/b7 xrin_sw/b7__xrin_res_b7 94.36
 Rw_xrin_res_b2 xrin_sw/b2 xrin_sw/b2__xrin_res_b2 159.629
-Rw_xrin_res_vss vss vss__xrin_res_vss 54.2191
+Rw_xrin_res_vss vss vss__xrin_res_vss 72.4737
 Xxsh_h2 xdec/d_h2__xsh_h2_inp xcc_sw/h2 xcc_sw/hb2 vdda__xsh_h2_vdda vddd__xsh_h2_vddd vss__xsh_h2_vss v2_lvlup
 Rw_xsh_h2_inp xdec/d_h2 xdec/d_h2__xsh_h2_inp 177.881
-Rw_xsh_h2_vdda vdda vdda__xsh_h2_vdda 71.0842
+Rw_xsh_h2_vdda vdda vdda__xsh_h2_vdda 88.9474
 Rw_xsh_h2_vddd vddd vddd__xsh_h2_vddd 118.542
-Rw_xsh_h2_vss vss vss__xsh_h2_vss 65.5374
+Rw_xsh_h2_vss vss vss__xsh_h2_vss 77.7976
 Xxsh_h3 xdec/d_h3__xsh_h3_inp xcc_sw/h3__xsh_h3_out xcc_sw/hb3__xsh_h3_outb vdda__xsh_h3_vdda vddd__xsh_h3_vddd vss__xsh_h3_vss v2_lvlup
 Rw_xsh_h3_inp xdec/d_h3 xdec/d_h3__xsh_h3_inp 193.509
 Rw_xsh_h3_out xcc_sw/h3 xcc_sw/h3__xsh_h3_out 153.309
-Rw_xsh_h3_outb xcc_sw/hb3 xcc_sw/hb3__xsh_h3_outb 65.5383
-Rw_xsh_h3_vdda vdda vdda__xsh_h3_vdda 124.032
+Rw_xsh_h3_outb xcc_sw/hb3 xcc_sw/hb3__xsh_h3_outb 77.2655
+Rw_xsh_h3_vdda vdda vdda__xsh_h3_vdda 147.913
 Rw_xsh_h3_vddd vddd vddd__xsh_h3_vddd 181.425
-Rw_xsh_h3_vss vss vss__xsh_h3_vss 98.5407
+Rw_xsh_h3_vss vss vss__xsh_h3_vss 116.772
 Xxcore_fets xsh_en/out out tp_bias xsh_en/outb vdda__xcore_fets_vdda vss__xcore_fets_vss v2_core_fets
-Rw_xcore_fets_vdda vdda vdda__xcore_fets_vdda 29.0759
-Rw_xcore_fets_vss vss vss__xcore_fets_vss 33.9442
+Rw_xcore_fets_vdda vdda vdda__xcore_fets_vdda 35.145
+Rw_xcore_fets_vss vss vss__xcore_fets_vss 46.1761
 Xxcore_rf out__xcore_rf_out tp_bias__xcore_rf_g vss__xcore_rf_vss v2_rf
 Rw_xcore_rf_out out out__xcore_rf_out 247.187
-Rw_xcore_rf_g tp_bias tp_bias__xcore_rf_g 132.932
-Rw_xcore_rf_vss vss vss__xcore_rf_vss 79.9564
+Rw_xcore_rf_g tp_bias tp_bias__xcore_rf_g 152.178
+Rw_xcore_rf_vss vss vss__xcore_rf_vss 104.384
 C0 xcc_sw/cm3 xcc_sw/cm2 4.03929f
 C1 xcc_sw/cm3 vdda 0.0551f
 C2 xcc_sw/cm3 xcc_sw/h2 0.07333f

@@ -173,3 +173,15 @@ Result: with the wire resistance the peak gain is lower by 0.2 to 2.0 dB against
 | `Makefile`, `layout/README.md`, `README.md` | `make layout-em`; results and limits |
 
 Result: wires pass (28 % of the limit at tt 27 C, 54 % at tt 110 C, 85 % at ff 110 C). Single via2/via3 cuts on the supply trunks do not: 98 % at tt 27 C, 189 % at tt 110 C, 298 % at ff 110 C (6 of 51 VDD_A and 8 of 83 VSS cuts over the limit above 100 C); 2 to 3 cuts per junction are needed. Not changed in the layout; fix = via arrays at the supply junctions (router change, then DRC / LVS / extraction again).
+
+## Update 20 (7 Dec 2026): via3 resistance corrected, wire-resistance and EM results re-run
+
+| File | Change |
+|---|---|
+| `layout/common/wire_r.py`, `layout/common/em_check.py` | via3 resistance 0.38 -> 3.41 ohm per cut (Magic `sky130A.tech`: via1 4.5, via2 3.41, via3 3.41, via4 0.38 ohm); the 0.38 ohm value belongs to via4 |
+| `layout/top/pex/wire_r.txt`, `pin_r.json`, `wrapped_pex_wr.spice`, `wrapped_pex_r0.spice` | Re-generated (routing identical to the committed layout, XOR 0 on all layers) |
+| `layout/top/pex/pex_results.txt`, `pex_noise_results.txt`, `em_check.txt` | Re-run with the corrected netlist |
+| `layout/README.md` | Numbers of the wire-resistance, noise and electromigration paragraphs updated |
+| `docs/Amplifier_Project_Documentation.docx`, `.pdf` | Same numbers updated (the submitted proposal is unchanged) |
+
+Result: the series resistance is 10.8 kohm in total (was 9.9). Supply rails: port to core 35 ohm (VDD_A) and 46 ohm (VSS), 17 and 22 mV at the steady current (was 29/34 ohm); worst pin-to-pin `vss` 198 ohm (was 156). Post-layout against the schematic: peak -2.0 to +0.1 dB, fL -20 % to +2 %, fH -5 % to -29 %; supply current 0.464 mA at tt 27 C. Noise with the 50 pF bank +3.8 to +8.8 %, 10 pF +23 %; at 100 kHz, 50 pF, code 0, ss 110 C: 34.62 nV/rtHz (unchanged, 1.1 % below the limit). Electromigration: wires 28 % / 54 % / 84 % of the limit (tt 27 C / tt 110 C / ff 110 C); single via2/via3 cuts 97 % / 188 % / 295 %; 6 of 51 VDD_A and 8 of 83 VSS cuts are over the limit above 100 C, 2 to 3 cuts per junction are needed. Conclusions unchanged. `pex_tran.py` does not use the wire resistance and was not re-run.

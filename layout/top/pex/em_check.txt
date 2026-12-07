@@ -1,36 +1,36 @@
 vdda per case: worst wire utilisation / worst via-cut utilisation / via cuts over the limit (of 51) / cuts needed per junction
-   tt 27 C 3.3 V code 7: total 0.469 mA, limit factor 1.0: wires 28 %, via cuts 98 %, 0 cuts over, 1 cuts needed where the whole current passes
-   tt 27 C 3.3 V code 0: total 0.469 mA, limit factor 1.0: wires 28 %, via cuts 98 %, 0 cuts over, 1 cuts needed where the whole current passes
-   ff -40 C 3.63 V code 7: total 0.874 mA, limit factor 1.0: wires 52 %, via cuts 182 %, 6 cuts over, 2 cuts needed where the whole current passes
-   ff -40 C 3.63 V code 0: total 0.874 mA, limit factor 1.0: wires 52 %, via cuts 182 %, 6 cuts over, 2 cuts needed where the whole current passes
-   tt 110 C 3.3 V code 7: total 0.455 mA, limit factor 0.5: wires 54 %, via cuts 189 %, 6 cuts over, 2 cuts needed where the whole current passes
-   tt 110 C 3.3 V code 0: total 0.455 mA, limit factor 0.5: wires 54 %, via cuts 189 %, 6 cuts over, 2 cuts needed where the whole current passes
-   ss 110 C 2.97 V code 7: total 0.256 mA, limit factor 0.5: wires 31 %, via cuts 107 %, 6 cuts over, 2 cuts needed where the whole current passes
-   ff 110 C 3.63 V code 7: total 0.715 mA, limit factor 0.5: wires 85 %, via cuts 298 %, 6 cuts over, 3 cuts needed where the whole current passes
-vdda: 1347 elements; port at (10,78) um = first pin (xsh_s0); currents per case: tt 27C 0.469 mA, ff -40C 0.874 mA, tt 110C 0.455 mA, ss 110C 0.256 mA
-   worst m2: 85 % of the limit   m2 at (3,130) um, w 0.60: 1.19 mA/um (limit 1.40) ff 110 C code 7
-   worst m3: 70 % of the limit   m3 at (10,78) um, w 0.30: 2.38 mA/um (limit 3.40) ff 110 C code 7
-   worst m4: 35 % of the limit   m4 at (6,90) um, w 0.60: 1.19 mA/um (limit 3.40) ff 110 C code 7
-   worst via2: 298 % of the limit   via2 cut at (-4,130) um: 0.715 mA (limit 0.24 per cut) ff 110 C code 7
-   worst via3: 298 % of the limit   via3 cut at (10,90) um: 0.715 mA (limit 0.24 per cut) ff 110 C code 7
-   port stack (vias at the port pin, where the whole supply current enters in this model): 298 %  via2 cut at (10,78) um: 0.715 mA (limit 0.24 per cut) ff 110 C code 7
+   tt 27 C 3.3 V code 7: total 0.464 mA, limit factor 1.0: wires 28 %, via cuts 97 %, 0 cuts over, 1 cuts needed where the whole current passes
+   tt 27 C 3.3 V code 0: total 0.464 mA, limit factor 1.0: wires 28 %, via cuts 97 %, 0 cuts over, 1 cuts needed where the whole current passes
+   ff -40 C 3.63 V code 7: total 0.860 mA, limit factor 1.0: wires 51 %, via cuts 179 %, 6 cuts over, 2 cuts needed where the whole current passes
+   ff -40 C 3.63 V code 0: total 0.860 mA, limit factor 1.0: wires 51 %, via cuts 179 %, 6 cuts over, 2 cuts needed where the whole current passes
+   tt 110 C 3.3 V code 7: total 0.451 mA, limit factor 0.5: wires 54 %, via cuts 188 %, 6 cuts over, 2 cuts needed where the whole current passes
+   tt 110 C 3.3 V code 0: total 0.451 mA, limit factor 0.5: wires 54 %, via cuts 188 %, 6 cuts over, 2 cuts needed where the whole current passes
+   ss 110 C 2.97 V code 7: total 0.255 mA, limit factor 0.5: wires 30 %, via cuts 106 %, 6 cuts over, 2 cuts needed where the whole current passes
+   ff 110 C 3.63 V code 7: total 0.707 mA, limit factor 0.5: wires 84 %, via cuts 295 %, 6 cuts over, 3 cuts needed where the whole current passes
+vdda: 1347 elements; port at (10,78) um = first pin (xsh_s0); currents per case: tt 27C 0.464 mA, ff -40C 0.860 mA, tt 110C 0.451 mA, ss 110C 0.255 mA
+   worst m2: 84 % of the limit   m2 at (16,131) um, w 0.60: 1.18 mA/um (limit 1.40) ff 110 C code 7
+   worst m3: 69 % of the limit   m3 at (10,78) um, w 0.30: 2.36 mA/um (limit 3.40) ff 110 C code 7
+   worst m4: 35 % of the limit   m4 at (5,90) um, w 0.60: 1.18 mA/um (limit 3.40) ff 110 C code 7
+   worst via2: 295 % of the limit   via2 cut at (-4,130) um: 0.707 mA (limit 0.24 per cut) ff 110 C code 7
+   worst via3: 295 % of the limit   via3 cut at (10,90) um: 0.707 mA (limit 0.24 per cut) ff 110 C code 7
+   port stack (vias at the port pin, where the whole supply current enters in this model): 295 %  via2 cut at (10,78) um: 0.707 mA (limit 0.24 per cut) ff 110 C code 7
 vss per case: worst wire utilisation / worst via-cut utilisation / via cuts over the limit (of 83) / cuts needed per junction
-   tt 27 C 3.3 V code 7: total 0.469 mA, limit factor 1.0: wires 28 %, via cuts 98 %, 0 cuts over, 1 cuts needed where the whole current passes
-   tt 27 C 3.3 V code 0: total 0.469 mA, limit factor 1.0: wires 28 %, via cuts 98 %, 0 cuts over, 1 cuts needed where the whole current passes
-   ff -40 C 3.63 V code 7: total 0.874 mA, limit factor 1.0: wires 52 %, via cuts 182 %, 8 cuts over, 2 cuts needed where the whole current passes
-   ff -40 C 3.63 V code 0: total 0.874 mA, limit factor 1.0: wires 52 %, via cuts 182 %, 8 cuts over, 2 cuts needed where the whole current passes
-   tt 110 C 3.3 V code 7: total 0.455 mA, limit factor 0.5: wires 54 %, via cuts 189 %, 8 cuts over, 2 cuts needed where the whole current passes
-   tt 110 C 3.3 V code 0: total 0.455 mA, limit factor 0.5: wires 54 %, via cuts 189 %, 8 cuts over, 2 cuts needed where the whole current passes
-   ss 110 C 2.97 V code 7: total 0.256 mA, limit factor 0.5: wires 31 %, via cuts 107 %, 8 cuts over, 2 cuts needed where the whole current passes
-   ff 110 C 3.63 V code 7: total 0.715 mA, limit factor 0.5: wires 85 %, via cuts 298 %, 8 cuts over, 3 cuts needed where the whole current passes
-vss: 1824 elements; port at (15,11) um = first pin (xdec); currents per case: tt 27C 0.469 mA, ff -40C 0.874 mA, tt 110C 0.455 mA, ss 110C 0.256 mA
-   worst m2: 85 % of the limit   m2 at (17,127) um, w 0.60: 1.19 mA/um (limit 1.40) ff 110 C code 7
-   worst m3: 70 % of the limit   m3 at (15,11) um, w 0.30: 2.38 mA/um (limit 3.40) ff 110 C code 7
-   worst m4: 35 % of the limit   m4 at (6,76) um, w 0.60: 1.19 mA/um (limit 3.40) ff 110 C code 7
-   worst via1: 0 % of the limit   via1 cut at (339,184) um: 0.000 mA (limit 0.14 per cut) ff 110 C code 7
-   worst via2: 298 % of the limit   via2 cut at (21,127) um: 0.714 mA (limit 0.24 per cut) ff 110 C code 7
-   worst via3: 298 % of the limit   via3 cut at (11,76) um: 0.714 mA (limit 0.24 per cut) ff 110 C code 7
-   port stack (vias at the port pin, where the whole supply current enters in this model): 298 %  via2 cut at (15,11) um: 0.714 mA (limit 0.24 per cut) ff 110 C code 7
+   tt 27 C 3.3 V code 7: total 0.464 mA, limit factor 1.0: wires 28 %, via cuts 97 %, 0 cuts over, 1 cuts needed where the whole current passes
+   tt 27 C 3.3 V code 0: total 0.464 mA, limit factor 1.0: wires 28 %, via cuts 97 %, 0 cuts over, 1 cuts needed where the whole current passes
+   ff -40 C 3.63 V code 7: total 0.860 mA, limit factor 1.0: wires 51 %, via cuts 179 %, 8 cuts over, 2 cuts needed where the whole current passes
+   ff -40 C 3.63 V code 0: total 0.860 mA, limit factor 1.0: wires 51 %, via cuts 179 %, 8 cuts over, 2 cuts needed where the whole current passes
+   tt 110 C 3.3 V code 7: total 0.451 mA, limit factor 0.5: wires 54 %, via cuts 188 %, 8 cuts over, 2 cuts needed where the whole current passes
+   tt 110 C 3.3 V code 0: total 0.451 mA, limit factor 0.5: wires 54 %, via cuts 188 %, 8 cuts over, 2 cuts needed where the whole current passes
+   ss 110 C 2.97 V code 7: total 0.255 mA, limit factor 0.5: wires 30 %, via cuts 106 %, 8 cuts over, 2 cuts needed where the whole current passes
+   ff 110 C 3.63 V code 7: total 0.707 mA, limit factor 0.5: wires 84 %, via cuts 294 %, 8 cuts over, 3 cuts needed where the whole current passes
+vss: 1824 elements; port at (15,11) um = first pin (xdec); currents per case: tt 27C 0.464 mA, ff -40C 0.860 mA, tt 110C 0.451 mA, ss 110C 0.255 mA
+   worst m2: 84 % of the limit   m2 at (19,127) um, w 0.60: 1.18 mA/um (limit 1.40) ff 110 C code 7
+   worst m3: 69 % of the limit   m3 at (15,11) um, w 0.30: 2.36 mA/um (limit 3.40) ff 110 C code 7
+   worst m4: 35 % of the limit   m4 at (8,92) um, w 0.60: 1.18 mA/um (limit 3.40) ff 110 C code 7
+   worst via1: 0 % of the limit   via1 cut at (330,178) um: 0.000 mA (limit 0.29 per cut) ff -40 C code 7
+   worst via2: 294 % of the limit   via2 cut at (14,127) um: 0.707 mA (limit 0.24 per cut) ff 110 C code 7
+   worst via3: 294 % of the limit   via3 cut at (6,76) um: 0.707 mA (limit 0.24 per cut) ff 110 C code 7
+   port stack (vias at the port pin, where the whole supply current enters in this model): 294 %  via2 cut at (15,11) um: 0.707 mA (limit 0.24 per cut) ff 110 C code 7
 
-vdda: worst utilisation 298 % of the limit away from the port stack; port stack 298 %
-vss: worst utilisation 298 % of the limit away from the port stack; port stack 298 %
+vdda: worst utilisation 295 % of the limit away from the port stack; port stack 295 %
+vss: worst utilisation 294 % of the limit away from the port stack; port stack 294 %
