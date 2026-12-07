@@ -119,7 +119,7 @@ Notes on `verify_corners.py` (all 13 rows pass):
 - Run #19 (manual, `make verify`, before `verify-noise` was added to it): `verify` passed in 10 min 20 s, 13/13 spec rows, code staircase, Monte Carlo and capacitive-load sweep; its `verify_*` result files are identical to the committed `results/verify_*` (text identical, JSON within 2e-15 relative): https://github.com/alexandercoabad/Chipalooza4/actions/runs/47323477712
 - Copies of both run summaries are in `docs/ci/` (`run_18_reproduce_xschem.pdf`, `run_19_verify.pdf`). GitHub deletes run logs and artifacts after about 90 days; the committed `results/` files are the lasting record.
 
-Not covered, and not claimed: resistor and capacitor mismatch (the ngspice poly-resistor and MiM models carry no local mismatch), 1.8 V-device mismatch, supply sequencing, ESD, the resistance of the metal inside the blocks (the routing's wire resistance is in the post-layout netlist, `layout/top/pex/wrapped_pex_wr.spice`), electromigration, noise measurements.
+Not covered, and not claimed: resistor and capacitor mismatch (the ngspice poly-resistor and MiM models carry no local mismatch), 1.8 V-device mismatch, supply sequencing, ESD, the resistance of the metal inside the blocks (the routing's wire resistance is in the post-layout netlist, `layout/top/pex/wrapped_pex_wr.spice`), electromigration of the metal inside the blocks (the routed supply nets were checked: single via cuts exceed the limit above 100 C, see `layout/README.md`), noise measurements.
 
 ## Requirements
 

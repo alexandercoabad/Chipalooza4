@@ -164,3 +164,12 @@ Result: the noise at 100 kHz with the on-chip coupling bank is above the 35 nV/r
 | `README.md`, `layout/README.md`, `Makefile` | Text updated (wire resistance is in the netlist; noise numbers) |
 
 Result: with the wire resistance the peak gain is lower by 0.2 to 2.0 dB against the schematic (0.1 to 0.5 dB more than with C only), fL from -19 % to +3 %, fH by 4 to 28 %. Noise at 100 kHz in external-capacitor mode +0.5 to +1.1 %. In the passband of the on-chip banks +3.8 to +8.6 % (50 pF), +23 % (10 pF, code 7), at most 29.3 nV/rtHz at the hot corner. **At 100 kHz with the 50 pF bank, code 0, ss 110 C, 2.97 V the density is 34.6 nV/rtHz post-layout (limit 35, margin 1.1 %; schematic 33.7).** The documentation docx and the email to the organizer quote "3 to 19 %" and "about 4 % margin": both are superseded by this update.
+
+## Update 19 (7 Dec 2026): electromigration check of the supply nets
+
+| File | Change |
+|---|---|
+| `layout/common/em_check.py`, `layout/top/pex/em_check.txt` | New: block supply currents from an operating point of the wire-R netlist (8 cases), solved on the routed VDD_A / VSS networks; current per rectangle (mA/um) and per via cut against the PDK limits (`sky130_fd_pr.tlef`, Tj = 90 C; halved above 100 C) |
+| `Makefile`, `layout/README.md`, `README.md` | `make layout-em`; results and limits |
+
+Result: wires pass (28 % of the limit at tt 27 C, 54 % at tt 110 C, 85 % at ff 110 C). Single via2/via3 cuts on the supply trunks do not: 98 % at tt 27 C, 189 % at tt 110 C, 298 % at ff 110 C (6 of 51 VDD_A and 8 of 83 VSS cuts over the limit above 100 C); 2 to 3 cuts per junction are needed. Not changed in the layout; fix = via arrays at the supply junctions (router change, then DRC / LVS / extraction again).

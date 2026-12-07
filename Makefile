@@ -7,7 +7,7 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise xschem-sim clean
+.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-em layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload verify-noise   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
@@ -66,6 +66,9 @@ layout-pex: pdk                          ## parasitic extraction of the top (C, 
 
 layout-pex-noise: pdk                    ## post-layout noise: schematic / layout / layout + extracted C / + wire R, needs layout-pex first (about 1 minute) -> layout/top/pex/pex_noise_results.txt
 	python3 layout/common/pex_noise.py
+
+layout-em: pdk                          ## electromigration check of the routed VDD_A and VSS (needs layout-pex first, about 3 minutes) -> layout/top/pex/em_check.txt
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk SKY130PR=$(OPENEDA)/skywater-pdk-libs-sky130_fd_pr python3 layout/common/em_check.py
 
 layout-cells:                           ## all sub-block layouts: generate, Magic DRC, KLayout DRC, Netgen LVS + fault tests (about 30 min on 2 cores); needs tools/setup_open_pdks.sh
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk layout/common/run_all.sh
