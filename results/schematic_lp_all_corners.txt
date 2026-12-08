@@ -1,0 +1,10 @@
+Schematic AC sweep of the low-pass settings (xschem netlist, external-capacitor mode, real controls): 8 codes x 4 LP x 9 corners = 288 runs (0 without result). Corners: tt 27C, ss 110C, ff 110C, sf 110C, fs 110C, ss 0C, ff 0C, sf 0C, fs 0C.
+Limits: peak gain 10.5 to 27 dB; upper corner at least 0.5 MHz for the widest setting (LP 0); the other settings are programmable and have no minimum.
+
+LP 0: fH 0.695 MHz (code 7, ss 110C) to 6.90 MHz (code 0, ff 0C); peak gain 11.02 to 26.05 dB
+LP 1: fH 0.532 MHz (code 7, ss 110C) to 1.34 MHz (code 0, ff 110C); peak gain 11.02 to 26.05 dB
+LP 2: fH 0.287 MHz (code 7, ss 0C) to 0.42 MHz (code 0, ff 110C); peak gain 11.02 to 26.04 dB
+LP 3: fH 0.093 MHz (code 0, ss 0C) to 0.13 MHz (code 7, ff 110C); peak gain 10.98 to 26.01 dB
+
+fH falls with LP at every code and corner: yes
+runs outside the limits or not monotonic: 0

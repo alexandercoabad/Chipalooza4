@@ -1,4 +1,4 @@
-verify_mc.py: 50 samples of per-instance mismatch (all thick-oxide devices), tt 27 C 3.3 V; external-capacitor mode; time 173 s
+verify_mc.py: 50 samples of per-instance mismatch (all thick-oxide devices), tt 27 C 3.3 V; external-capacitor mode; time 182 s
 code 0: gain 11.500 dB, sigma 0.002 dB, min 11.496, max 11.505; error vs nominal -0.004 to +0.005 dB
 code 3: gain 17.502 dB, sigma 0.005 dB, min 17.489, max 17.516; error vs nominal -0.011 to +0.016 dB
 code 7: gain 25.501 dB, sigma 0.005 dB, min 25.489, max 25.512; error vs nominal -0.011 to +0.012 dB

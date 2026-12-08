@@ -221,3 +221,14 @@ Result: external-capacitor mode passes every row checked over 0 to 110 C (peak g
 | `README.md`, `docs/Amplifier_Project_Documentation.docx`, `.pdf` | One sentence added to the post-layout row / section |
 
 Result: 0 of 312 runs outside the limits (peak gain 10.5 to 27 dB, fL 100 kHz to 1.5 MHz, upper corner at least 0.5 MHz at code 7). Lowest peak gain 10.60 dB (10 pF, code 0, ss 110 C); fL 105.7 kHz (50 pF, ss -40 C) to 1.36 MHz; upper corner at least 1.09 MHz. The post-layout shortfall at 10 pF code 0 therefore comes from the extracted parasitics, not from the schematic.
+
+## Update 25 (9 Dec 2026): schematic and pre-layout tasks
+
+| File | Change |
+|---|---|
+| `layout/common/schem_lp.py`, `schem_lp_report.py`, `results/schematic_lp_0.json`, `_1.json`, `schematic_lp_all_corners.txt` | New: schematic AC sweep of the four low-pass settings, 8 codes x 9 corners (0 to 110 C), 288 runs |
+| `v2/sim/verify_mc.py` | Optional corner arguments (`N corner T VDD_A VDD_D`); `.nodeset v(a)` on the coupling node; results for tt unchanged |
+| `results/verify_mc_ss_110.txt`, `.json` | New: Monte Carlo at ss 110 C, 2.97 V / 1.62 V, 50 samples |
+| `README.md`, `docs/Amplifier_Project_Documentation.docx`, `.pdf`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Results added; the review summary now has the organizer's noise clarification, the bank and low-pass sweeps, the Monte Carlo at ss 110 C and the early layout status |
+
+Results: low-pass settings pass (peak gain 10.98 to 26.05 dB, widest-setting upper corner at least 0.695 MHz, corner falls with every setting at every code and corner). Monte Carlo at ss 110 C passes (gain sigma at most 0.015 dB, bias 0.497 to 0.498 of VDD_A, supply current at most 0.264 mA). The first ss 110 C run had 3 of 150 samples at 0 gain: the node between CEXT and the branches (capacitors and leakage only) was solved at -3e10 V by ngspice; with `.nodeset v(a)` all samples are valid, and the tt result is identical to before. Pin count against the challenge's resource list (rule 7): 3 dedicated pins (limit 3), 8 digital controls (24), 2 shared analog lines (4): inside.

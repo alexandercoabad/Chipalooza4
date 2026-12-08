@@ -1,0 +1,7 @@
+verify_mc.py: 50 samples of per-instance mismatch (all thick-oxide devices), ss 110 C 2.97 V; external-capacitor mode; time 177 s
+code 0: gain 11.017 dB, sigma 0.007 dB, min 11.002, max 11.031; error vs nominal -0.498 to -0.469 dB
+code 3: gain 16.606 dB, sigma 0.015 dB, min 16.570, max 16.647; error vs nominal -0.930 to -0.853 dB
+code 7: gain 23.916 dB, sigma 0.015 dB, min 23.881, max 23.950; error vs nominal -1.619 to -1.550 dB
+bias V(g): 1.4782 V, sigma 0.6 mV, range 1.477 to 1.479 V (0.497 to 0.498 of VDD_A)
+supply current (VDD_A + VDD_D): 0.263 mA, sigma 0.5 uA, max 0.264 mA
+TOTAL: PASS
