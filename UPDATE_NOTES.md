@@ -189,3 +189,35 @@ Result: the series resistance is 10.8 kohm in total (was 9.9). Supply rails: por
 ## Update 21 (8 Dec 2026): noise specification clarified by the organizer
 
 The challenge organizer (Tim Edwards) answered on 7 Dec 2026 that it is fine to clarify the specification and not to change the limits (option A of our message): for the on-chip coupling settings (10, 30, 50 pF) the 35 nV/rtHz limit is evaluated at the frequency of peak gain; the external-capacitor mode stays at 100 kHz. `README.md` (noise row and note), `submission.yaml` and `docs/Amplifier_Project_Documentation.docx` state this. The numbers are unchanged: external-capacitor mode 10.9 to 29.9 nV/rtHz at 100 kHz, on-chip banks at most 28.0 (schematic) and 29.4 (post-layout, with wire resistance) nV/rtHz at the gain peak, so the noise specification is met in every setting. The post-layout margin at 100 kHz with the 50 pF bank (1.1 %) no longer decides compliance. No change to the design or the layout.
+
+## Update 22 (8 Dec 2026): post-layout AC sweep over all corners, 9 misses documented
+
+| File | Change |
+|---|---|
+| `layout/top/pex/pex_sweep.py`, `pex_all_corners.txt` | Added: post-layout (layout + C + wire R) sweep of 8 codes x 3 on-chip banks x 9 corners = 216 runs |
+| `layout/top/pex/pex_attribution.txt` | New: the corners with a miss on the schematic, layout without parasitics, layout + C, layout + C + wire R |
+| `README.md`, `layout/README.md`, `submission.yaml`, `docs/Amplifier_Project_Documentation.docx`, `.pdf` | The 9 misses are stated as a known limitation |
+
+Result: 207 of 216 runs inside the limits; 9 outside, all at code 0: 10 pF peak gain 9.21 to 10.48 dB at 7 of 9 corners (limit 10.5), 30 pF 10.36 dB at ss 110 C, 50 pF fL 98.5 kHz at ss -40 C (limit 100). The schematic is inside the limits at those corners; the extracted capacitance causes most of the shortfall (about 1.1 to 1.2 dB at 10 pF, 0.4 dB at 30 pF, 5 kHz of fL at 50 pF), the wire resistance 0.1 to 0.2 dB. The design is frozen; the layout is not changed. The earlier statement in the documentation that the parasitic capacitance alone violates no specification row is withdrawn.
+
+## Update 23 (8 Dec 2026): post-layout results restricted to the required range 0 to 110 C, external-capacitor mode added
+
+The proposal's temperature row is 0 to 110 C; -40 C was only an extra. Update 22 counted 9 misses in the 216-run sweep (27, 110 and -40 C); 3 of them are at -40 C (two 10 pF runs and the 50 pF fL of 98.5 kHz). New runs: external-capacitor mode over 8 codes x 9 corners (0/27/110 C) and the on-chip banks at 0 C.
+
+| File | Change |
+|---|---|
+| `layout/top/pex/pex_range_0_110.txt`, `pex_sweep_ext.py`, `pex_sweep_0c.py` | New: results and scripts |
+| `layout/common/pex_tb.py` | External-capacitor mode (HP = 0) now has 1 uF on CEXT in the test bench (it had none; `pex_run.py` never used HP = 0) |
+| `README.md`, `layout/README.md`, `submission.yaml`, `docs/Amplifier_Project_Documentation.docx`, `.pdf` | Statements replaced |
+
+Result: external-capacitor mode passes every row checked over 0 to 110 C (peak gain 10.97 to 25.78 dB, gain step 1.63 to 2.16 dB, gain error -1.74 to +0.55 dB, upper corner at least 0.67 MHz, supply current 0.23 to 0.80 mA). On-chip banks, same range: the 50 pF bank is inside the limits (fL at least 102.0 kHz at ss 0 C); 9 runs miss the 10.5 dB peak-gain minimum, all at code 0: 10 pF at 8 of 9 corners (9.21 to 10.40 dB), 30 pF at ss 110 C (10.36 dB). Gain step and gain error are not evaluated for the on-chip banks (the proposal's Table 1 shows their peak below the design gain at high codes).
+
+## Update 24 (8 Dec 2026): schematic sweep of the on-chip banks
+
+| File | Change |
+|---|---|
+| `layout/common/schem_banks.py`, `schem_banks_report.py` | New: schematic AC sweep of the 10/30/50 pF banks, 8 codes x 13 corners (312 runs), and its report |
+| `results/schematic_banks_0.json`, `_1.json`, `schematic_banks_all_corners.txt` | New: raw results and summary |
+| `README.md`, `docs/Amplifier_Project_Documentation.docx`, `.pdf` | One sentence added to the post-layout row / section |
+
+Result: 0 of 312 runs outside the limits (peak gain 10.5 to 27 dB, fL 100 kHz to 1.5 MHz, upper corner at least 0.5 MHz at code 7). Lowest peak gain 10.60 dB (10 pF, code 0, ss 110 C); fL 105.7 kHz (50 pF, ss -40 C) to 1.36 MHz; upper corner at least 1.09 MHz. The post-layout shortfall at 10 pF code 0 therefore comes from the extracted parasitics, not from the schematic.

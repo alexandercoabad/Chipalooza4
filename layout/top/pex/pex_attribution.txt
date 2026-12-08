@@ -1,0 +1,27 @@
+Attribution of the post-layout misses of pex_all_corners.txt: the same test bench (pex_tb.py, low-pass off, controls hard-wired) on four netlists, for the corners where a limit is missed. Columns: (code, HP, corner, T, VDD_A, VDD_D) | netlist | peak gain dB | fL kHz. Limits: peak gain at least 10.5 dB, fL at least 100 kHz.
+(0, 1, 'tt', 27, 3.3, 1.8) | schematic | 11.42 | 548.7
+(0, 1, 'tt', 27, 3.3, 1.8) | layout, no parasitics | 11.37 | 545.7
+(0, 1, 'tt', 27, 3.3, 1.8) | layout + C | 10.23 | 471.8
+(0, 1, 'tt', 27, 3.3, 1.8) | layout + C + wire R | 10.06 | 459.5
+(0, 1, 'ss', 110, 2.97, 1.62) | schematic | 10.60 | 522.3
+(0, 1, 'ss', 110, 2.97, 1.62) | layout, no parasitics | 10.54 | 517.2
+(0, 1, 'ss', 110, 2.97, 1.62) | layout + C | 9.38 | 443.1
+(0, 1, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 9.21 | 433.0
+(0, 1, 'ss', -40, 2.97, 1.62) | schematic | 11.25 | 478.4
+(0, 1, 'ss', -40, 2.97, 1.62) | layout, no parasitics | 11.20 | 474.8
+(0, 1, 'ss', -40, 2.97, 1.62) | layout + C | 10.06 | 410.2
+(0, 1, 'ss', -40, 2.97, 1.62) | layout + C + wire R | 9.90 | 400.9
+(0, 1, 'ff', 110, 3.63, 1.98) | schematic | 11.31 | 603.2
+(0, 1, 'ff', 110, 3.63, 1.98) | layout, no parasitics | no result (ngspice did not converge)
+(0, 1, 'ff', 110, 3.63, 1.98) | layout + C | 10.11 | 516.9
+(0, 1, 'ff', 110, 3.63, 1.98) | layout + C + wire R | 9.93 | 502.0
+(0, 2, 'ss', 110, 2.97, 1.62) | schematic | 10.87 | 198.7
+(0, 2, 'ss', 110, 2.97, 1.62) | layout, no parasitics | 10.85 | 197.1
+(0, 2, 'ss', 110, 2.97, 1.62) | layout + C | 10.49 | 182.4
+(0, 2, 'ss', 110, 2.97, 1.62) | layout + C + wire R | 10.36 | 179.0
+(0, 3, 'ss', -40, 2.97, 1.62) | schematic | 11.39 | 105.7
+(0, 3, 'ss', -40, 2.97, 1.62) | layout, no parasitics | 11.38 | 105.0
+(0, 3, 'ss', -40, 2.97, 1.62) | layout + C | 11.25 | 100.0
+(0, 3, 'ss', -40, 2.97, 1.62) | layout + C + wire R | 11.14 | 98.5
+(The layout-without-parasitics netlist did not converge in ngspice for code 0, 10 pF, ff 110 C, 3.63 V; this does not affect the other netlists.)
+Schematic only, for the three remaining 10 pF misses (code 0, HP 1): sf 110 C 2.97 V: 10.84 dB, 539.6 kHz; sf -40 C 3.63 V: 11.77 dB, 539.3 kHz; fs 110 C 2.97 V: 10.93 dB, 552.1 kHz. The schematic is inside the limits in all 9 cases.

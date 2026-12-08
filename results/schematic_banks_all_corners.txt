@@ -1,0 +1,8 @@
+Schematic AC sweep of the on-chip coupling banks (xschem netlist, real controls, low-pass off, 100 kohm / 20 pF load): 8 codes x 3 banks x 13 corners = 312 runs (0 without result).
+Corners: tt 27C 3.3V, ss 110C 2.97V, ff -40C 3.63V, ss -40C 2.97V, ff 110C 3.63V, sf 110C 2.97V, fs -40C 3.63V, sf -40C 3.63V, fs 110C 2.97V, ss 0C 2.97V, ff 0C 3.63V, sf 0C 3.63V, fs 0C 3.63V.  Limits (proposal): peak gain 10.5 to 27 dB, fL 100 kHz to 1.5 MHz, upper corner at least 0.5 MHz (code 7).  The required temperature range is 0 to 110 C; -40 C is only an extra.
+
+10 pF: peak gain 10.60 dB (code 0, ss 110C) to 25.08 dB (code 7, ff -40C); fL 478.4 kHz (code 0, ss -40C) to 1356 kHz; fH at code 7 at least 1.80 MHz
+30 pF: peak gain 10.87 dB (code 0, ss 110C) to 25.89 dB (code 7, ff -40C); fL 173.5 kHz (code 0, ss -40C) to 657 kHz; fH at code 7 at least 1.26 MHz
+50 pF: peak gain 10.91 dB (code 0, ss 110C) to 26.06 dB (code 7, ff -40C); fL 105.7 kHz (code 0, ss -40C) to 446 kHz; fH at code 7 at least 1.09 MHz
+
+runs outside the limits: 0

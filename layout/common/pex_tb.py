@@ -16,7 +16,7 @@ def run(net, top, code, hp, lp, corner='tt', T=27, vdda=3.3, vddd=1.8, en=1, wor
     inst = 'Xdut ' + ' '.join('0' if p == 'vss' else nm(p) for p in ports) + ' ' + top + '\n'
     tb = f"* tb\n{mylib.lib(corner)}\n.temp {T}\n.option savecurrents\n" + body + '\n' + inst
     if nodeset: tb += f".nodeset v(tp_bias)={vdda/2}\n"          # only as a fallback: ngspice sometimes settles on a wrong (non-biased) operating point
-    tb += f"Vdda vdda 0 {vdda}\nVddd vddd 0 {vddd}\nVin in 0 dc 0 ac 1\nVmid vmid 0 {vdda/2}\nRload out vmid 100k\nCload out 0 20p\n"
+    tb += f"Vdda vdda 0 {vdda}\nVddd vddd 0 {vddd}\nVin in 0 dc 0 ac 1\n" + ("Cext in cext 1e-06\n" if hp == 0 else "") + f"Vmid vmid 0 {vdda/2}\nRload out vmid 100k\nCload out 0 20p\n"
     for p, v in ctl.items(): tb += f"V{nm(p)} {nm(p)} 0 {v}\n"
     tb += ".control\nop\nprint v(tp_bias) v(out) i(vdda) i(vddd)\nac dec 40 1e4 1e9\nlet gdb=db(v(out)/v(in))\nwrdata ac.txt gdb\nalter Vin ac = 0\nalter Vdda ac = 1\nac dec 40 1e4 1e9\nlet sdb=db(v(out))\nwrdata sup.txt sdb\n.endc\n.end\n"
     open(work + '/run.cir', 'w').write(tb); open(work + '/.spiceinit', 'w').write('set ngbehavior=hsa\nset skywaterpdk\noption noinit\n')

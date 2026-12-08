@@ -1,0 +1,28 @@
+Post-layout AC runs in the required temperature range 0 to 110 C (layout + extracted C + wire R, wrapped_pex_wr.spice; pex_sweep_ext.py and pex_sweep_0c.py; same test bench as pex_tb.py, low-pass off).
+The proposal's temperature row is 0 to 110 C (-40 C only extra); corners: tt 27 C 3.3 V, ss 110 C 2.97 V, ff 110 C 3.63 V, sf 110 C 2.97 V, fs 110 C 2.97 V and ss / ff / sf / fs at 0 C (2.97 or 3.63 V). The on-chip-bank runs at 27 and 110 C are in pex_all_corners.txt; the 0 C ones are here.
+
+External-capacitor mode (1 uF on CEXT), 8 codes x 9 corners = 72 runs:
+  peak gain 10.97 to 25.78 dB (limit 10.5 to 27)
+  gain step 1.63 to 2.16 dB (limit 1.6 to 2.2)
+  gain error vs nominal -1.74 to +0.55 dB (limit -3 to +2)
+  upper corner at least 0.67 MHz (limit 500 kHz)
+  supply current 0.231 to 0.802 mA (limit 1.2)
+  all inside the limits
+
+Per code, tt 27 C: peak gain 11.55, 13.47, 15.40, 17.42, 19.33, 21.36, 23.21, 25.27 dB
+
+On-chip coupling banks at 0 C (ss, ff, sf, fs), code x bank, peak gain dB / fL kHz:
+  ff 0C 3.63V 10 pF: 0:10.50/493  1:12.20/553  2:13.94/629  3:15.77/718  4:17.49/804  5:19.27/893  6:20.77/966  7:22.43/1044
+  ff 0C 3.63V 30 pF: 0:11.52/192  1:13.20/219  2:15.04/261  3:16.99/313  4:18.84/369  5:20.79/433  6:22.45/489  7:24.36/554
+  ff 0C 3.63V 50 pF: 0:11.74/119  1:13.40/136  2:15.26/164  3:17.24/200  4:19.13/241  5:21.13/288  6:22.82/332  7:24.79/386
+  ss 0C 2.97V 10 pF: 0:9.68/409  1:11.41/467  2:13.08/527  3:14.75/588  4:16.29/645  5:17.83/701  6:19.46/758  7:20.88/805
+  ss 0C 2.97V 30 pF: 0:10.74/164  1:12.57/196  2:14.34/231  3:16.16/272  4:17.84/312  5:19.56/354  6:21.40/401  7:23.08/442
+  ss 0C 2.97V 50 pF: 0:10.95/102  1:12.81/124  2:14.61/148  3:16.46/177  4:18.18/207  5:19.95/241  6:21.84/279  7:23.59/314
+  fs 0C 3.63V 10 pF: 0:10.40/481  1:12.10/542  2:13.84/617  3:15.65/701  4:17.35/783  5:19.10/868  6:20.63/939  7:22.26/1013
+  fs 0C 3.63V 30 pF: 0:11.42/188  1:13.12/216  2:14.95/257  3:16.88/308  4:18.71/362  5:20.63/422  6:22.31/477  7:24.19/539
+  fs 0C 3.63V 50 pF: 0:11.63/116  1:13.32/134  2:15.18/162  3:17.14/197  4:19.01/236  5:20.97/282  6:22.69/325  7:24.63/376
+  sf 0C 3.63V 10 pF: 0:10.27/465  1:12.01/529  2:13.77/604  3:15.58/688  4:17.27/767  5:19.01/848  6:20.50/916  7:22.11/986
+  sf 0C 3.63V 30 pF: 0:11.30/182  1:13.09/213  2:14.94/255  3:16.88/306  4:18.72/359  5:20.65/418  6:22.30/471  7:24.18/531
+  sf 0C 3.63V 50 pF: 0:11.52/113  1:13.30/133  2:15.19/161  3:17.16/197  4:19.03/235  5:21.00/280  6:22.70/322  7:24.65/372
+
+Runs outside the limits at 0 C: 10 pF code 0: ss 9.68 dB, sf 10.27 dB, fs 10.40 dB (limit 10.5); ff 10.50 dB is on the limit. 50 pF fL at least 102.0 kHz (ss, 0 C), 30 pF peak gain at least 10.74 dB.
