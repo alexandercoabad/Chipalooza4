@@ -22,3 +22,13 @@ jobs:
       - run: make verify-corners verify-transient verify-mc verify-cload verify-noise
       - uses: actions/upload-artifact@v4
         with: {name: verify-results, path: results/verify_*}
+  verify-extra:         # sweeps added later: on-chip coupling banks (312 runs), low-pass settings (288 runs), Monte Carlo at ss 110 C (manual, about 1 hour)
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy
+      - run: make verify-extra
+      - uses: actions/upload-artifact@v4
+        with: {name: verify-extra-results, path: "results/schematic_*_all_corners.txt\nresults/verify_mc_ss_110.txt"}
