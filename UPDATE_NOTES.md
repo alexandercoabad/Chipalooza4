@@ -252,3 +252,7 @@ Result: the supply currents are inside the limits (layout: at most 81 nA from VD
 | `README.md` | Both are mentioned in the file table and the verification section |
 
 The recipe lines were run here on the saved results (resume mode, instant) and the reports match the committed ones; the full recomputation takes about 1 hour and was not repeated for this change.
+
+## Update 28 (9 Dec 2026): CI run #64
+
+Manual run of all four jobs on commit 0b01c45: all passed (`reproduce` 36 s, `xschem` 28 s, `verify` 17 min 46 s, `verify-extra` 11 min 24 s). `README.md` lists the run; its summary is in `docs/ci/run_64_all_jobs.pdf`. The artifacts were compared with the committed `results/` files: `verify_corners`, `verify_mc`, `verify_mc_ss_110` (JSON), `verify_cload`, `verify_noise` and `verify_transient` differ only in the wall-clock `time` line (JSON within 2e-15 relative); `schematic_banks_all_corners.txt` and `schematic_lp_all_corners.txt` are byte-identical.
