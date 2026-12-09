@@ -26,7 +26,7 @@ The proposal and the schematic review summary are in `docs/`. Status: schematic 
 | `tools/` | `setup_open_pdks.sh`: builds Magic and the Sky130A PDK from pinned commits (from the dsm_adc entry) |
 | `final/gds/` | Copy of the final top GDS (`chipalooza_v2_amp.gds`). No LEF or header (`final/lef`, `final/vh`) yet |
 | `floorplan/`, `verification/{drc,lvs}/`, `netlist/{layout,pex}/`, `render/img/` | Template folders; the top-cell results are in `layout/top/` (DRC, LVS, `pex/`) and the pictures in `render/img/top_*.png` |
-| `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` and `xschem` (`make xschem-sim`, the xschem netlist simulated in ngspice) on every push and `verify` on demand |
+| `Makefile`, `.github/workflows/ci.yaml` | `make reproduce` (smoke test, schematic check, control truth tables) and `make verify` (adds the three `verify_*.py` runs); CI runs `reproduce` and `xschem` (`make xschem-sim`, the xschem netlist simulated in ngspice) on every push and `verify` on demand; `make verify-extra` (mismatch Monte Carlo at ss 110 °C, the 312-run on-chip-bank sweep and the 288-run low-pass sweep, about 1 hour on 2 cores) is the manual CI job `verify-extra` |
 | `results/` | Summary plots (`results/plots/`) and small JSON/text summaries from the gap-closing runs (no raw data dumps) |
 | `docs/` | `Chipalooza_Challenge4_proposal.docx` (proposal as submitted, not updated) and `Chipalooza_4_Schematic_Review_Summary.docx` (summary for the schematic design review, current numbers) and `Amplifier_Project_Documentation.docx` (project documentation: architecture, results, layout, post-layout simulation, limitations) |
 
@@ -48,7 +48,7 @@ Measured by an independent tester at 100 kHz, 20 mVpp in: 637, 222, 151, 340 mV 
 
 ## Verification status (schematic level; layout checks in `layout/README.md`)
 
-All checks below are schematic-level (ngspice, Sky130 models); the layout, DRC, LVS and post-layout simulation results are in `layout/README.md` and `layout/top/`. `make reproduce` runs the quick ones, `make verify` everything.
+All checks below are schematic-level (ngspice, Sky130 models); the layout, DRC, LVS and post-layout simulation results are in `layout/README.md` and `layout/top/`. `make reproduce` runs the quick ones, `make verify` the spec table, staircase, Monte Carlo, load and noise runs, and `make verify-extra` the later sweeps (on-chip banks, low-pass settings, Monte Carlo at ss 110 °C).
 
 | Check | Result | Where |
 |---|---|---|

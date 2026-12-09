@@ -242,3 +242,13 @@ Results: low-pass settings pass (peak gain 10.98 to 26.05 dB, widest-setting upp
 | `README.md`, `layout/README.md`, `docs/Amplifier_Project_Documentation.docx`, `.pdf`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Result added |
 
 Result: the supply currents are inside the limits (layout: at most 81 nA from VDD_A, 9.8 nA from VDD_D; schematic 80 and 9.3 nA). The parked output voltage is above the 10 mV limit in 4 of 18 layout runs: 10.24 mV (ss, 110 C) and 10.41 mV (fs, 110 C), both codes; the other 14 runs are at most 8.8 mV. The schematic gives 9.56 and 9.73 mV at the same corners, so the schematic passes (thin margin) and the layout misses by 0.24 to 0.41 mV. Known, not fixed (design frozen).
+
+## Update 27 (9 Dec 2026): make targets and CI job for the later sweeps
+
+| File | Change |
+|---|---|
+| `Makefile` | New targets `verify-mc-hot`, `verify-banks`, `verify-lp` and `verify-extra` (all three). `verify-banks` and `verify-lp` delete their saved JSON first, so a run recomputes everything (the scripts resume otherwise). `make verify` is unchanged |
+| `.github/workflows/ci.yaml` | New manual job `verify-extra` (about 1 hour, uploads `results/schematic_*_all_corners.txt` and `results/verify_mc_ss_110.txt`) |
+| `README.md` | Both are mentioned in the file table and the verification section |
+
+The recipe lines were run here on the saved results (resume mode, instant) and the reports match the committed ones; the full recomputation takes about 1 hour and was not repeated for this change.

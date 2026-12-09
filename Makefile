@@ -7,7 +7,7 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-em layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise xschem-sim clean
+.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-em layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise verify-banks verify-lp verify-mc-hot verify-extra xschem-sim clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload verify-noise   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
@@ -40,6 +40,21 @@ verify-noise: pdk                      ## noise of the full amplifier: 8 codes x
 
 verify-mc: pdk                          ## Monte Carlo of local mismatch (50 samples) -> results/verify_mc.txt
 	cd v2/sim && python3 verify_mc.py 50
+
+verify-mc-hot: pdk                      ## Monte Carlo of local mismatch at ss 110 C, 2.97 V / 1.62 V (50 samples, about 4 minutes) -> results/verify_mc_ss_110.txt
+	cd v2/sim && python3 verify_mc.py 50 ss 110 2.97 1.62
+
+verify-banks: pdk                       ## schematic sweep of the on-chip coupling banks, 8 codes x 3 banks x 13 corners = 312 runs (about 25 minutes on 2 cores; the saved results are deleted first) -> results/schematic_banks_all_corners.txt
+	rm -f results/schematic_banks_0.json results/schematic_banks_1.json
+	(python3 layout/common/schem_banks.py 0 & python3 layout/common/schem_banks.py 1 & wait)
+	python3 layout/common/schem_banks_report.py
+
+verify-lp: pdk                          ## schematic sweep of the four low-pass settings, 8 codes x 4 settings x 9 corners = 288 runs (about 30 minutes on 2 cores; the saved results are deleted first) -> results/schematic_lp_all_corners.txt
+	rm -f results/schematic_lp_0.json results/schematic_lp_1.json
+	(python3 layout/common/schem_lp.py 0 & python3 layout/common/schem_lp.py 1 & wait)
+	python3 layout/common/schem_lp_report.py
+
+verify-extra: verify-mc-hot verify-banks verify-lp   ## the sweeps added after the first verify (not part of 'make verify'; about 1 hour on 2 cores)
 
 xsky:                                   ## fetch the pinned xschem Sky130 symbols
 	@test -d $(XSKY_DIR)/.git || (mkdir -p $(dir $(XSKY_DIR)) && git clone -q https://github.com/StefanSchippers/xschem_sky130.git $(XSKY_DIR))
