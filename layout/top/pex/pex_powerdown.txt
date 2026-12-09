@@ -1,0 +1,11 @@
+Power-down (EN = 0), corners (process, T C, VDD_A, VDD_D): [('tt', 27, 3.3, 1.8), ('ss', 110, 2.97, 1.62), ('ff', 110, 3.63, 1.98), ('sf', 110, 2.97, 1.62), ('fs', 110, 2.97, 1.62), ('ss', 0, 2.97, 1.62), ('ff', 0, 3.63, 1.98), ('sf', 0, 3.63, 1.98), ('fs', 0, 3.63, 1.98)]
+Limits: I(VDD_A) and I(VDD_D) at most 1 uA, parked output below 10 mV
+
+schematic: 18 of 18 runs; I(VDD_A) max 79.78 nA (code 0, sf 110C); I(VDD_D) max 9.29 nA (code 7, fs 110C); output max 9.73 mV (code 0, fs 110C)
+  per run (code, corner, T C): 0 tt 27C: 6.59 mV, 1.8 nA, 0.58 nA; 7 tt 27C: 6.59 mV, 1.8 nA, 0.57 nA; 0 ss 110C: 9.56 mV, 4.4 nA, 0.65 nA; 7 ss 110C: 9.56 mV, 4.4 nA, 0.64 nA; 0 ff 110C: 7.94 mV, 55.9 nA, 3.83 nA; 7 ff 110C: 7.94 mV, 55.9 nA, 4.10 nA; 0 sf 110C: 7.38 mV, 79.8 nA, 1.62 nA; 7 sf 110C: 7.38 mV, 79.8 nA, 1.52 nA; 0 fs 110C: 9.73 mV, 6.6 nA, 8.17 nA; 7 fs 110C: 9.73 mV, 6.6 nA, 9.29 nA; 0 ss 0C: 6.54 mV, 1.4 nA, 0.51 nA; 7 ss 0C: 6.54 mV, 1.4 nA, 0.51 nA; 0 ff 0C: 5.62 mV, 1.9 nA, 0.63 nA; 7 ff 0C: 5.62 mV, 1.9 nA, 0.63 nA; 0 sf 0C: 5.55 mV, 2.1 nA, 0.63 nA; 7 sf 0C: 5.55 mV, 2.1 nA, 0.63 nA; 0 fs 0C: 7.03 mV, 1.7 nA, 0.63 nA; 7 fs 0C: 7.03 mV, 1.7 nA, 0.63 nA
+  runs with v(tp_bias) above 0.1 V (non-physical state): 0
+  limits met: yes
+layout + C + wire R: 18 of 18 runs; I(VDD_A) max 80.95 nA (code 0, sf 110C); I(VDD_D) max 9.77 nA (code 7, fs 110C); output max 10.41 mV (code 0, fs 110C)
+  per run (code, corner, T C): 0 tt 27C: 7.35 mV, 2.8 nA, 0.60 nA; 7 tt 27C: 7.35 mV, 2.8 nA, 0.60 nA; 0 ss 110C: 10.24 mV, 5.6 nA, 1.13 nA; 7 ss 110C: 10.24 mV, 5.6 nA, 1.13 nA; 0 ff 110C: 8.77 mV, 58.4 nA, 4.34 nA; 7 ff 110C: 8.77 mV, 58.4 nA, 4.61 nA; 0 sf 110C: 8.06 mV, 81.0 nA, 2.12 nA; 7 sf 110C: 8.06 mV, 81.0 nA, 2.03 nA; 0 fs 110C: 10.41 mV, 9.7 nA, 8.65 nA; 7 fs 110C: 10.41 mV, 9.7 nA, 9.77 nA; 0 ss 0C: 7.22 mV, 2.3 nA, 0.54 nA; 7 ss 0C: 7.22 mV, 2.3 nA, 0.53 nA; 0 ff 0C: 6.45 mV, 3.0 nA, 0.66 nA; 7 ff 0C: 6.45 mV, 3.0 nA, 0.66 nA; 0 sf 0C: 6.39 mV, 3.2 nA, 0.66 nA; 7 sf 0C: 6.39 mV, 3.2 nA, 0.66 nA; 0 fs 0C: 7.86 mV, 2.8 nA, 0.66 nA; 7 fs 0C: 7.86 mV, 2.8 nA, 0.66 nA
+  runs with v(tp_bias) above 0.1 V (non-physical state): 0
+  limits met: NO

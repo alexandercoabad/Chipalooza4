@@ -3,7 +3,7 @@ testbenches/xschem/chipalooza_v2_amp_tb_ac.sch (VDD_A 3.3 V, VDD_D 1.8 V, 100 kO
 usage: SKY130PR=<pdk clone> python3 pex_tb.py <netlist.spice> <top subckt> <code 0-7> <hp 0-3> <lp 0-3> [corner T vdda vddd]   netlist = file with all .subckt definitions"""
 import os, re, subprocess, sys, tempfile, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'v2', 'sim')); import mylib
-def run(net, top, code, hp, lp, corner='tt', T=27, vdda=3.3, vddd=1.8, en=1, work=None, nodeset=False):
+def run(net, top, code, hp, lp, corner='tt', T=27, vdda=3.3, vddd=1.8, en=1, work=None, nodeset=False, op_only=False):
     work = work or tempfile.mkdtemp(); body = open(net).read()
     body = re.sub(r'(\*\*\.subckt[^\n]*)\n\*\+', r'\1\n+', body)
     body = body.replace('**.subckt', '.subckt').replace('**.ends', '.ends')                  # the xschem netlist has the top level as a commented subckt
@@ -19,9 +19,13 @@ def run(net, top, code, hp, lp, corner='tt', T=27, vdda=3.3, vddd=1.8, en=1, wor
     tb += f"Vdda vdda 0 {vdda}\nVddd vddd 0 {vddd}\nVin in 0 dc 0 ac 1\n" + ("Cext in cext 1e-06\n" if hp == 0 else "") + f"Vmid vmid 0 {vdda/2}\nRload out vmid 100k\nCload out 0 20p\n"
     for p, v in ctl.items(): tb += f"V{nm(p)} {nm(p)} 0 {v}\n"
     tb += ".control\nop\nprint v(tp_bias) v(out) i(vdda) i(vddd)\nac dec 40 1e4 1e9\nlet gdb=db(v(out)/v(in))\nwrdata ac.txt gdb\nalter Vin ac = 0\nalter Vdda ac = 1\nac dec 40 1e4 1e9\nlet sdb=db(v(out))\nwrdata sup.txt sdb\n.endc\n.end\n"
+    if op_only: tb = tb.split('.control')[0] + ('.options rshunt=1e12\n.nodeset v(tp_bias)=0\n' if not en else '') + '.control\nop\nprint v(tp_bias) v(out) i(vdda) i(vddd)\n.endc\n.end\n'      # operating point only (power-down checks); rshunt=1e12 (a few nA in all, negligible) keeps ngspice off a non-physical state with v(tp_bias) above VDD_A
     open(work + '/run.cir', 'w').write(tb); open(work + '/.spiceinit', 'w').write('set ngbehavior=hsa\nset skywaterpdk\noption noinit\n')
     r = subprocess.run(['ngspice', '-b', 'run.cir'], cwd=work, capture_output=True, text=True, timeout=1800)
     bad = [l for l in (r.stdout + r.stderr).split('\n') if re.search(r"can't find|fatal|unknown subckt|no such|singular", l, re.I)]
+    if op_only:
+        sv = lambda k: float(re.search(k + r'\s*=\s*([-0-9.e+]+)', r.stdout).group(1)) if re.search(k + r'\s*=\s*([-0-9.e+]+)', r.stdout) else np.nan
+        return dict(vout=sv(r'v\(out\)'), idda=-sv(r'i\(vdda\)'), iddd=-sv(r'i\(vddd\)'), vtp=sv(r'v\(tp_bias\)'), bad=bad[:3])
     d = np.loadtxt(work + '/ac.txt'); f, g = d[:, 0], d[:, 1]; pk = g.max(); i = g.argmax()
     lo = np.where(g[:i] < pk - 3)[0]; hi = np.where(g[i:] < pk - 3)[0]
     lf = np.log10(f); fl = 10 ** np.interp(pk - 3, [g[lo[-1]], g[lo[-1] + 1]], [lf[lo[-1]], lf[lo[-1] + 1]]) if len(lo) else np.nan

@@ -232,3 +232,13 @@ Result: 0 of 312 runs outside the limits (peak gain 10.5 to 27 dB, fL 100 kHz to
 | `README.md`, `docs/Amplifier_Project_Documentation.docx`, `.pdf`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Results added; the review summary now has the organizer's noise clarification, the bank and low-pass sweeps, the Monte Carlo at ss 110 C and the early layout status |
 
 Results: low-pass settings pass (peak gain 10.98 to 26.05 dB, widest-setting upper corner at least 0.695 MHz, corner falls with every setting at every code and corner). Monte Carlo at ss 110 C passes (gain sigma at most 0.015 dB, bias 0.497 to 0.498 of VDD_A, supply current at most 0.264 mA). The first ss 110 C run had 3 of 150 samples at 0 gain: the node between CEXT and the branches (capacitors and leakage only) was solved at -3e10 V by ngspice; with `.nodeset v(a)` all samples are valid, and the tt result is identical to before. Pin count against the challenge's resource list (rule 7): 3 dedicated pins (limit 3), 8 digital controls (24), 2 shared analog lines (4): inside.
+
+## Update 26 (9 Dec 2026): post-layout power-down check
+
+| File | Change |
+|---|---|
+| `layout/top/pex/pex_powerdown.py`, `pex_powerdown.txt` | New: EN = 0 operating point of the schematic and of layout + C + wire R, codes 0 and 7, 9 corners from 0 to 110 C (18 runs each) |
+| `layout/common/pex_tb.py` | New `op_only` mode (operating point with `rshunt=1e12` and a `tp_bias` nodeset): without rshunt ngspice settled on a non-physical state (v(tp_bias) above VDD_A, 0.3 mA) in some layout runs |
+| `README.md`, `layout/README.md`, `docs/Amplifier_Project_Documentation.docx`, `.pdf`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` | Result added |
+
+Result: the supply currents are inside the limits (layout: at most 81 nA from VDD_A, 9.8 nA from VDD_D; schematic 80 and 9.3 nA). The parked output voltage is above the 10 mV limit in 4 of 18 layout runs: 10.24 mV (ss, 110 C) and 10.41 mV (fs, 110 C), both codes; the other 14 runs are at most 8.8 mV. The schematic gives 9.56 and 9.73 mV at the same corners, so the schematic passes (thin margin) and the layout misses by 0.24 to 0.41 mV. Known, not fixed (design frozen).
