@@ -67,6 +67,28 @@ All checks below are schematic-level (ngspice, Sky130 models); the layout, DRC, 
 | PVT with ideal controls (480 runs): gain, step, input impedance, bias, upper corner | gain error -1.58/+0.86 dB, step 1.70 to 2.18 dB (monotonic), Zin 4.94 to 29.42 kohm | `results/pvt_summary.txt` |
 | THD (worst -45.8 dB at 1 Vpp, limit -40 dB), settling after enable (worst 9.8 µs, limit 50 µs), load, R/C corners, upper corner | pass; re-run with the 16/48 um switches on codes 6 and 7 | `results/gaps_*.json`, `results/fh_results.txt`, `results/plots/` |
 
+### Specification table (schematic, full amplifier with real controls, 9 corners, 216 runs)
+
+All 13 rows pass (`results/verify_corners.txt`, recreated by `make verify-corners`). Corners: tt 27 °C, 3.3 V / 1.8 V, and ss, ff, sf, fs at -40 °C and 110 °C with VDD_A 2.97 to 3.63 V and VDD_D 1.62 to 1.98 V (the combinations are listed in the first line of the results file). External-capacitor mode = 1 µF on CEXT, gain at 100 kHz. Post-layout results and the known post-layout misses are in `layout/README.md` and in the verification table above.
+
+| Specification | Limit | Simulated | Result |
+|---|---|---|---|
+| Midband gain | 10.5 to 27 dB | 11.02 to 26.36 dB | PASS |
+| Gain error vs nominal | -3 to +2 dB | -1.59 dB (code 7, ss 110 °C) to +0.86 dB (code 7, ff -40 °C) | PASS |
+| Gain step, monotonic | 1.6 to 2.2 dB | 1.70 dB (codes 6->7, ss 110 °C) to 2.18 dB (codes 6->7, ff -40 °C) | PASS |
+| Input impedance (100 kHz) | 4 to 32 kΩ | 4.93 to 29.42 kΩ | PASS |
+| Bias point | 0.44 to 0.55 of VDD_A | 0.458 to 0.538 (V(g) 1.380 to 1.904 V) | PASS |
+| Supply current, enabled | <= 1.2 mA (VDD_A + VDD_D) | 0.230 to 0.926 mA (core + decoder + level shifters) | PASS |
+| On-chip high-pass corner | 100 kHz to 1.5 MHz | 106 kHz to 1.36 MHz | PASS |
+| Peak gain with the on-chip bank | 10.5 to 27 dB | 10.60 to 26.06 dB | PASS |
+| Upper corner, widest setting, code 7 | >= 500 kHz | 0.70 to 1.45 MHz | PASS |
+| Upper corner decreases with every low-pass setting (codes 0 and 7) | monotonic | all corners | PASS |
+| Power-down current VDD_A | <= 1 µA | 78.73 nA max | PASS |
+| Power-down current VDD_D | <= 1 µA | 7.8 nA max (code 0, hp 0, lp 0, fs 110 °C, 2.97 V); 0.1 nA at 27 °C and below | PASS |
+| Power-down output | < 10 mV | 9.73 mV max | PASS |
+
+Not rows of this table but also checked at schematic level: noise (35 nV/√Hz at 100 kHz in external-capacitor mode, at the gain peak for the on-chip banks, see the organizer's clarification below), THD, settling, load stability, Monte Carlo, the 312-run on-chip-bank sweep and the 288-run low-pass sweep.
+
 Notes on `verify_corners.py` (all 13 rows pass):
 - **Gain step.** Simulated steps are 1.70 to 2.18 dB (codes 6 to 7 at both extremes), inside the 1.6 to 2.2 dB window. The earlier version failed at 2.24 dB (ff, 3.63 V, -40 C): the 6 to 7 step spread was 0.62 dB, wider than the 0.6 dB window, mostly from the on-resistance of the branch transmission gate in series with the 3.1 kohm code 7 resistor. The switches of codes 6 and 7 are now 16/48 um (`TG_SCALE` in `v2.py`; codes 0 to 5 stay 8/24 um) and their input resistors were re-solved to 4701 and 3341 ohm for 23.5 and 25.5 dB at tt. Cost: a little more area, and 0.70 MHz instead of 0.73 MHz as the lowest upper corner at code 7 (limit 0.5 MHz).
 - **Power-down current from VDD_D.** The 1.8 V decoder devices were lengthened from 0.15 to 0.25 um (`LDEC` in `ctl.py`). The VDD_D power-down current (EN = 0) is 7.8 nA worst case (code 0, fs, 110 C, VDD_A 2.97 V / VDD_D 1.62 V) against the 1 uA limit, and at most 0.1 nA at 27 C and below; the VDD_A current is at most 79 nA everywhere. The 0.15 um version leaked up to 7.6 uA at 110 C (`verify_corners_L0.15.txt`, `ctl_leak_study.txt`).

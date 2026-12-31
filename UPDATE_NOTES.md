@@ -276,3 +276,7 @@ Added `docs/Chipalooza_4_Amplifier_Schematic.pdf`, `.png` and `.svg`: a hand-dra
 The leaf cells are now drawn with wires as well: the transmission gates (`v2_tg_rin`, `v2_tg_rin2x`, `v2_tg_cc`, `v2_tg_cf`: pfet row over nfet row with shared a, b, gate and bulk buses), `v2_inv18` and the two NANDs (parallel pfets, series nfets). Only the decoder and the control block (instances only) remain label-connected; the supplies and controls are labels in every cell. Changed: `scripts/gen_v2_xschem.py`, the regenerated `schematic/xschem/*.sch`, `netlist/schematic/chipalooza_v2_amp.spice` and four pictures in `render/img/`.
 
 Checks: `check_v2_xschem.py` passes (362 devices match, 8 injected faults rejected). Every wire of every sheet was deleted one at a time (866 deletions in 16 sheets) and the check rejected all of them (this test is not part of the repository). `make xschem-sim` passes (25.04 dB, 447 kHz, 1.41 MHz, no ngspice problems); the xschem netlist is functionally unchanged.
+
+## Update 33 (31 Dec 2026): specification table in the README
+
+`README.md` now contains the 13-row specification table (limit, simulated range, result) of the schematic check as a subsection of the verification status, taken from `results/verify_corners.txt`. Before, the README only said "13 of 13 rows pass" and pointed to the results file; the table itself was in the review summary and in the project documentation. No numbers changed.
