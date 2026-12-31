@@ -1,6 +1,6 @@
 """Generate xschem schematics (.sch/.sym) of the Chipalooza #4 v2 inverter amplifier from the netlist generators in ../sim (v2.py, ctl.py).
 
-Method (same as schem/gen_xschem.py of the dsm_adc repository): the top cell, the core amplifier (v2_core), the three switch banks and the level shifters are drawn with wires (signal nets, parallel unit devices, drain and gate pairs; supplies and control buses stay as labels);
+Method (same as schem/gen_xschem.py of the dsm_adc repository): the top cell, the core amplifier (v2_core), the three switch banks, the level shifters and the leaf cells (transmission gates, inverter, NANDs) are drawn with wires (signal nets, parallel unit devices, drain and gate pairs; supplies and control buses stay as labels);
 the decoder and the control block carry a net label (lab_pin) on every pin, so connectivity is exactly the netlist; placement is generated, not hand-arranged.  The blocks are built by calling the functions that the simulations use
 (v2.mos, v2.res, v2.tg, ctl.inv18, ctl.nand18, ctl.shifter, ctl.mos5), so the schematic cannot drift from the simulated circuit.
 
@@ -347,6 +347,64 @@ def shifter_sch(name, ports, lines):
             sc.wire(x - 20, 0, x - 50, 0); sc.lpin(x - 50, 0, gp, 'l'); sc.wire(x - 20, 200, x - 50, 200); sc.lpin(x - 50, 200, gn, 'l')
     return sc
 
+def tg_sch(name, ports, lines):
+    """transmission gate drawn with wires: pfet row over nfet row, parallel unit devices; a and b are joined by one link each, gates and bulks are buses."""
+    sc = Sch(); sc.b.append('T {%s - generated from the simulation netlist generators; transmission gate, parallel unit devices on shared buses} -300 -200 0 0 0.5 0.5 {}\n' % name)
+    for i, pt in enumerate(ports): sc.port(-700, i * 30, pt)
+    pl = [l for l in lines if 'pfet' in l]; nl = [l for l in lines if 'nfet' in l]; PITCH = 200
+    for l in pl: assert parse_dev(l)[2][0] == 'a' and parse_dev(l)[2][2] == 'b' and parse_dev(l)[2][1] == 'enb' and parse_dev(l)[2][3] == 'vdda'
+    for l in nl: assert parse_dev(l)[2] == ['a', 'en', 'b', 'vss']
+    def row(ls, y, gate, body, by, gdy):
+        xs = [i * PITCH for i in range(len(ls))]
+        for l, x in zip(ls, xs): dev_comp(sc, l, x, y)
+        sc.chain([(x + 20, y - 30) for x in xs]); sc.chain([(x + 20, y + 30) for x in xs]); gy = y + gdy
+        for x in xs: sc.wire(x - 20, y, x - 20, gy)
+        sc.chain([(x - 20, gy) for x in xs]); sc.wire(xs[0] - 20, gy, xs[0] - 50, gy); sc.lpin(xs[0] - 50, gy, gate, 'l')
+        sc.chain([(x + 50, by) for x in xs]); sc.wire(xs[-1] + 50, by, xs[-1] + 90, by); sc.lpin(xs[-1] + 90, by, body, 'r')
+        for x in xs: sc.wire(x + 20, y, x + 50, y); sc.wire(x + 50, y, x + 50, by)
+        return xs
+    xp = row(pl, 0, 'enb', 'vdda', -70, 70); xn = row(nl, 200, 'en', 'vss', 300, -70)
+    XL = -120; XR = max(xp[-1], xn[-1]) + 150
+    sc.chain([(xp[0] + 20, 30), (XL, 30), (XL, 100), (XL, 170), (xn[0] + 20, 170)]); sc.wire(XL, 100, XL - 30, 100); sc.lpin(XL - 30, 100, 'a', 'l')
+    sc.chain([(xp[-1] + 20, -30), (XR, -30), (XR, 100), (XR, 230), (xn[-1] + 20, 230)]); sc.wire(XR, 100, XR + 30, 100); sc.lpin(XR + 30, 100, 'b', 'r')
+    return sc
+
+def inv_sch(name, ports, lines):
+    sc = Sch(); sc.b.append('T {%s - generated from the simulation netlist generators; inverter} -300 -200 0 0 0.5 0.5 {}\n' % name)
+    for i, pt in enumerate(ports): sc.port(-700, i * 30, pt)
+    ln = {l.split()[0]: l for l in lines}; pn, nn = ln['Xpx'], ln['Xnx']
+    dev_comp(sc, pn, 0, 0); dev_comp(sc, nn, 0, 200)
+    assert parse_dev(pn)[2] == ['y', 'a', 'vddd', 'vddd'] and parse_dev(nn)[2] == ['y', 'a', 'vss', 'vss']
+    sc.chain([(20, 30), (20, 100), (20, 170)]); sc.wire(20, 100, 60, 100); sc.lpin(60, 100, 'y', 'r')
+    sc.wire(20, 0, 20, -30); sc.wire(20, -30, 20, -60); sc.lpin(20, -60, 'vddd', 'r')
+    sc.wire(20, 200, 20, 230); sc.wire(20, 230, 20, 260); sc.lpin(20, 260, 'vss', 'r')
+    sc.chain([(-20, 0), (-20, 100), (-20, 200)]); sc.wire(-20, 100, -60, 100); sc.lpin(-60, 100, 'a', 'l')
+    return sc
+
+def nand_sch(name, ports, lines):
+    """NAND: the parallel pfets side by side (sources and drains on buses), the series nfets stacked in the first column."""
+    sc = Sch(); sc.b.append('T {%s - generated from the simulation netlist generators; NAND, nfets in series} -300 -200 0 0 0.5 0.5 {}\n' % name)
+    for i, pt in enumerate(ports): sc.port(-700, i * 30, pt)
+    ln = {l.split()[0]: l for l in lines}; N = len([k for k in ln if k.startswith('Xpx_')]); PX = 250
+    gate = []
+    for i in range(N):
+        pd, pg, ps, pb = parse_dev(ln[f'Xpx_{i}'])[2]; nd, ng, nsrc, nb = parse_dev(ln[f'Xnx_{i}'])[2]
+        assert (pd, ps, pb) == ('y', 'vddd', 'vddd') and nb == 'vss' and pg == ng; gate.append(pg)
+        assert nd == ('y' if i == 0 else f'x_m{i-1}') and nsrc == ('vss' if i == N - 1 else f'x_m{i}')
+        px = i * PX; ny = 200 * (i + 1)
+        dev_comp(sc, ln[f'Xpx_{i}'], px, 0); dev_comp(sc, ln[f'Xnx_{i}'], 0, ny)
+        sc.wire(px + 20, 0, px + 20, -30)                                              # p body to its source
+        if i == 0:
+            sc.chain([(-20, 0), (-20, 100), (-20, ny)]); sc.wire(-20, 100, -60, 100); sc.lpin(-60, 100, pg, 'l')
+        else:
+            sc.wire(px - 20, 0, px - 50, 0); sc.lpin(px - 50, 0, pg, 'l'); sc.wire(-20, ny, -60, ny); sc.lpin(-60, ny, pg, 'l')
+        if i < N - 1: sc.wire(20, ny, 260, ny); sc.lpin(260, ny, 'vss', 'r')       # n body (the last one is tied to its source)
+        if i < N - 1: sc.wire(20, ny + 30, 20, ny + 170)                              # series node to the next nfet
+    sc.chain([(i * PX + 20, -30) for i in range(N)]); sc.wire(20, -30, 20, -60); sc.lpin(20, -60, 'vddd', 'r')
+    sc.chain([(i * PX + 20, 30) for i in range(N)]); sc.chain([(20, 30), (20, 100), (20, 170)]); sc.wire(20, 100, 60, 100); sc.lpin(60, 100, 'y', 'r')
+    last = 200 * N; sc.wire(20, last, 20, last + 30); sc.wire(20, last + 30, 20, last + 60); sc.lpin(20, last + 60, 'vss', 'r')
+    return sc
+
 def leaf_sch(name, ports, lines):
     sc = Sch(); sc.b.append('T {%s - generated from the simulation netlist generators (nets connected by labels)} -300 -150 0 0 0.4 0.4 {}\n' % name)
     for i, p in enumerate(ports): sc.port(-300, i * 30, p)
@@ -378,7 +436,7 @@ def hier_sch(name, ports, rows):
     return sc
 
 for n, (ports, lines) in LEAF.items():
-    write(n + '.sch', (core_sch(ports, lines) if n == 'v2_core' else shifter_sch(n, ports, lines) if n.startswith('v2_lvlup') else leaf_sch(n, ports, lines)).text()); write(n + '.sym', SYM[n][0])
+    write(n + '.sch', (core_sch(ports, lines) if n == 'v2_core' else shifter_sch(n, ports, lines) if n.startswith('v2_lvlup') else tg_sch(n, ports, lines) if n.startswith('v2_tg') else inv_sch(n, ports, lines) if n == 'v2_inv18' else nand_sch(n, ports, lines) if n.startswith('v2_nand') else leaf_sch(n, ports, lines)).text()); write(n + '.sym', SYM[n][0])
 for n, (ports, rows) in HIER.items():
     write(n + '.sch', (top_sch(n, ports, rows) if n == TOP else bank_sch(n, ports, rows) if n in ('v2_rin_bank', 'v2_cc_bank', 'v2_cf_bank') else hier_sch(n, ports, rows)).text()); write(n + '.sym', SYM[n][0])
 

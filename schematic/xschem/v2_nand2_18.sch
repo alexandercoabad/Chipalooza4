@@ -4,45 +4,37 @@ K {}
 V {}
 S {}
 E {}
-T {v2_nand2_18 - generated from the simulation netlist generators (nets connected by labels)} -300 -150 0 0 0.4 0.4 {}
-C {devices/iopin.sym} -300 0 0 0 {name=p1 lab=a}
-C {devices/iopin.sym} -300 30 0 0 {name=p2 lab=b}
-C {devices/iopin.sym} -300 60 0 0 {name=p3 lab=y}
-C {devices/iopin.sym} -300 90 0 0 {name=p4 lab=vddd}
-C {devices/iopin.sym} -300 120 0 0 {name=p5 lab=vss}
-C {sky130_fd_pr/nfet_01v8.sym} 0 0 0 0 {name=nx_0 L=0.25 W=2.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=nfet_01v8 spiceprefix=X}
-N 20 -30 50 -30 {lab=y}
-C {devices/lab_pin.sym} 50 -30 0 1 {name=p6 sig_type=std_logic lab=y}
-N 20 30 50 30 {lab=x_m0}
-C {devices/lab_pin.sym} 50 30 0 1 {name=p7 sig_type=std_logic lab=x_m0}
-N -20 0 -50 0 {lab=a}
-C {devices/lab_pin.sym} -50 0 0 0 {name=p8 sig_type=std_logic lab=a}
-N 20 0 50 0 {lab=vss}
-C {devices/lab_pin.sym} 50 0 0 1 {name=p9 sig_type=std_logic lab=vss}
-C {sky130_fd_pr/nfet_01v8.sym} 0 140 0 0 {name=nx_1 L=0.25 W=2.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=nfet_01v8 spiceprefix=X}
-N 20 110 50 110 {lab=x_m0}
-C {devices/lab_pin.sym} 50 110 0 1 {name=p10 sig_type=std_logic lab=x_m0}
-N 20 170 50 170 {lab=vss}
-C {devices/lab_pin.sym} 50 170 0 1 {name=p11 sig_type=std_logic lab=vss}
-N -20 140 -50 140 {lab=b}
-C {devices/lab_pin.sym} -50 140 0 0 {name=p12 sig_type=std_logic lab=b}
-N 20 140 50 140 {lab=vss}
-C {devices/lab_pin.sym} 50 140 0 1 {name=p13 sig_type=std_logic lab=vss}
-C {sky130_fd_pr/pfet_01v8.sym} 0 280 0 0 {name=px_0 L=0.25 W=1.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X}
-N 20 250 50 250 {lab=vddd}
-C {devices/lab_pin.sym} 50 250 0 1 {name=p14 sig_type=std_logic lab=vddd}
-N 20 310 50 310 {lab=y}
-C {devices/lab_pin.sym} 50 310 0 1 {name=p15 sig_type=std_logic lab=y}
-N -20 280 -50 280 {lab=a}
-C {devices/lab_pin.sym} -50 280 0 0 {name=p16 sig_type=std_logic lab=a}
-N 20 280 50 280 {lab=vddd}
-C {devices/lab_pin.sym} 50 280 0 1 {name=p17 sig_type=std_logic lab=vddd}
-C {sky130_fd_pr/pfet_01v8.sym} 0 420 0 0 {name=px_1 L=0.25 W=1.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X}
-N 20 390 50 390 {lab=vddd}
-C {devices/lab_pin.sym} 50 390 0 1 {name=p18 sig_type=std_logic lab=vddd}
-N 20 450 50 450 {lab=y}
-C {devices/lab_pin.sym} 50 450 0 1 {name=p19 sig_type=std_logic lab=y}
-N -20 420 -50 420 {lab=b}
-C {devices/lab_pin.sym} -50 420 0 0 {name=p20 sig_type=std_logic lab=b}
-N 20 420 50 420 {lab=vddd}
-C {devices/lab_pin.sym} 50 420 0 1 {name=p21 sig_type=std_logic lab=vddd}
+T {v2_nand2_18 - generated from the simulation netlist generators; NAND, nfets in series} -300 -200 0 0 0.5 0.5 {}
+C {devices/iopin.sym} -700 0 0 0 {name=p1 lab=a}
+C {devices/iopin.sym} -700 30 0 0 {name=p2 lab=b}
+C {devices/iopin.sym} -700 60 0 0 {name=p3 lab=y}
+C {devices/iopin.sym} -700 90 0 0 {name=p4 lab=vddd}
+C {devices/iopin.sym} -700 120 0 0 {name=p5 lab=vss}
+C {sky130_fd_pr/pfet_01v8.sym} 0 0 0 0 {name=px_0 L=0.25 W=1.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X}
+C {sky130_fd_pr/nfet_01v8.sym} 0 200 0 0 {name=nx_0 L=0.25 W=2.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=nfet_01v8 spiceprefix=X}
+N 20 0 20 -30 {}
+N -20 0 -20 100 {}
+N -20 100 -20 200 {}
+N -20 100 -60 100 {}
+C {devices/lab_pin.sym} -60 100 0 0 {name=p6 sig_type=std_logic lab=a}
+N 20 200 260 200 {}
+C {devices/lab_pin.sym} 260 200 0 1 {name=p7 sig_type=std_logic lab=vss}
+N 20 230 20 370 {}
+C {sky130_fd_pr/pfet_01v8.sym} 250 0 0 0 {name=px_1 L=0.25 W=1.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X}
+C {sky130_fd_pr/nfet_01v8.sym} 0 400 0 0 {name=nx_1 L=0.25 W=2.0 nf=1 mult=1 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')" pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')" as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')" ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')" nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')" sa=0 sb=0 sd=0 model=nfet_01v8 spiceprefix=X}
+N 270 0 270 -30 {}
+N 230 0 200 0 {}
+C {devices/lab_pin.sym} 200 0 0 0 {name=p8 sig_type=std_logic lab=b}
+N -20 400 -60 400 {}
+C {devices/lab_pin.sym} -60 400 0 0 {name=p9 sig_type=std_logic lab=b}
+N 20 -30 270 -30 {}
+N 20 -30 20 -60 {}
+C {devices/lab_pin.sym} 20 -60 0 1 {name=p10 sig_type=std_logic lab=vddd}
+N 20 30 270 30 {}
+N 20 30 20 100 {}
+N 20 100 20 170 {}
+N 20 100 60 100 {}
+C {devices/lab_pin.sym} 60 100 0 1 {name=p11 sig_type=std_logic lab=y}
+N 20 400 20 430 {}
+N 20 430 20 460 {}
+C {devices/lab_pin.sym} 20 460 0 1 {name=p12 sig_type=std_logic lab=vss}

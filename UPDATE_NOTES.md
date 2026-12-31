@@ -270,3 +270,9 @@ Checks run: `check_v2_xschem.py` passes (362 devices match the simulation netlis
 ## Update 31 (31 Dec 2026): textbook-style schematic drawing
 
 Added `docs/Chipalooza_4_Amplifier_Schematic.pdf`, `.png` and `.svg`: a hand-drawn style diagram of the whole circuit for readers who do not open xschem (coupling bank Cc 10/30/50 pF, input-resistor bank R0 to R7 with switches, inverter with header and footer enable devices and the pull-down, Rf = 100 kOhm, feedback-capacitor bank 1/4/16 pF, and the 1.8 V control block). Component values and device sizes (total W/L of the parallel unit devices) were taken from the simulation netlist. The drawing is documentation only: the xschem schematics remain the source that is checked against the simulated netlist. `README.md` lists the files. The drawing was checked line by line against the flat netlist (topology, W/L totals, R and C values, switch controls, bulk connections, 15 level shifters).
+
+## Update 32 (31 Dec 2026): wired leaf cells
+
+The leaf cells are now drawn with wires as well: the transmission gates (`v2_tg_rin`, `v2_tg_rin2x`, `v2_tg_cc`, `v2_tg_cf`: pfet row over nfet row with shared a, b, gate and bulk buses), `v2_inv18` and the two NANDs (parallel pfets, series nfets). Only the decoder and the control block (instances only) remain label-connected; the supplies and controls are labels in every cell. Changed: `scripts/gen_v2_xschem.py`, the regenerated `schematic/xschem/*.sch`, `netlist/schematic/chipalooza_v2_amp.spice` and four pictures in `render/img/`.
+
+Checks: `check_v2_xschem.py` passes (362 devices match, 8 injected faults rejected). Every wire of every sheet was deleted one at a time (866 deletions in 16 sheets) and the check rejected all of them (this test is not part of the repository). `make xschem-sim` passes (25.04 dB, 447 kHz, 1.41 MHz, no ngspice problems); the xschem netlist is functionally unchanged.

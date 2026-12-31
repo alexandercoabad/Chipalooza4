@@ -314,12 +314,6 @@ xsh_en en_in en enb vddd vdda vss v2_lvlup_en
 *.iopin enb
 *.iopin vdda
 *.iopin vss
-Xxn_0 a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
-+ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
-+ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xxn_1 a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
-+ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
-+ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 Xxp_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
@@ -338,6 +332,12 @@ Xxp_4 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('in
 Xxp_5 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xxn_0 a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xxn_1 a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 .ends
 
 
@@ -351,10 +351,10 @@ Xxp_5 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=16.0000 nf=1 ad=expr('in
 *.iopin enb
 *.iopin vdda
 *.iopin vss
-Xtnx a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=8 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xtpx a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=24 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xtpx a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=24 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xtnx a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=8 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 .ends
@@ -370,10 +370,10 @@ Xtpx a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=24 nf=1 ad=expr('int((@nf
 *.iopin enb
 *.iopin vdda
 *.iopin vss
-Xtnx a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xtpx a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=48 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xtpx a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=48 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xtnx a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=16 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 .ends
@@ -389,10 +389,10 @@ Xtpx a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=48 nf=1 ad=expr('int((@nf
 *.iopin enb
 *.iopin vdda
 *.iopin vss
-Xxn_0 a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xxp_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=6.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xxp_0 a enb b vdda sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=6.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xxn_0 a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2.0000 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 .ends
@@ -558,10 +558,10 @@ Xxbn2_0 outb x_n vss vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=8.0000 nf=1 ad=exp
 *.iopin y
 *.iopin vddd
 *.iopin vss
-Xnx y a vss vss sky130_fd_pr__nfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xpx y a vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=2.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xpx y a vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=2.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
+Xnx y a vss vss sky130_fd_pr__nfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 .ends
@@ -577,22 +577,22 @@ Xpx y a vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=2.0 nf=1 ad=expr('int((@nf + 
 *.iopin y
 *.iopin vddd
 *.iopin vss
-Xnx_0 y a x_m0 vss sky130_fd_pr__nfet_01v8 L=0.25 W=3.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
-+ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
-+ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xnx_1 x_m0 b x_m1 vss sky130_fd_pr__nfet_01v8 L=0.25 W=3.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
-+ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
-+ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xnx_2 x_m1 c vss vss sky130_fd_pr__nfet_01v8 L=0.25 W=3.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
-+ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
-+ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 Xpx_0 y a vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xnx_0 y a net1 vss sky130_fd_pr__nfet_01v8 L=0.25 W=3.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 Xpx_1 y b vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xnx_1 net1 b net2 vss sky130_fd_pr__nfet_01v8 L=0.25 W=3.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 Xpx_2 y c vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xnx_2 net2 c vss vss sky130_fd_pr__nfet_01v8 L=0.25 W=3.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 .ends
@@ -607,16 +607,16 @@ Xpx_2 y c vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf 
 *.iopin y
 *.iopin vddd
 *.iopin vss
-Xnx_0 y a x_m0 vss sky130_fd_pr__nfet_01v8 L=0.25 W=2.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
-+ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
-+ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xnx_1 x_m0 b vss vss sky130_fd_pr__nfet_01v8 L=0.25 W=2.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
-+ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
-+ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 Xpx_0 y a vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xnx_0 y a net1 vss sky130_fd_pr__nfet_01v8 L=0.25 W=2.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 Xpx_1 y b vddd vddd sky130_fd_pr__pfet_01v8 L=0.25 W=1.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xnx_1 net1 b vss vss sky130_fd_pr__nfet_01v8 L=0.25 W=2.0 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
 .ends
