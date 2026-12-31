@@ -1,7 +1,7 @@
 """Generate xschem schematics (.sch/.sym) of the Chipalooza #4 v2 inverter amplifier from the netlist generators in ../sim (v2.py, ctl.py).
 
-Method (same as schem/gen_xschem.py of the dsm_adc repository): every device and instance pin carries a net label (lab_pin), so connectivity
-is exactly the netlist; placement is a plain grid, not hand-arranged.  The blocks are built by calling the functions that the simulations use
+Method (same as schem/gen_xschem.py of the dsm_adc repository): the top cell and the core amplifier (v2_core) are drawn with wires (signal path and the parallel unit devices on shared buses; supplies and control buses stay as labels);
+every other block carries a net label (lab_pin) on every pin, so connectivity is exactly the netlist; placement is generated, not hand-arranged.  The blocks are built by calling the functions that the simulations use
 (v2.mos, v2.res, v2.tg, ctl.inv18, ctl.nand18, ctl.shifter, ctl.mos5), so the schematic cannot drift from the simulated circuit.
 
 usage: python3 gen_v2_xschem.py [SIM_DIR] [SCHEMATIC_DIR] [TESTBENCH_DIR]      (defaults: ../v2/sim, ../schematic/xschem, ../testbenches/xschem)
@@ -117,13 +117,19 @@ top_rows = [
 HIER[TOP] = (TOP_PORTS, top_rows)
 
 # ----- xschem text writers (symbol / schematic) ------------------------------------------------------------------------------------------
-def sym_text(name, ports):
-    L = math.ceil(len(ports) / 2); R = len(ports) - L; rows = max(L, 1)
-    W = 160; top = -(rows - 1) * 10; H = (rows - 1) * 10 + 40
-    pos = {}
-    for i, p in enumerate(ports):
-        if i < L: pos[p] = (-W - 20, top + 20 * i, 'l')
-        else: pos[p] = (W + 20, top + 20 * (i - L), 'r')
+def sym_text(name, ports, layout=None):
+    W = 160; pos = {}
+    if layout:                                                   # (left pins, right pins, (anchor on the left, anchor on the right)): the anchors sit at y = 0
+        left, right, (la, ra) = layout; assert sorted(left + right) == sorted(ports), name
+        for i, p in enumerate(left): pos[p] = (-W - 20, 20 * (i - left.index(la)), 'l')
+        for i, p in enumerate(right): pos[p] = (W + 20, 20 * (i - right.index(ra)), 'r')
+        H = max(abs(v[1]) for v in pos.values()) + 40
+    else:
+        L = math.ceil(len(ports) / 2); R = len(ports) - L; rows = max(L, 1)
+        top = -(rows - 1) * 10; H = (rows - 1) * 10 + 40
+        for i, p in enumerate(ports):
+            if i < L: pos[p] = (-W - 20, top + 20 * i, 'l')
+            else: pos[p] = (W + 20, top + 20 * (i - L), 'r')
     s = HDR.replace('K {}', 'K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=x1"\n}')
     s += f'L 4 {-W} {-H} {W} {-H} {{}}\nL 4 {-W} {H} {W} {H} {{}}\nL 4 {-W} {-H} {-W} {H} {{}}\nL 4 {W} {-H} {W} {H} {{}}\n'
     for p in ports:
@@ -136,7 +142,12 @@ def sym_text(name, ports):
         s += f'T {{{p}}} {x+25 if side=="l" else x-25} {y-4} 0 {0 if side=="l" else 1} 0.2 0.2 {{}}\n'
     s += f'T {{{name}}} 0 {-H-10} 0 2 0.3 0.3 {{}}\nT {{@name}} {W} {-H-30} 0 1 0.2 0.2 {{}}\n'
     return s, pos, (W, H)
-SYM = {n: sym_text(n, p[0]) for n, p in list(LEAF.items()) + list(HIER.items())}
+# signal path of the top cell drawn left to right with wires: in -> Cc bank -> cext -> Rin bank -> tp_bias -> core -> out, Cf bank across the core
+LAYOUT = {'v2_cc_bank': (['h1', 'h2', 'h3', 'in', 'hb1', 'hb2', 'hb3'], ['vdda', 'a', 'vss'], ('in', 'a')),
+          'v2_rin_bank': ([f's{k}' for k in range(4)] + ['a'] + [f's{k}' for k in range(4, 8)], ['vdda'] + [f'sb{k}' for k in range(4)] + ['g'] + [f'sb{k}' for k in range(4, 8)] + ['vss'], ('a', 'g')),
+          'v2_core': (['vdda', 'en', 'g', 'enb'], ['out', 'vss'], ('g', 'out')),
+          'v2_cf_bank': (['l1', 'l2', 'l3', 'g', 'lb1', 'lb2', 'lb3'], ['vdda', 'out', 'vss'], ('g', 'out'))}
+SYM = {n: sym_text(n, p[0], LAYOUT.get(n)) for n, p in list(LEAF.items()) + list(HIER.items())}
 
 class Sch:
     def __init__(self): self.b = []; self.n = 0
@@ -144,6 +155,11 @@ class Sch:
         dx = -30 if side == 'l' else 30
         self.b.append(f'N {x} {y} {x+dx} {y} {{lab={net}}}\n'); self.n += 1
         self.b.append('C {devices/lab_pin.sym} %g %g 0 %d {name=p%d sig_type=std_logic lab=%s}\n' % (x + dx, y, 0 if side == 'l' else 1, self.n, net))
+    def wire(self, x1, y1, x2, y2): self.b.append(f'N {x1} {y1} {x2} {y2} {{}}\n')
+    def chain(self, pts):                                        # wire through consecutive points, one segment each (so every junction is an end point)
+        for a, b in zip(pts, pts[1:]): self.wire(*a, *b)
+    def lpin(self, x, y, net, side):                             # net label at a wire end; side = direction the flag points
+        self.n += 1; self.b.append('C {devices/lab_pin.sym} %g %g 0 %d {name=p%d sig_type=std_logic lab=%s}\n' % (x, y, 0 if side == 'l' else 1, self.n, net))
     def port(self, x, y, net, d='iopin'):
         self.n += 1; self.b.append('C {devices/%s.sym} %g %g 0 0 {name=p%d lab=%s}\n' % (d, x, y, self.n, net))
     def text(self): return HDR + ''.join(self.b)
@@ -151,8 +167,16 @@ class Sch:
 def parse_dev(ln):
     t = ln.split(); k = [j for j, w in enumerate(t) if w.startswith('sky130_fd_pr__')][0]
     return t[0], t[k][len('sky130_fd_pr__'):], t[1:k], dict(w.split('=') for w in t[k + 1:])
-def place_dev(sc, ln, x, y):
+def dev_comp(sc, ln, x, y):
+    """the symbol only (no wires); pin points: FET D/S (x+20, y-30 / y+30), G (x-20, y), B (x+20, y); resistor P (x, y-30), M (x, y+30), B (x-20, y)"""
+    place_dev(sc, ln, x, y, stubs=False)
+def place_dev(sc, ln, x, y, stubs=True):
     inst, model, nodes, par = parse_dev(ln)
+    if not stubs: _pin = sc.pin; sc.pin = lambda *a, **k: None
+    try: _place_dev(sc, inst, model, nodes, par, x, y)
+    finally:
+        if not stubs: sc.pin = _pin
+def _place_dev(sc, inst, model, nodes, par, x, y):
     if model.startswith('cap_mim'):
         assert len(nodes) == 2, ln
         sc.b.append('C {sky130_fd_pr/%s.sym} %g %g 0 0 {name=%s model=%s W=%s L=%s MF=1 spiceprefix=X}\n' % (model, x, y, inst[1:], model, par['w'], par['l']))
@@ -168,14 +192,93 @@ def place_dev(sc, ln, x, y):
         D, G, S, B = nodes                                                # spice order D G S B; nfet: D top; pfet: D bottom
         top, bot = (D, S) if model.startswith('nfet') else (S, D)
         sc.pin(x + 20, y - 30, 'r', top); sc.pin(x + 20, y + 30, 'r', bot); sc.pin(x - 20, y, 'l', G); sc.pin(x + 20, y, 'r', B)
-def place_inst(sc, iname, sub, nets, x, y):
+def place_inst(sc, iname, sub, nets, x, y, skip=()):
     pos, (W, H) = SYM[sub][1:]
     if not iname[0] in 'xX': iname = 'x' + iname              # SPICE: a subcircuit instance name must start with x
     sc.b.append('C {%s.sym} %g %g 0 0 {name=%s}\n' % (sub, x, y, iname))
     for p, net in zip(HIER_OR_LEAF_PORTS(sub), nets):
-        px, py, side = pos[p]; sc.pin(x + px, y + py, side, net)
+        px, py, side = pos[p]
+        if p not in skip: sc.pin(x + px, y + py, side, net)
 def HIER_OR_LEAF_PORTS(sub): return (LEAF[sub] if sub in LEAF else HIER[sub])[0]
 def write(fn, txt): open(os.path.join(OUT, fn), 'w').write(txt)
+
+
+# ----- wired schematics: the core amplifier and the top cell --------------------------------------------------------------------------------
+def core_sch(ports, lines):
+    """v2_core drawn with wires: four rows of parallel unit devices (header, p, n, footer), one bus per net, Rf from g to out, pull-down on out.
+    Only the external nets and vcp / vcn / out / g carry labels; wires meet at end points only (the checker enforces this)."""
+    sc = Sch(); sc.b.append('T {v2_core - generated from the simulation netlist generators; the parallel unit devices of each row share one bus per net} -300 -250 0 0 0.5 0.5 {}\n')
+    for i, pt in enumerate(ports): sc.port(-700, i * 30, pt)
+    grp = {}
+    for ln in lines: grp.setdefault(ln.split()[0].rsplit('_', 1)[0] if '_' in ln.split()[0] else ln.split()[0], []).append(ln)
+    PITCH, X0 = 80, 0; XL, XR, XRF, XO = -60, 700, 820, 1000
+    def row(key, y, gate_dy, body):
+        xs = [X0 + i * PITCH for i in range(len(grp[key]))]
+        for ln, x in zip(grp[key], xs): dev_comp(sc, ln, x, y)
+        typ = 'p' if 'pfet' in grp[key][0] else 'n'; top = [(x + 20, y - 30) for x in xs]; bot = [(x + 20, y + 30) for x in xs]
+        gy = y + gate_dy; gate = [(x - 20, gy) for x in xs]
+        for x in xs: sc.wire(x - 20, y, x - 20, gy)                                     # gate stubs
+        sc.chain(top); sc.chain(bot); sc.chain(gate)
+        if body == 'top':
+            for x in xs: sc.wire(x + 20, y, x + 20, y - 30)
+        elif body == 'bottom':
+            for x in xs: sc.wire(x + 20, y, x + 20, y + 30)
+        else:                                                                           # separate body bus (n row), 70 below the row
+            by = y + 70; sc.chain([(x + 50, by) for x in xs])
+            for x in xs: sc.wire(x + 20, y, x + 50, y); sc.wire(x + 50, y, x + 50, by)
+        return xs, top, bot, gate
+    # header pfet (vdda -> vcp), p (vcp -> out), n (out -> vcn), footer nfet (vcn -> vss); pfet: S on top, nfet: D on top
+    xs, hp_t, hp_b, hp_g = row('Xhp', 0, 70, 'top')
+    xs, p_t, p_b, p_g = row('Xp', 200, 70, 'top')
+    xs, n_t, n_b, n_g = row('Xn', 400, -70, 'bus')
+    xs, hn_t, hn_b, hn_g = row('Xhn', 600, 70, 'bottom')
+    # links between rows at x = XL (vcp, out, vcn)
+    sc.chain([(XL, 30), hp_b[0]]); sc.wire(XL, 30, XL, 170); sc.wire(XL, 170, *p_t[0]); sc.lpin(XL, 30, 'vcp', 'l')
+    sc.wire(XL, 230, *p_b[0]); sc.wire(XL, 230, XL, 370); sc.wire(XL, 370, *n_t[0])
+    sc.wire(XL, 430, *n_b[0]); sc.wire(XL, 430, XL, 570); sc.wire(XL, 570, *hn_t[0]); sc.lpin(XL, 430, 'vcn', 'l')
+    # supplies and enables
+    sc.wire(-120, -30, *hp_t[0]); sc.lpin(-120, -30, 'vdda', 'l')
+    sc.wire(-120, 630, *hn_b[0]); sc.lpin(-120, 630, 'vss', 'l')
+    sc.wire(*hp_g[-1], hp_g[-1][0] + 40, hp_g[-1][1]); sc.lpin(hp_g[-1][0] + 40, hp_g[-1][1], 'enb', 'r')
+    sc.wire(*hn_g[-1], hn_g[-1][0] + 40, hn_g[-1][1]); sc.lpin(hn_g[-1][0] + 40, hn_g[-1][1], 'en', 'r')
+    bb = [(x + 50, 470) for x in xs[:0]]
+    nb = [(X0 + i * PITCH + 50, 470) for i in range(len(grp['Xn']))]
+    sc.wire(*nb[-1], nb[-1][0] + 40, 470); sc.lpin(nb[-1][0] + 40, 470, 'vss', 'r')
+    # gate net g: p row gate bus and n row gate bus joined at x = XR; Rf and the label hang on that link
+    sc.wire(*p_g[-1], XR, p_g[-1][1]); sc.wire(*n_g[-1], XR, n_g[-1][1])
+    sc.wire(XR, 270, XR, 300); sc.wire(XR, 300, XR, 330); sc.lpin(XR, 330, 'g', 'r')
+    # Rf (vertical, P = g, M = out) and the out net on the right: p-row bottom bus -> XO -> down to the pull-down and Rf
+    inst, model, nodes, par = parse_dev(grp['Xrf'][0]); dev_comp(sc, grp['Xrf'][0], XRF, 330)
+    sc.wire(XR, 300, XRF, 300); sc.wire(XRF, 360, XO, 360); sc.wire(XRF - 20, 330, XRF - 60, 330); sc.lpin(XRF - 60, 330, 'vss', 'l')
+    sc.wire(*p_b[-1], XO, 230); sc.wire(XO, 230, XO, 300); sc.wire(XO, 300, XO, 360); sc.lpin(XO, 230, 'out', 'r')
+    xpd = XO + 150; dev_comp(sc, grp['Xpd'][0], xpd, 330)
+    sc.wire(XO, 300, xpd + 20, 300)
+    sc.wire(xpd - 20, 330, xpd - 60, 330); sc.lpin(xpd - 60, 330, 'enb', 'l')
+    sc.wire(xpd + 20, 330, xpd + 20, 360); sc.wire(xpd + 20, 360, xpd + 60, 360); sc.lpin(xpd + 60, 360, 'vss', 'r')
+    return sc
+
+def top_sch(name, ports, rows):
+    """top cell with the signal path drawn with wires, left to right: in -> Cc bank -> cext -> Rin bank -> tp_bias -> core -> out, Cf bank
+    from tp_bias to out below the core; supplies and the control buses of the 1.8 V block stay labelled."""
+    sc = Sch(); sc.b.append('T {%s - generated from the simulation netlist generators; signal path wired, supplies and control buses labelled} -500 -500 0 0 0.5 0.5 {}\n' % name)
+    for i, pt in enumerate(ports): sc.port(-700, -450 + i * 30, pt, TOP_DIR[pt])
+    inst = {r[0][1]: r[0] for r in rows}
+    def put(iname, x, y, skip):
+        it = inst[iname]; place_inst(sc, it[1], it[2], it[3], x, y, skip=skip); pos = SYM[it[2]][1]
+        return {pn: (x + pos[pn][0], y + pos[pn][1]) for pn in pos}
+    cc = put('xcc', 0, 0, ('in', 'a')); rin = put('xrin', 700, 0, ('a', 'g')); core = put('xcore', 1400, 0, ('g', 'out'))
+    cf = put('xcf', 1400, 330, ('g', 'out')); put('xctl', 700, 800, ())
+    # in
+    sc.wire(-300, 0, *cc['in']); sc.lpin(-300, 0, 'in', 'l')
+    # cext: Cc bank -> Rin bank, label on a stub
+    jx = (cc['a'][0] + rin['a'][0]) // 2; sc.wire(*cc['a'], jx, 0); sc.wire(jx, 0, *rin['a']); sc.wire(jx, 0, jx, -40); sc.lpin(jx, -40, 'cext', 'r')
+    # tp_bias: Rin bank -> core, a branch down to the Cf bank
+    tx = (rin['g'][0] + core['g'][0]) // 2; sc.wire(*rin['g'], tx, 0); sc.wire(tx, 0, *core['g']); sc.wire(tx, 0, tx, -40); sc.lpin(tx, -40, 'tp_bias', 'r')
+    sc.wire(tx, 0, tx, cf['g'][1]); sc.wire(tx, cf['g'][1], *cf['g'])
+    # out: core -> label, branch down to the Cf bank
+    ox = core['out'][0] + 170; sc.wire(*core['out'], ox, 0); sc.wire(ox, 0, ox + 100, 0); sc.lpin(ox + 100, 0, 'out', 'r')
+    sc.wire(ox, 0, ox, cf['out'][1]); sc.wire(ox, cf['out'][1], *cf['out'])
+    return sc
 
 def leaf_sch(name, ports, lines):
     sc = Sch(); sc.b.append('T {%s - generated from the simulation netlist generators (nets connected by labels)} -300 -150 0 0 0.4 0.4 {}\n' % name)
@@ -208,9 +311,9 @@ def hier_sch(name, ports, rows):
     return sc
 
 for n, (ports, lines) in LEAF.items():
-    write(n + '.sch', leaf_sch(n, ports, lines).text()); write(n + '.sym', SYM[n][0])
+    write(n + '.sch', (core_sch(ports, lines) if n == 'v2_core' else leaf_sch(n, ports, lines)).text()); write(n + '.sym', SYM[n][0])
 for n, (ports, rows) in HIER.items():
-    write(n + '.sch', hier_sch(n, ports, rows).text()); write(n + '.sym', SYM[n][0])
+    write(n + '.sch', (top_sch(n, ports, rows) if n == TOP else hier_sch(n, ports, rows)).text()); write(n + '.sym', SYM[n][0])
 
 # ----- testbench (not netlisted by the checker): AC gain of code 7, HP 3 (50 pF), LP 0, enabled, 3.3 V / 1.8 V, tt, 27 C -------------------
 def tb():

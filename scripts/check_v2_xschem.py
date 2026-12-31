@@ -1,6 +1,6 @@
 """Check the generated xschem files of the v2 amplifier against the simulation netlist (does not run xschem, ngspice or the PDK).
 
-1. Re-reads every .sch and .sym in this directory: every device / instance pin must sit on a labelled wire; the ports of a .sch must equal the
+1. Re-reads every .sch and .sym in this directory: every device / instance pin must sit on a wire (nets are the connected wires, named by lab_pin / port labels; wires meet at end points only); the ports of a .sch must equal the
    pins of its .sym (names and order).
 2. Flattens the hierarchy from chipalooza_v2_amp.sch and compares it with the flat netlist that v2/sim/ctlint.py simulates (v2.netlist +
    switched Cc/Cf banks + ctl.control_block, sources and load removed).  The comparison is a graph comparison (colour refinement over the
@@ -28,14 +28,50 @@ def read_sym(fn):
         x1, y1, x2, y2 = map(float, m.groups()[:4]); pins.append((m[5], ((x1 + x2) / 2, (y1 + y2) / 2)))
     return pins
 def read_sch(fn):
-    txt = open(fn).read(); wires = {}; comps = []; ports = []
-    for m in re.finditer(r'^N (\S+) (\S+) (\S+) (\S+) \{lab=(.*?)\}$', txt, re.M): wires[(float(m[1]), float(m[2]))] = m[5]
+    """wires (N lines) are joined where their end points coincide; a net takes the name of the lab_pin / port symbol / wire label that sits on it
+    (two nets with the same name are one net, as in xschem); a net without any name gets a private one.  Connections are made at end points only:
+    a pin or a wire end that touches the inside of another wire is reported, because that is not guaranteed to connect."""
+    txt = open(fn).read(); wires = []; labels = []; comps = []; ports = []
+    for m in re.finditer(r'^N (\S+) (\S+) (\S+) (\S+) \{(.*?)\}$', txt, re.M):
+        p1 = (float(m[1]), float(m[2])); p2 = (float(m[3]), float(m[4])); wires.append((p1, p2)); lb = re.search(r'lab=(\S+)', m[5])
+        if lb: labels.append((p1, lb[1]))
     for m in re.finditer(r'^C \{(\S+)\} (\S+) (\S+) (\d) (\d) \{(.*?)\}$', txt, re.M | re.S):
         sym, x, y, props = m[1], float(m[2]), float(m[3]), m[6]
-        if 'lab_pin' in sym: continue
-        if re.search(r'/(ipin|opin|iopin)\.sym$', sym) or sym in ('ipin.sym', 'opin.sym', 'iopin.sym'): ports.append(re.search(r'lab=(\S+)', props)[1]); continue
+        if 'lab_pin' in sym: labels.append(((x, y), re.search(r'lab=(\S+)', props)[1])); continue
+        if re.search(r'/(ipin|opin|iopin)\.sym$', sym) or sym in ('ipin.sym', 'opin.sym', 'iopin.sym'):
+            lab = re.search(r'lab=(\S+)', props)[1]; ports.append(lab); labels.append(((x, y), lab)); continue
         comps.append((sym, x, y, props))
-    return wires, comps, ports
+    par = {}
+    def find(a):
+        par.setdefault(a, a)
+        while par[a] != a: par[a] = par[par[a]]; a = par[a]
+        return a
+    for p1, p2 in wires: par[find(p1)] = find(p2)
+    for pt, _ in labels: find(pt)
+    names = {}
+    for pt, lb in labels: names.setdefault(find(pt), set()).add(lb)
+    for r, ns in names.items():
+        if len(ns) > 1: bad(f'{os.path.basename(fn)}: wire net carries several names {sorted(ns)}')
+    ends = {q for w in wires for q in w}
+    def inside(pt, w):
+        (x1, y1), (x2, y2) = w
+        if pt in w: return False
+        if x1 == x2 == pt[0]: return min(y1, y2) < pt[1] < max(y1, y2)
+        if y1 == y2 == pt[1]: return min(x1, x2) < pt[0] < max(x1, x2)
+        return False
+    for w in wires:
+        if (w[0][0] != w[1][0]) and (w[0][1] != w[1][1]): bad(f'{os.path.basename(fn)}: diagonal wire {w}')
+        for q in ends | {pt for pt, _ in labels}:
+            if inside(q, w): bad(f'{os.path.basename(fn)}: point {q} touches the inside of wire {w}')
+    anon = {}
+    def netof(pt):
+        if pt not in par:
+            if any(inside(pt, w) for w in wires): bad(f'{os.path.basename(fn)}: pin {pt} sits inside a wire, not on an end point')
+            return None
+        r = find(pt)
+        if r in names: return sorted(names[r])[0]
+        return anon.setdefault(r, '_n%d_%d' % (len(anon), sum(map(ord, os.path.basename(fn))) % 997))
+    return netof, comps, ports
 def pn(props, key):
     m = re.search(r'(?:^|\s)%s=(\S+)' % key, props); return m[1] if m else None
 
@@ -47,11 +83,12 @@ for fn in sorted(os.listdir(SCH)):
         blocks[name] = (w, c, p, dict(read_sym(os.path.join(SCH, name + '.sym'))))
 print('read', len(blocks), 'schematics')
 
-def pin_nets(wires, name, pts):
+def pin_nets(netof, name, pts):
     out = []
     for p in pts:
-        if p not in wires: bad(f'{name}: pin at {p} has no labelled wire'); out.append('?')
-        else: out.append(wires[p])
+        n = netof(p)
+        if n is None: bad(f'{name}: pin at {p} is not on a wire'); out.append('?')
+        else: out.append(n)
     return out
 def device_of(wires, name, sym, x, y, props):
     kind = os.path.basename(sym)[:-4]

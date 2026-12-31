@@ -208,10 +208,10 @@ Xhn_5 vcn en vss vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=14.2857 nf=1 ad=expr('
 Xhn_6 vcn en vss vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=14.2857 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+Xrf out g vss sky130_fd_pr__res_xhigh_po_5p73 L=286.5000 mult=1 m=1
 Xpd out enb vss vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=5 nf=1 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
 + as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
 + nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
-Xrf out g vss sky130_fd_pr__res_xhigh_po_5p73 L=286.5000 mult=1 m=1
 .ends
 
 

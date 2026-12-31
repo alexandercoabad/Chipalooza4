@@ -1,7 +1,7 @@
 # v2 xschem schematics (`schematic/xschem/`)
 
 Generated from the simulation netlist generators in `../sim` (`v2.py`, `ctl.py`), so the schematic cannot drift from the simulated circuit.
-Connectivity is by net labels on every pin; placement is a plain grid (same method as `schem/gen_xschem.py` of the dsm_adc repository).
+The top cell (`chipalooza_v2_amp`) and the core amplifier (`v2_core`) are drawn with wires: the signal path (in, cext, tp_bias, out) and the parallel unit devices of each row share one wire bus per net; supplies and the control buses are net labels. The other blocks (banks, decoder, level shifters) are connected by net labels on every pin, placed on a generated grid (same method as `schem/gen_xschem.py` of the dsm_adc repository). `scripts/check_v2_xschem.py` builds the nets from the wires and labels and compares them with the simulation netlist, so a missing or wrong wire fails the check. Pictures: `render/img/schematic_top.png`, `render/img/schematic_core.png`.
 
     python3 scripts/gen_v2_xschem.py     # (re)writes the .sch/.sym files here and the testbench in ../../testbenches/xschem (needs numpy only)
     python3 scripts/check_v2_xschem.py   # flattens chipalooza_v2_amp.sch and compares it with the simulated netlist; 8 injected faults must be rejected
