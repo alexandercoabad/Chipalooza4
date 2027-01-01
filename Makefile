@@ -7,7 +7,7 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-em layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise verify-banks verify-lp verify-mc-hot verify-extra xschem-sim clean
+.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-em layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise verify-banks verify-lp verify-mc-hot verify-extra xschem-sim plots plots-data clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload verify-noise   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
@@ -55,6 +55,12 @@ verify-lp: pdk                          ## schematic sweep of the four low-pass 
 	python3 layout/common/schem_lp_report.py
 
 verify-extra: verify-mc-hot verify-banks verify-lp   ## the sweeps added after the first verify (not part of 'make verify'; about 1 hour on 2 cores)
+
+plots:                                  ## (docs/plots) result plots from results/*.json (needs matplotlib)
+	python3 scripts/plot_results.py
+
+plots-data: pdk                         ## (results/ac_curves.json) AC curves for the plots, about 1.5 minutes
+	cd v2/sim && python3 collect_ac_curves.py
 
 xsky:                                   ## fetch the pinned xschem Sky130 symbols
 	@test -d $(XSKY_DIR)/.git || (mkdir -p $(dir $(XSKY_DIR)) && git clone -q https://github.com/StefanSchippers/xschem_sky130.git $(XSKY_DIR))

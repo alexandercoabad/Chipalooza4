@@ -280,3 +280,11 @@ Checks: `check_v2_xschem.py` passes (362 devices match, 8 injected faults reject
 ## Update 33 (31 Dec 2026): specification table in the README
 
 `README.md` now contains the 13-row specification table (limit, simulated range, result) of the schematic check as a subsection of the verification status, taken from `results/verify_corners.txt`. Before, the README only said "13 of 13 rows pass" and pointed to the results file; the table itself was in the review summary and in the project documentation. No numbers changed.
+
+## Update 34 (1 Jan 2027): result plots
+
+Added `docs/plots/` with seven plots of the schematic-level results (gain vs frequency for the 8 codes, high-pass and low-pass settings, gain error over the 9 corners, noise, coupling-bank sweep over 13 corners, mismatch Monte Carlo, load) and one combined PDF. `scripts/plot_results.py` (`make plots`) draws them from `results/*.json` and the new `results/ac_curves.json`, which `v2/sim/collect_ac_curves.py` (`make plots-data`, about 1.5 minutes, needs the PDK) produces from the same netlist as `make verify`. The plots show schematic results only; the post-layout misses are described in `layout/README.md`. No simulation, specification or schematic changed, and CI is unchanged.
+
+## Update 35 (1 Jan 2027): wording of the capacitive-load THD
+
+The load sweep drives a 100 kHz sine sized for 1 Vpp at the output without load (`verify_cload.py`, section C). With a heavy load the output pole lowers the delivered swing (`vpp` in `results/verify_cload.json`: about 1 Vpp at 20 pF, 0.09 to 0.58 Vpp at 470 pF and 0.06 to 0.53 Vpp at 2.2 nF), so the THD values at heavy loads are at a smaller swing. The texts said "THD at 1 Vpp at most -48.6 dB" for the whole sweep; the -48.6 dB is the worst value of the sweep (code 0, ss 110 C, 2.2 nF, 0.22 Vpp). Corrected in `README.md`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` and `docs/Amplifier_Project_Documentation.docx`: the worst THD with the swing near 1 Vpp (20 pF) is -50.5 dB (code 7, ff -40 C, 1.09 Vpp). The THD specification (-40 dB at 1 Vpp, worst -45.8 dB, `results/gaps_thd.json`) is a separate check at the nominal load and is unchanged. The plot `docs/plots/fig7_load.png` now shows the delivered swing at each point. No number of the simulations changed.
