@@ -9,6 +9,12 @@ The proposal and the schematic review summary are in `docs/`. Status: schematic 
 
 **Note on the proposal document.** `docs/Chipalooza_Challenge4_proposal.docx` is the document as submitted for the proposal review and is deliberately not updated. Where its numbers differ from the results in this repository (gain step, gain error, upper corner at the top code, power-down current), the repository and `docs/Chipalooza_4_Schematic_Review_Summary.docx` are current; the differences are listed in the summary's "Changes since the proposal" section.
 
+## Use as a filter
+
+- Band-pass amplifier: one selectable corner on each side of the midband. High-pass edge: the coupling capacitor (off, 10, 30 or 50 pF on chip, or an external capacitor on CEXT) with the input resistor; first order (measured +20 dB/decade), on-chip corner 106 kHz to 1.36 MHz. Low-pass edge: the feedback capacitor (0, 1, 4 or 16 pF) across the 100 kΩ Rf; corner 0.70 to 1.45 MHz at the widest setting (code 7), lower with the larger settings.
+- Not a standalone filter: the input is AC-coupled, so DC is always blocked (never a true low-pass); with the feedback capacitor off, the upper edge is set by the amplifier's own bandwidth (at least 0.70 MHz at code 7), so the high-pass is not unlimited either.
+- The roll-off above the low-pass corner is gentler than first order (about −12 dB/decade between 5 and 30 MHz for 16 pF at code 7, simulated), so the low-pass edge should not be quoted as a clean first-order filter.
+
 ## Layout of this repository
 
 | Path | Contents |
