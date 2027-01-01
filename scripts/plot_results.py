@@ -95,6 +95,7 @@ axs[0].set_ylabel('Samples (50)')
 fig.suptitle('Mismatch Monte Carlo, gain spread (tt, 27 °C)',x=0.01,ha='left',fontsize=11,fontweight='bold'); foot(fig,'Schematic level, 50 samples of per-instance mismatch, external-capacitor mode. Source: results/verify_mc.json. R and C mismatch not included.'); fig.tight_layout(rect=(0,0.03,1,0.95)); figs.append(('fig6_monte_carlo',fig))
 # 7 load
 cl=json.load(open(R+'verify_cload.json')); A_=cl['A']; C_=cl['C']
+if os.path.exists(R+'verify_cload_thd.json'): C_=C_+json.load(open(R+'verify_cload_thd.json'))   # extra load points (make verify-cload-thd)
 fig,axs=plt.subplots(1,2,figsize=(10,4.4))
 ax=axs[0]
 for cd,c,nm in ((0,S[0],'code 0'),(7,S[1],'code 7')):
@@ -105,10 +106,10 @@ ax.set_title('Bandwidth falls with load (tt)',loc='left',fontsize=10.5,fontweigh
 ax=axs[1]
 for cd,c,nm in ((0,S[0],'code 0'),(7,S[1],'code 7')):
     r=sorted([x for x in C_ if x['code']==cd and x['corner'][0]=='tt'],key=lambda x:x['cl']); ax.semilogx([x['cl']*1e12 for x in r],[x['thd'] for x in r],color=c,marker='o',ms=5,label=nm)
-    for x in r: ax.annotate(f"{x['vpp']:.2f} Vpp",(x['cl']*1e12,x['thd']),textcoords='offset points',xytext=(6,6 if cd==7 else -13),fontsize=8,color=INK)
+    for x in r: ax.annotate(f"{x['vpp']:.2f} Vpp",(x['cl']*1e12,x['thd']),textcoords='offset points',xytext=(5,7 if cd==7 else -14),fontsize=7.5,color=INK)
 lim(ax,-40,'limit −40 dB',x=200,va='bottom'); ax.set_ylim(-66,-38); ax.set_xlabel('Load capacitance (pF)'); ax.set_ylabel('THD of the delivered output (dB)'); ax.legend(frameon=False,fontsize=8.5,loc='upper right',bbox_to_anchor=(1,0.9))
 ax.set_title('THD vs load (tt); labels = output swing',loc='left',fontsize=10.5,fontweight='bold')
-foot(fig,'Schematic level, typical corner; source: results/verify_cload.json. The sine is sized for 1 Vpp without load, so the delivered swing falls with CL (labels): only the 20 pF points are near 1 Vpp.'); fig.tight_layout(rect=(0,0.03,1,1)); figs.append(('fig7_load',fig))
+foot(fig,'Schematic level, typical corner; source: results/verify_cload.json and verify_cload_thd.json. The sine is sized for 1 Vpp without load, so the delivered swing falls with CL (labels).'); fig.tight_layout(rect=(0,0.03,1,1)); figs.append(('fig7_load',fig))
 with PdfPages(OUT+'Chipalooza_4_Result_Plots.pdf') as pdf:
     for n,f in figs: f.savefig(OUT+n+'.png'); pdf.savefig(f)
 print([n for n,_ in figs])

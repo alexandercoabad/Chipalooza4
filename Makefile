@@ -7,7 +7,7 @@ XSKY_DIR      ?= $(CURDIR)/pdk/xschem_sky130
 export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 
-.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-em layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise verify-banks verify-lp verify-mc-hot verify-extra xschem-sim plots plots-data clean
+.PHONY: layout-floorplan layout-top layout-pex layout-pex-noise layout-em layout-cells reproduce verify pdk xsky smoke schematic-netlist schem ctl verify-corners verify-transient verify-mc verify-cload verify-noise verify-banks verify-lp verify-mc-hot verify-extra xschem-sim plots plots-data verify-cload-thd clean
 reproduce: pdk smoke schem ctl          ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 verify: reproduce verify-corners verify-transient verify-mc verify-cload verify-noise   ## full pre-layout verification: about 10 minutes on GitHub's runners, about 1 hour on 2 cores
@@ -61,6 +61,9 @@ plots:                                  ## (docs/plots) result plots from result
 
 plots-data: pdk                         ## (results/ac_curves.json) AC curves for the plots, about 1.5 minutes
 	cd v2/sim && python3 collect_ac_curves.py
+
+verify-cload-thd: pdk                   ## (results/verify_cload_thd.json) THD at four more load values, 3 corners, about 25 minutes on 2 cores
+	cd v2/sim && python3 verify_cload_thd.py
 
 xsky:                                   ## fetch the pinned xschem Sky130 symbols
 	@test -d $(XSKY_DIR)/.git || (mkdir -p $(dir $(XSKY_DIR)) && git clone -q https://github.com/StefanSchippers/xschem_sky130.git $(XSKY_DIR))
