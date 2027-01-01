@@ -300,3 +300,7 @@ The load sweep drives a 100 kHz sine sized for 1 Vpp at the output without load 
 ## Update 38 (1 Jan 2027): top layout picture in the docs
 
 `render/img/top_final.png` (already in the repository) is now embedded in `layout/README.md` under the final top GDS description and linked from a new row in the main `README.md`. Both state that the layout is early work on the IHP Chipalooza template extrapolated to Sky130 and will be redone on the final Sky130 template. No design or simulation files changed.
+
+## Update 39 (1 Jan 2027): THD vs load for all eight gain codes
+
+`v2/sim/verify_cload_thd_codes.py` (`make verify-cload-thd-codes`, about 45 minutes on 2 cores) runs the THD-vs-load test of `verify_cload.py` section C for codes 1 to 6 (tt, 20 pF to 2.2 nF, 42 runs); results in `results/verify_cload_thd_codes.json`. New plot `docs/plots/fig8_thd_all_codes.png` shows all eight codes. Result: all codes reach about -61 to -63 dB near 220 pF and fan out on both sides. Below 220 pF the THD is worse for higher codes; above it the order reverses, because the delivered swing collapses faster at high gain (0.09 Vpp for code 7, 0.35 Vpp for code 0 at 2.2 nF). The trend is smooth, code 4 is not flat (-57.3 dB at 20 pF, -61.3 dB at 220 pF, -57.3 dB at 2.2 nF). Worst value of codes 1 to 6: -52.4 dB (code 1, 2.2 nF), well inside the -40 dB limit.

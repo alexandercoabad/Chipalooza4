@@ -110,6 +110,19 @@ for cd,c,nm in ((0,S[0],'code 0'),(7,S[1],'code 7')):
 lim(ax,-40,'limit −40 dB',x=200,va='bottom'); ax.set_ylim(-66,-38); ax.set_xlabel('Load capacitance (pF)'); ax.set_ylabel('THD of the delivered output (dB)'); ax.legend(frameon=False,fontsize=8.5,loc='upper right',bbox_to_anchor=(1,0.9))
 ax.set_title('THD vs load (tt); labels = output swing',loc='left',fontsize=10.5,fontweight='bold')
 foot(fig,'Schematic level, typical corner; source: results/verify_cload.json and verify_cload_thd.json. The sine is sized for 1 Vpp without load, so the delivered swing falls with CL (labels).'); fig.tight_layout(rect=(0,0.03,1,1)); figs.append(('fig7_load',fig))
+# 8 THD vs load, all codes
+D8=list(C_)
+if os.path.exists(R+'verify_cload_thd_codes.json'):
+    D8+=json.load(open(R+'verify_cload_thd_codes.json'))   # codes 1-6 (make verify-cload-thd-codes)
+    fig,axs=plt.subplots(1,2,figsize=(10,4.6)); cols=ramp(8)
+    for cd in range(8):
+        r=sorted([x for x in D8 if x['code']==cd and x['corner'][0]=='tt' and x['cl']>=1e-11],key=lambda x:x['cl'])
+        axs[0].semilogx([x['cl']*1e12 for x in r],[x['thd'] for x in r],color=cols[cd],marker='o',ms=4,label=f'code {cd}')
+        axs[1].semilogx([x['vpp'] for x in r],[x['thd'] for x in r],color=cols[cd],marker='o',ms=4)
+    axs[0].set_xlabel('Load capacitance (pF)'); axs[0].set_ylabel('THD of the delivered output (dB)'); axs[0].set_title('THD vs load, all codes (tt)',loc='left',fontsize=10.5,fontweight='bold'); axs[0].legend(frameon=False,fontsize=8,ncol=4,loc='upper center',columnspacing=1.0)
+    axs[1].set_xlabel('Delivered output swing (Vpp)'); axs[1].set_title('Same points against delivered swing',loc='left',fontsize=10.5,fontweight='bold')
+    for a in axs: a.set_ylim(-66,-50)
+    foot(fig,'Schematic level, typical corner; source: results/verify_cload.json, verify_cload_thd.json and verify_cload_thd_codes.json. Darker = higher gain code. Limit is -40 dB (off scale).'); fig.tight_layout(rect=(0,0.03,1,1)); figs.append(('fig8_thd_all_codes',fig))
 with PdfPages(OUT+'Chipalooza_4_Result_Plots.pdf') as pdf:
     for n,f in figs: f.savefig(OUT+n+'.png'); pdf.savefig(f)
 print([n for n,_ in figs])
