@@ -296,3 +296,7 @@ The load sweep drives a 100 kHz sine sized for 1 Vpp at the output without load 
 ## Update 37 (1 Jan 2027): description of the filter behaviour
 
 `README.md`, `docs/Chipalooza_4_Schematic_Review_Summary.docx` and `docs/Amplifier_Project_Documentation.docx` (and its pdf) now state how the circuit behaves as a filter: a programmable band-pass amplifier with a first-order high-pass edge (coupling capacitor with the input resistor, measured +20 dB/decade) and a low-pass edge (feedback capacitor across Rf) whose roll-off is gentler than first order (about -12 dB/decade between 5 and 30 MHz at 16 pF, code 7, from `results/ac_curves.json`); it is not a standalone low-pass or high-pass filter (AC-coupled input, upper edge set by the amplifier bandwidth when the feedback capacitor is off). No numbers changed.
+
+## Update 38 (1 Jan 2027): top layout picture in the docs
+
+`render/img/top_final.png` (already in the repository) is now embedded in `layout/README.md` under the final top GDS description and linked from a new row in the main `README.md`. Both state that the layout is early work on the IHP Chipalooza template extrapolated to Sky130 and will be redone on the final Sky130 template. No design or simulation files changed.

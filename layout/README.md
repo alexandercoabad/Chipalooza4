@@ -56,6 +56,11 @@ Click a cell name to see its picture (`render/img/`, made by `common/render.py` 
   - Every pin leaves its block on its own metal3 column (the metal2 stub is extended; cap-array pins on metal4/metal5 and resistor pins on metal1 get the matching via stacks), then a maze router connects the terminals on a 0.9 um grid with metal2 (horizontal), metal3 (vertical) and metal4 (horizontal). Block outlines are obstacles. Signal wires are 0.3 um wide, vdda / vddd / vss 0.6 um.
   - Result: **64 multi-pin nets routed, 0 failed** (198 pins, 73 nets; the 9 single-pin nets are the amplifier's own inputs and outputs), 21.9 mm of wire on the grid, 144 via2 and 136 via3.
   - **Final top GDS `top/chipalooza_v2_amp.gds`** (written by Magic from `top/build/chipalooza_v2_amp.mag`; picture `render/img/top_final.png`): Magic DRC of the flattened top 0, KLayout `sky130A_mr.drc` 0 violations.
+
+    ![Final top layout of the amplifier (Sky130A, 518 x 454 um)](../render/img/top_final.png)
+
+    *Final top cell. Early work on the IHP Chipalooza template extrapolated to Sky130; it will be redone on the final Sky130 template.*
+
   - **Top LVS** (`common/top_build.sh`): hierarchical Magic extraction against the flat 506-device amplifier netlist `chipalooza_v2_amp/chipalooza_v2_amp_sch.spice`: Netgen "Circuits match uniquely", all 15 pins equivalent, `wcheck.py` OK. Negative tests, all detected: 7 netlist faults and 10 layout faults (5 opens: in, out, vdda, xcc_cm2, xcf_fm3; 5 shorts: in-out, vdda-vss, vdda-vddd, gain[0]-gain[1], cext-tp_bias).
   - **Bug found and fixed on the way:** the cap arrays drew the via4 contact 0.8 um square; Magic needs 1.18 um (0.8 cut + 2 x 0.19) and otherwise writes **no via4 cut**, so in the earlier cap-array GDS every top plate was floating (KLayout connectivity: 51 and 13 separate plates instead of 3 and 1). `gen_caps.py` now draws 1.18 um; the cap-array GDS files were rebuilt and re-verified (Magic 0, KLayout 0, LVS match, faults 5/5).
   - `wcheck.py` now expands any hierarchy depth and uses a 0.1 % tolerance (a +25 % width on one 8 um finger of 474 um was missed at 0.5 %).
